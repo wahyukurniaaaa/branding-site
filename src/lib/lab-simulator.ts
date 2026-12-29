@@ -27,7 +27,7 @@ export const LAB_SCENARIOS: readonly LabScenario[] = [
       direction: 'Pengeluaran',
       category: 'Konsumsi',
       check:
-        'Skema valid, tidak ada duplikat dalam rentang waktu. Siap dikonfirmasi sebelum tulis ke SQLite.',
+        'Format valid dan tidak terdeteksi duplikat. Menunggu konfirmasi sebelum disimpan ke SQLite.',
     },
     requiresHumanReview: false,
     telegramReply:

@@ -32,7 +32,7 @@ const specItems = [
   {
     term: 'Batas modul',
     description:
-      'Core hanya bergantung pada interface PHP (EmployeeDirectoryInterface, WorkflowCasePresenterInterface), nol impor model ORM UAM.',
+      'Core hanya bergantung pada interface PHP (EmployeeDirectoryInterface, WorkflowCasePresenterInterface), tanpa mengimpor model ORM UAM secara langsung.',
   },
   {
     term: 'Keamanan',
@@ -80,7 +80,7 @@ const specItems = [
     </Chapter>
 
     <Chapter id="architecture" number="02" label="Arsitektur">
-      <h2>Kontrak antarmuka Core ke UAM dan PocketVue ES-module SPA.</h2>
+      <h2>Pemisahan modul Core dan UAM serta PocketVue ES-module SPA.</h2>
       <p class="chapter-copy">
         Saya menyusun standar kontrak PHP sehingga modul core tidak pernah mengimpor kelas ORM milik
         UAM secara langsung. Di lapisan HTTP, seluruh parameter ID entitas dienkripsi menggunakan
@@ -131,7 +131,7 @@ const specItems = [
         <TextLink href="/work/hcms-multi-perusahaan/"
           >Studi kasus berikutnya: HCMS Multi-Perusahaan</TextLink
         >
-        <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+        <TextLink href="/#contact">Hubungi saya</TextLink>
       </ActionRow>
     </Chapter>
   </Container>
