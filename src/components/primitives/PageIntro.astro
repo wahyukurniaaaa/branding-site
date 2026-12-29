@@ -1,0 +1,45 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  class?: string;
+}
+
+const { eyebrow, title, lead, class: className } = Astro.props;
+---
+
+<section class:list={['page-intro', className]}>
+  <div class="t-eyebrow">{eyebrow}</div>
+  <h1 class="page-intro__title">{title}</h1>
+  <p class="t-lead page-intro__lead">{lead}</p>
+  <slot />
+</section>
+
+<style>
+  .page-intro {
+    padding-block: 86px 78px;
+  }
+
+  .page-intro__title {
+    margin-top: 22px;
+    max-width: 26ch;
+  }
+
+  .page-intro__lead {
+    margin-top: 22px;
+    max-width: 58ch;
+  }
+
+  @media (max-width: 959px) {
+    .page-intro {
+      padding-block: 58px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .page-intro {
+      padding-block: 43px 46px;
+    }
+  }
+</style>

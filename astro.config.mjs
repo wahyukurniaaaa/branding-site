@@ -1,29 +1,28 @@
 // @ts-check
-import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
-import astroIcon from 'astro-icon';
+import fs from 'node:fs';
+import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import playformCompress from "@playform/compress";
 import sitemap from '@astrojs/sitemap';
-// import vercel from "@astrojs/vercel/serverless"; // Disabled for static build
 
-// https://astro.build/config
+const blogDir = new URL('./src/content/blog/', import.meta.url);
+const hasBlogFiles =
+  fs.existsSync(blogDir) && fs.readdirSync(blogDir).some((file) => /\.(md|mdx)$/i.test(file));
+
 export default defineConfig({
   site: 'https://wahyukurnia.com',
-  integrations: [tailwind(), mdx(), astroIcon({
-    include: {
-      mdi: ["*"],
-      ri: ['*'],
-      'simple-icons': ['*'],
+  output: 'static',
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => (hasBlogFiles ? true : !page.endsWith('/blog/')),
+    }),
+  ],
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
     },
-  }), playformCompress({
-    CSS: false,
-    Image: false,
-    Action: {
-      Passed: async () => true,
+    server: {
+      allowedHosts: ['branding-site.test'],
     },
-  }), sitemap()],
-  output: 'static',  // Static HTML files untuk VPS
-  // adapter: vercel(), // Tidak perlu adapter untuk static
-
-});``
+  },
+});

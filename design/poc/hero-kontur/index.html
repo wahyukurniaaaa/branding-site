@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Step 8 PoC — Hero Kontur Progressive Enhancement</title>
+  <style>
+    :root {
+      --surface-base: #0c0d10;
+      --surface-subtle: #191a1e;
+      --text-primary: #f1f2ed;
+      --text-secondary: #bdc0c5;
+      --line-control: #83868d;
+      --rule: #36373b;
+      --accent: #ff5728;
+      --accent-hover: #ff7147;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--surface-base);
+      color: var(--text-primary);
+      font: 400 18px/1.6 'Public Sans', system-ui, -apple-system, sans-serif;
+    }
+    .wrap {
+      width: min(1280px, calc(100% - 120px));
+      margin: 0 auto;
+    }
+    header {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .poc-badge {
+      font: 500 12px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .bio { padding: 72px 0; position: relative; z-index: 1; }
+    h1 {
+      margin: 0;
+      font: 600 clamp(52px, 6.8vw, 88px)/0.96 'Barlow Condensed', Impact, system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .role {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-top: 22px;
+    }
+    .bio p {
+      color: var(--text-secondary);
+      font-size: 20px;
+      line-height: 1.52;
+      max-width: 39ch;
+      margin: 18px 0 32px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+    .primary {
+      background: var(--accent);
+      color: var(--surface-base);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 120ms ease;
+    }
+    .primary:hover { background: var(--accent-hover); }
+    .secondary {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--line-control);
+      font-weight: 600;
+      font-size: 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .secondary:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    /* Progressive enhancement hero stage: static portrait reserves exact box (CLS = 0) */
+    .art {
+      position: relative;
+      align-self: stretch;
+      margin-right: -60px;
+      margin-left: -48px;
+      min-height: 620px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--surface-base);
+    }
+    .art img[data-kontur-fallback] {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(86%, 540px);
+      height: auto;
+      display: block;
+      filter: grayscale(1) contrast(1.06) brightness(0.95);
+      mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+    }
+    .art img[data-kontur-fallback][data-enhanced="true"] {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .art canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      display: block;
+    }
+    .art canvas[hidden] { display: none; }
+
+    .motion-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      z-index: 2;
+      min-width: 44px;
+      min-height: 44px;
+      background: var(--surface-base);
+      color: var(--text-primary);
+      border: 1px solid var(--line-control);
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: 500 13px/1 'IBM Plex Mono', monospace;
+      padding: 0 12px;
+    }
+    .motion-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .motion-btn[hidden] { display: none; }
+
+    .telemetry {
+      padding: 28px 0 48px;
+      font: 500 13px/1.6 'IBM Plex Mono', ui-monospace, monospace;
+      color: var(--text-secondary);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .controls button {
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--accent); }
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 959px) {
+      .wrap { width: calc(100% - 40px); }
+      .hero { display: block; }
+      .bio { padding: 40px 0 16px; }
+      .art {
+        margin: 0 -20px;
+        min-height: 0;
+        height: min(98vw, 560px);
+      }
+      .art img[data-kontur-fallback] { width: min(88%, 420px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">Wahyu Kurnia</a>
+      <span class="poc-badge">Step 8 · Isolated PoC · Zero-Dep Canvas 2D</span>
+    </header>
+
+    <section class="hero">
+      <div class="bio">
+        <h1>Wahyu Kurnia<br>Prambudi</h1>
+        <div class="role">Senior Software Engineer</div>
+        <p>Saya merancang backend untuk aplikasi enterprise. Saya terbuka untuk posisi senior atau lead, termasuk kerja remote.</p>
+        <div class="actions">
+          <a class="primary" href="#telemetry">Bahas peluang kerja ↗</a>
+          <a class="secondary" href="#telemetry">Lihat proyek ↓</a>
+        </div>
+      </div>
+
+      <div class="art" id="kontur-stage" data-kontur-state="static">
+        <!-- Progressive enhancement baseline: works with JS disabled or Canvas blocked -->
+        <picture>
+          <img
+            src="../../high-fidelity/portrait-wahyu.png"
+            alt="Potret Wahyu Kurnia Prambudi"
+            width="1500"
+            height="2000"
+            fetchpriority="high"
+            decoding="async"
+            data-kontur-fallback
+          >
+        </picture>
+        <canvas hidden role="img" aria-label="Potret Wahyu Kurnia Prambudi dengan garis arsitektural Kontur"></canvas>
+        <button class="motion-btn" type="button" hidden data-kontur-toggle>Jeda</button>
+      </div>
+    </section>
+
+    <section class="telemetry" id="telemetry">
+      <div class="controls">
+        <button type="button" id="pose-0">Pose: Kontur (0.0)</button>
+        <button type="button" id="pose-mid">Pose: Lipatan (0.5)</button>
+        <button type="button" id="pose-end">Pose: Selaras (1.0)</button>
+        <button type="button" id="toggle-fallback">Simulasi Tanpa 3D / Fallback</button>
+      </div>
+      <pre id="stats">Menunggu inisialisasi…</pre>
+    </section>
+  </div>
+
+  <script type="module">
+    import { createKonturHero } from './kontur-engine.js';
+
+    const params = new URLSearchParams(location.search);
+    const forceFallback = params.get('fallback') === '1';
+    const stage = document.getElementById('kontur-stage');
+    const statsEl = document.getElementById('stats');
+    const toggleBtn = stage.querySelector('[data-kontur-toggle]');
+
+    let instance = null;
+    function mount(fallbackMode) {
+      if (instance) instance.destroy();
+      const img = stage.querySelector('[data-kontur-fallback]');
+      delete img.dataset.enhanced;
+      instance = createKonturHero(stage, {
+        forceFallback: fallbackMode,
+        autoPlay: params.get('autoplay') !== '0',
+        onTelemetry(stats) {
+          statsEl.textContent = JSON.stringify(stats, null, 2);
+          if (toggleBtn) {
+            toggleBtn.textContent = stats.state === 'playing' ? 'Jeda' : stats.reducedMotion ? 'Pose →' : 'Putar';
+          }
+        },
+      });
+      if (fallbackMode) {
+        statsEl.textContent = JSON.stringify(instance.getStats(), null, 2);
+      }
+      window.__konturPoC = instance;
+    }
+
+    mount(forceFallback);
+
+    document.getElementById('pose-0').onclick = () => instance.setPose(0);
+    document.getElementById('pose-mid').onclick = () => instance.setPose(0.5);
+    document.getElementById('pose-end').onclick = () => instance.setPose(1);
+    let simFallback = forceFallback;
+    document.getElementById('toggle-fallback').onclick = () => {
+      simFallback = !simFallback;
+      mount(simFallback);
+    };
+  </script>
+</body>
+</html>

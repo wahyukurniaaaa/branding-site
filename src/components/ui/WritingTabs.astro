@@ -1,0 +1,66 @@
+---
+interface Props {
+  active: 'insights' | 'lab';
+}
+
+const { active } = Astro.props;
+---
+
+<section class="writing-index">
+  <h1>Tulisan</h1>
+  <nav class="writing-tabs" aria-label="Kategori tulisan">
+    <a href="/blog/" aria-current={active === 'insights' ? 'page' : undefined}>Insights</a>
+    <a href="/lab/" aria-current={active === 'lab' ? 'page' : undefined}>AI &amp; Automation Lab</a>
+  </nav>
+</section>
+
+<style>
+  .writing-index {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 52px 35px;
+    flex-wrap: wrap;
+  }
+
+  .writing-tabs {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .writing-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    font-size: var(--text-action);
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color var(--motion-feedback) var(--motion-ease);
+  }
+
+  .writing-tabs a:hover {
+    color: var(--accent);
+  }
+
+  .writing-tabs a[aria-current='page'] {
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--accent);
+  }
+
+  @media (max-width: 599px) {
+    .writing-index {
+      padding-block: 40px 24px;
+      gap: 20px;
+    }
+
+    .writing-tabs {
+      gap: 15px;
+    }
+
+    .writing-tabs a {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

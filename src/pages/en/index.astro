@@ -1,0 +1,170 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import Button from '@components/ui/Button.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import DisclosureNote from '@components/ui/DisclosureNote.astro';
+import EmailAction from '@components/ui/EmailAction.astro';
+import PortraitStage from '@components/ui/PortraitStage.astro';
+
+import { SITE } from '@lib/site';
+---
+
+<BaseLayout
+  title="Wahyu Kurnia Prambudi — Senior Software Engineer (English Summary)"
+  description="Senior Software Engineer specializing in backend systems for enterprise applications. Open to senior and lead engineering roles, including international remote work."
+  lang="en"
+  currentPath="/en/"
+  alternateUrl="/"
+>
+  <Container>
+    <section class="hero" aria-labelledby="hero-name-en">
+      <div class="hero-bio">
+        <h1 id="hero-name-en" class="t-display-name">
+          Wahyu Kurnia<br />Prambudi
+        </h1>
+        <div class="t-role hero-role">Senior Software Engineer</div>
+        <p class="t-lead hero-summary">
+          I design backend systems for enterprise applications. I’m open to senior and lead
+          engineering roles, including international remote work.
+        </p>
+        <ActionRow>
+          <Button href="/en/#contact">Discuss a role</Button>
+          <TextLink href="/en/#work" icon="arrow-down">Selected work</TextLink>
+        </ActionRow>
+      </div>
+
+      <PortraitStage alt="Portrait of Wahyu Kurnia Prambudi" lang="en" />
+    </section>
+
+    <Chapter id="work" number="01" label="Selected work">
+      <div class="t-eyebrow">SmartOffice</div>
+      <h2 class="work-headline">When the connection returns, servers sync automatically.</h2>
+      <p class="chapter-copy">
+        I designed and implemented the MQTT-based synchronization. In production, users no longer
+        need to initiate the process manually.
+      </p>
+      <TextLink href="/work/smartoffice/">Full case study in Indonesian</TextLink>
+    </Chapter>
+
+    <Chapter id="team" number="02" label="How I work">
+      <h2>Helping the team move forward</h2>
+      <p class="chapter-copy">
+        As a tech lead, I assigned work with clear requirements, reviewed code and worked with the
+        product owner to resolve open business rules.
+      </p>
+      <p class="chapter-copy">
+        Day to day, I build with PHP/Laravel, Go, TypeScript, and PostgreSQL on the backend,
+        alongside Next.js, Astro, React, Svelte, Bun, React Native, and Flutter for web and mobile.
+      </p>
+    </Chapter>
+
+    <Chapter id="contact" number="03" label="Contact">
+      <h2>Discuss a role</h2>
+      <p class="chapter-copy">
+        Tell me about your team, its challenges and the role you have in mind.
+      </p>
+      <ActionRow class="contact-channels">
+        <EmailAction lang="en" />
+        <TextLink href={SITE.linkedin} external={true}>LinkedIn</TextLink>
+      </ActionRow>
+
+      <div class="invites">
+        <DisclosureNote summary="Discuss coaching">
+          <p>Share your goals, experience and a topic you would like to work through.</p>
+          <TextLink href={`mailto:${SITE.email}?subject=Coaching%20discussion`}>
+            Send an email
+          </TextLink>
+        </DisclosureNote>
+
+        <DisclosureNote summary="Invite me to speak">
+          <p>Include your topic, audience, date and the location or online format.</p>
+          <TextLink href={`mailto:${SITE.email}?subject=Speaking%20invitation`}>
+            Send an email
+          </TextLink>
+        </DisclosureNote>
+      </div>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-bio {
+    padding-block: 78px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-role {
+    margin-top: 26px;
+  }
+
+  .hero-summary {
+    margin-block: 21px 34px;
+    max-width: 40ch;
+  }
+
+  .work-headline {
+    font-size: var(--text-heading-page);
+    line-height: var(--leading-heading-page);
+    margin-top: var(--space-4);
+  }
+
+  .chapter-copy {
+    margin-block: 20px 24px;
+  }
+
+  .contact-channels {
+    margin-block: 18px 0;
+  }
+
+  .invites {
+    border-top: 1px solid var(--line-rule);
+    padding-top: 24px;
+    margin-top: 32px;
+  }
+
+  .invites :global(.disclosure__body p) {
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 1199px) {
+    .hero-bio {
+      padding-block: 64px;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .hero {
+      display: block;
+    }
+
+    .hero-bio {
+      padding-block: 52px 20px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero-bio {
+      padding-block: 24px 8px;
+    }
+
+    .hero-role {
+      margin-top: 14px;
+    }
+
+    .hero-summary {
+      margin-block: 12px 20px;
+    }
+  }
+</style>

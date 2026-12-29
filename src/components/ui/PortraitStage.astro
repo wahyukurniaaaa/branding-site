@@ -1,0 +1,144 @@
+---
+import { Picture } from 'astro:assets';
+import portraitWahyu from '@/assets/portrait-wahyu.png';
+
+interface Props {
+  alt?: string;
+  lang?: 'id' | 'en';
+  autoPlay?: boolean;
+}
+
+const { alt = 'Potret Wahyu Kurnia Prambudi', lang = 'id', autoPlay = true } = Astro.props;
+---
+
+<div
+  class="hero-art"
+  data-kontur-stage
+  data-kontur-lang={lang}
+  data-kontur-autoplay={String(autoPlay)}
+  data-kontur-state="static"
+>
+  <Picture
+    src={portraitWahyu}
+    widths={[480, 720, 900]}
+    sizes="(max-width: 959px) 92vw, 560px"
+    formats={['avif', 'webp']}
+    alt={alt}
+    class="hero-portrait"
+    fetchpriority="high"
+    loading="eager"
+    decoding="async"
+    data-kontur-fallback
+  />
+
+  <canvas
+    class="hero-canvas"
+    width="1024"
+    height="970"
+    role="img"
+    aria-label={alt}
+    hidden
+    data-kontur-canvas></canvas>
+</div>
+
+<script>
+  import { initKonturStages } from '@scripts/kontur-engine';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKonturStages, { once: true });
+  } else {
+    initKonturStages();
+  }
+</script>
+
+<style>
+  .hero-art {
+    position: relative;
+    align-self: stretch;
+    margin-right: calc(var(--container-margin) * -1);
+    margin-left: -64px;
+    min-height: 634px;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-art :global(picture) {
+    width: min(86%, 540px);
+    display: block;
+  }
+
+  .hero-art :global(.hero-portrait) {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(1) contrast(1.06) brightness(0.95);
+    -webkit-mask-image:
+      linear-gradient(to top, transparent 0%, #000 18%, #000 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to top, transparent 0%, #000 18%, #000 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .hero-art :global(.hero-portrait[data-enhanced='true']) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 26%;
+  }
+
+  .hero-canvas[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .hero-art {
+      margin-left: -16px;
+      min-height: 555px;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .hero-art {
+      margin-inline: calc(var(--container-margin) * -1);
+      min-height: 0;
+      height: min(90vw, 590px);
+    }
+
+    .hero-art :global(picture) {
+      width: min(88%, 440px);
+    }
+
+    .hero-canvas {
+      object-fit: contain;
+      object-position: center bottom;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero-art {
+      height: 98vw;
+      max-height: 520px;
+    }
+
+    .hero-canvas {
+      object-fit: cover;
+      object-position: center 26%;
+    }
+  }
+</style>

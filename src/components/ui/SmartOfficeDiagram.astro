@@ -1,0 +1,65 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const { caption = 'Skema konseptual · Koneksi berkala' } = Astro.props;
+const lines = Array.from({ length: 13 }, (_, i) => i);
+---
+
+<figure class="diagram-figure">
+  <svg
+    class="diagram"
+    viewBox="0 0 440 282"
+    role="img"
+    aria-label="Dua kelompok garis terpisah saat koneksi putus, lalu tersambung saat internet tersedia"
+  >
+    {
+      lines.map((i) => {
+        const y = 50 + i * 11;
+        return (
+          <>
+            <path
+              d={`M16 ${y} C120 ${y} 106 ${245 - 13 * i} 193 ${205 - 9 * i}`}
+              fill="none"
+              stroke="#bdc0c5"
+              stroke-width="1.2"
+            />
+            <path
+              d={`M251 ${205 - 9 * i} C330 ${182 - 12 * i} 322 ${65 + i * 11} 420 ${65 + i * 11}`}
+              fill="none"
+              stroke="#bdc0c5"
+              stroke-width="1.2"
+            />
+          </>
+        );
+      })
+    }
+    <path
+      d="M16 181 C120 181 106 89 193 97 L251 97 C330 38 322 197 420 197"
+      fill="none"
+      stroke="#ff5728"
+      stroke-width="4"></path>
+    <g fill="#bdc0c5" font-family="IBM Plex Mono, monospace" font-size="16">
+      <text x="16" y="251">Server asal</text>
+      <text text-anchor="end" x="420" y="251">Server tujuan</text>
+    </g>
+  </svg>
+  <figcaption class="t-meta diagram-caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .diagram-figure {
+    margin: 0;
+  }
+
+  .diagram {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .diagram-caption {
+    margin-top: 13px;
+  }
+</style>

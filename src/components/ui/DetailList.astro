@@ -1,0 +1,53 @@
+---
+export interface DetailItem {
+  term: string;
+  description: string;
+}
+
+interface Props {
+  items: readonly DetailItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="detail-list">
+  {
+    items.map((item) => (
+      <div class="detail-row">
+        <dt>{item.term}</dt>
+        <dd>{item.description}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .detail-list {
+    margin-block: var(--space-5);
+  }
+
+  .detail-row {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 22px;
+    border-top: 1px solid var(--line-rule);
+    padding-block: 18px;
+  }
+
+  .detail-row dt {
+    color: var(--text-secondary);
+  }
+
+  .detail-row dd {
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 599px) {
+    .detail-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>

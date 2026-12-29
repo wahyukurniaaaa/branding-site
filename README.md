@@ -33,17 +33,17 @@ Situs personal branding saya yang dibangun dengan **Astro** dan di-deploy secara
 
 ## 🛠️ Tech Stack
 
-| Kategori | Teknologi |
-|----------|-----------|
-| Framework | [Astro](https://astro.build/) v5.x |
-| UI Library | [React](https://react.dev/) v19.x |
-| Styling | [Tailwind CSS](https://tailwindcss.com/) v3.x + [DaisyUI](https://daisyui.com/) |
-| Icons | [Iconify](https://iconify.design/) (MDI, Remix Icons, Simple Icons) |
-| Animation | [GSAP](https://greensock.com/gsap/) |
-| Language | TypeScript |
-| Analytics | [Vercel Analytics](https://vercel.com/analytics) |
-| Build | Static HTML (SSG) |
-| Deployment | GitHub Actions + VPS (Nginx) |
+| Kategori   | Teknologi                                                                       |
+| ---------- | ------------------------------------------------------------------------------- |
+| Framework  | [Astro](https://astro.build/) v5.x                                              |
+| UI Library | [React](https://react.dev/) v19.x                                               |
+| Styling    | [Tailwind CSS](https://tailwindcss.com/) v3.x + [DaisyUI](https://daisyui.com/) |
+| Icons      | [Iconify](https://iconify.design/) (MDI, Remix Icons, Simple Icons)             |
+| Animation  | [GSAP](https://greensock.com/gsap/)                                             |
+| Language   | TypeScript                                                                      |
+| Analytics  | [Vercel Analytics](https://vercel.com/analytics)                                |
+| Build      | Static HTML (SSG)                                                               |
+| Deployment | GitHub Actions + VPS (Nginx)                                                    |
 
 ---
 
@@ -84,31 +84,31 @@ branding-site/
 
 ## 🎨 Tema Tersedia
 
-| Tema | Mode Light | Mode Dark |
-|------|------------|-----------|
-| `platinum` | Ultra premium gray | Sophisticated dark |
-| `blue` | Professional blue | Deep blue |
-| `red` | Vibrant red | Warm red |
-| `green` | Fresh green | Forest green |
-| `cyber` | Yellow-red | Cyan-neon |
-| `sunset` | Pink-orange gradient | Electric twilight |
-| `pink` | - | Hot pink |
+| Tema       | Mode Light           | Mode Dark          |
+| ---------- | -------------------- | ------------------ |
+| `platinum` | Ultra premium gray   | Sophisticated dark |
+| `blue`     | Professional blue    | Deep blue          |
+| `red`      | Vibrant red          | Warm red           |
+| `green`    | Fresh green          | Forest green       |
+| `cyber`    | Yellow-red           | Cyan-neon          |
+| `sunset`   | Pink-orange gradient | Electric twilight  |
+| `pink`     | -                    | Hot pink           |
 
 ---
 
 ## 📄 Halaman
 
-| Route | Deskripsi |
-|-------|-----------|
-| `/` | Homepage dengan Hero, About, Experience, Skills, Projects |
-| `/blog` | Daftar blog posts |
-| `/blog/[slug]` | Detail blog post (MDX) |
-| `/neovim` | Neovim mode homepage |
-| `/neovim/about` | About page (Neovim style) |
-| `/neovim/projects` | Projects page (Neovim style) |
-| `/neovim/contact` | Contact page (Neovim style) |
-| `/neovim/help` | Help/keybindings page |
-| `/rss.xml` | RSS feed untuk blog |
+| Route              | Deskripsi                                                 |
+| ------------------ | --------------------------------------------------------- |
+| `/`                | Homepage dengan Hero, About, Experience, Skills, Projects |
+| `/blog`            | Daftar blog posts                                         |
+| `/blog/[slug]`     | Detail blog post (MDX)                                    |
+| `/neovim`          | Neovim mode homepage                                      |
+| `/neovim/about`    | About page (Neovim style)                                 |
+| `/neovim/projects` | Projects page (Neovim style)                              |
+| `/neovim/contact`  | Contact page (Neovim style)                               |
+| `/neovim/help`     | Help/keybindings page                                     |
+| `/rss.xml`         | RSS feed untuk blog                                       |
 
 ---
 
@@ -154,6 +154,7 @@ Hasil build ada di folder `dist/`, termasuk sitemap otomatis di `sitemap-index.x
 ### Data Konten
 
 Edit file `cv.json` untuk mengubah:
+
 - Informasi personal (nama, email, lokasi, summary)
 - Pengalaman kerja (responsibilities, skills)
 - Pendidikan
@@ -165,6 +166,7 @@ Edit file `cv.json` untuk mengubah:
 ### Tema
 
 Tema dapat diubah melalui `cv.json`:
+
 ```json
 {
   "basics": {
@@ -178,6 +180,7 @@ Opsi tema: `platinum`, `blue`, `red`, `green`, `cyber`, `sunset`, `pink`
 ### SEO
 
 SEO dikonfigurasi otomatis di `Layout.astro`:
+
 - Meta tags (title, description, keywords)
 - Open Graph untuk Facebook/LinkedIn
 - Twitter Cards
@@ -189,9 +192,9 @@ SEO dikonfigurasi otomatis di `Layout.astro`:
 
 ## ⌨️ Keyboard Shortcuts
 
-| Shortcut | Aksi |
-|----------|------|
-| `Ctrl+K` | Buka command palette |
+| Shortcut | Aksi                  |
+| -------- | --------------------- |
+| `Ctrl+K` | Buka command palette  |
 | `Escape` | Tutup command palette |
 
 ---
@@ -212,11 +215,11 @@ Situs ini menggunakan **GitHub Actions** untuk auto-deploy ke VPS.
 
 Tambahkan secrets berikut di repository GitHub:
 
-| Secret | Deskripsi |
-|--------|-----------|
+| Secret    | Deskripsi                    |
+| --------- | ---------------------------- |
 | `SSH_KEY` | Private key untuk SSH ke VPS |
-| `HOST` | IP address atau domain VPS |
-| `USER` | Username SSH di VPS |
+| `HOST`    | IP address atau domain VPS   |
+| `USER`    | Username SSH di VPS          |
 
 ### Alternative Deployment
 
@@ -232,14 +235,14 @@ npm run deploy:cloudflare
 
 ## 📝 Scripts
 
-| Command | Deskripsi |
-|---------|-----------|
-| `npm run dev` | Jalankan development server |
-| `npm run build` | Build untuk production |
-| `npm run preview` | Preview hasil build |
-| `npm run astro` | Akses Astro CLI |
-| `npm run deploy:vercel` | Deploy ke Vercel |
-| `npm run deploy:cloudflare` | Deploy ke Cloudflare Pages |
+| Command                     | Deskripsi                   |
+| --------------------------- | --------------------------- |
+| `npm run dev`               | Jalankan development server |
+| `npm run build`             | Build untuk production      |
+| `npm run preview`           | Preview hasil build         |
+| `npm run astro`             | Akses Astro CLI             |
+| `npm run deploy:vercel`     | Deploy ke Vercel            |
+| `npm run deploy:cloudflare` | Deploy ke Cloudflare Pages  |
 
 ---
 

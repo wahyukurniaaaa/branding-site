@@ -1,0 +1,113 @@
+/*
+ * Design Tokens — Step 6B (The Living Architecture · Kontur)
+ * Source of truth: docs/06-wireframe-design-system.md#sistem
+ */
+
+:root {
+  /* Color tokens */
+  --surface-base: #0c0d10;
+  --surface-subtle: #191a1e;
+  --text-primary: #f1f2ed;
+  --text-secondary: #bdc0c5;
+  --line-rule: #36373b;
+  --line-control: #83868d;
+  --accent: #ff5728;
+  --accent-hover: #ff7147;
+  --focus-ring: #f1f2ed;
+  --feedback-error: #ffaba3;
+
+  /* Typography families (self-hosted via @fontsource) */
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typography scale — desktop default (mobile overrides below) */
+  --text-display-name: clamp(3.25rem, 6.8vw, 5.5rem); /* 52px -> 88px */
+  --leading-display-name: 0.965;
+  --tracking-display-name: -0.02em;
+
+  --text-heading-page: clamp(2.25rem, 3.65vw, 3.25rem); /* 36px -> 52px */
+  --leading-heading-page: 1.12;
+
+  --text-heading-section: clamp(1.75rem, 2.5vw, 2.25rem); /* 28px -> 36px */
+  --leading-heading-section: 1.2;
+
+  --text-heading-role: clamp(1.375rem, 2vw, 1.875rem); /* 22px -> 30px */
+  --leading-heading-role: 1.24;
+
+  --text-body-lead: clamp(1.125rem, 1.4vw, 1.3125rem); /* 18px -> 21px */
+  --leading-body-lead: 1.52;
+
+  --text-body-reading: 1.125rem; /* 18px */
+  --leading-body-reading: 1.65;
+
+  --text-action: 1rem; /* 16px */
+  --leading-action: 1.4;
+
+  --text-meta: 0.875rem; /* 14px */
+  --leading-meta: 1.5;
+
+  /* Spacing tokens (4px base grid) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+  --space-9: 6rem; /* 96px */
+  --space-10: 8rem; /* 128px */
+
+  /* Layout & grid */
+  --container-max: 80rem; /* 1280px */
+  --container-margin: 3.75rem; /* 60px desktop */
+  --grid-gutter: 1.5rem; /* 24px */
+  --measure-reading: 65ch;
+  --measure-summary: 42ch;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-control: 4px;
+
+  /* Touch & control sizing */
+  --target-min: 2.75rem; /* 44px */
+  --button-min-h: 3.25rem; /* 52px */
+
+  /* Motion tokens */
+  --motion-none: 0ms;
+  --motion-feedback: 120ms;
+  --motion-reveal: 200ms;
+  --motion-scene: 950ms;
+  --motion-sequence: 12700ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --container-margin: 2.5rem; /* 40px */
+  }
+}
+
+@media (max-width: 959px) {
+  :root {
+    --container-margin: 2rem; /* 32px */
+    --grid-gutter: 1.25rem; /* 20px */
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --container-margin: 1.25rem; /* 20px */
+    --grid-gutter: 1rem; /* 16px */
+    --text-body-reading: 1.0625rem; /* 17px */
+    --leading-body-reading: 1.58;
+    --text-meta: 0.8125rem; /* 13px */
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --container-margin: 1rem; /* 16px */
+  }
+}

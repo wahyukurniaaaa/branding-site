@@ -1,0 +1,577 @@
+<!doctype html><html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wahyu Kurnia Prambudi · Wireframe beranda</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.4 Arial,sans-serif;color:var(--foreground,#222);margin:0}
+main{max-width:1200px;margin:auto}
+button,select{font:inherit;cursor:pointer;min-height:38px;color:inherit}
+button{background:none;border:none;padding:0}
+button:focus-visible,select:focus-visible,#pane:focus-visible{outline:2px dashed currentColor;outline-offset:-3px}
+header{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+header button{min-width:0;text-align:left;border-bottom:1px solid var(--border,#bbb);padding-bottom:7px}
+header b{display:block;margin-top:7px;font-weight:400}
+header svg{display:block;width:100%;height:auto;outline:1px solid #aaa;outline-offset:-1px}
+button[aria-pressed=true]{font-weight:bold}header button[aria-pressed=true]{box-shadow:inset 0 -3px currentColor;border-color:currentColor}
+button[aria-pressed=true] b{font-weight:700}
+#tools,nav,label,footer{display:flex;align-items:center}
+#tools,footer{justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin:6px 0}
+nav{gap:16px}label{gap:4px;min-height:42px;cursor:pointer}
+input{margin:0 2px;accent-color:var(--foreground,#333);width:15px;height:15px}
+nav button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+#pane{background:#dedede;overflow:auto;height:624px;scrollbar-color:#909090 #dedede;scrollbar-width:thin;border:1px solid #aaa;outline-color:#333}
+#pane svg{width:100%;height:auto;max-width:1200px;display:block;margin:auto}
+#pane.phone svg{max-width:390px}
+#pane.zoom svg{width:1200px}#pane.zoom.phone svg{width:390px}
+.no-lines .contour{display:none}
+#pane [role=button]{cursor:pointer}
+#pane [role=button]:hover rect,#pane [role=button]:focus rect{stroke:#333;stroke-width:2;stroke-dasharray:4 3}
+select{background:var(--background,white);border:1px solid var(--border,#aaa);padding:3px 5px}
+footer button{text-decoration:underline}
+#note{display:block;margin:0 0 5px;min-height:44px}
+#note b{font-weight:bold}
+@media(max-width:570px){body{font-size:13px}header{gap:7px}header b{font-size:12px}#pane{height:615px}#tools{gap:0 10px}nav{gap:12px}#note{min-height:82px}}
+</style>
+<main>
+<header aria-label="Pilihan komposisi">
+<button aria-pressed="true"><b>A · Profil</b></button>
+<button aria-pressed="false"><b>B · Editorial</b></button>
+<button aria-pressed="false"><b>C · Bukti</b></button>
+</header>
+<div id="tools">
+<nav aria-label="Ukuran gambar"><button>Desktop</button><button>Ponsel</button></nav>
+<nav aria-label="Lapisan"><label><input type="checkbox" id="grid">Grid</label><label><input type="checkbox" checked id="show">Kontur</label><label><input type="checkbox" id="zoom">1∶1</label></nav>
+</div>
+<div id="pane" tabindex="0" role="region" aria-label="Gulir wireframe beranda"></div>
+<footer><select aria-label="Lompat ke bagian">
+<option value="start">Pengantar</option><option value="work">Proyek</option><option value="how">Cara kerja</option><option value="services">Layanan</option><option value="contact">Kontak</option></select>
+<button id="back">Kembali ke atas ↑</button>
+</footer>
+<div role="status" id="note"></div>
+</main>
+<template id="p0d"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2225" viewBox="0 0 1200 2225" font-family="Arial, sans-serif" role="img" aria-label="Wireframe desktop Profil berdampingan" data-start="0" data-work="663" data-how="1151" data-services="1477" data-contact="1921">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="51" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">Wahyu Kurnia</text>
+<text x="430" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek</text>
+<text x="540" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="682" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="811" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="1140" y="50" text-anchor="end" font-size="18" letter-spacing="0.00" font-weight="400" fill="#242424">English summary ↗</text>
+<path d="M60 82 L1140 82" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="215" text-anchor="start" font-size="66" letter-spacing="-2.24" font-weight="700" fill="#222">Wahyu Kurnia</text>
+<text x="60" y="289" text-anchor="start" font-size="66" letter-spacing="-2.24" font-weight="700" fill="#222">Prambudi</text>
+<text x="60" y="355" text-anchor="start" font-size="34" letter-spacing="-1.16" font-weight="700" fill="#242424">Senior Software Engineer</text>
+<text x="60" y="409" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang backend untuk aplikasi</text>
+<text x="60" y="441" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">enterprise. Terbuka untuk posisi senior</text>
+<text x="60" y="473" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">atau lead, termasuk kerja remote.</text>
+<rect x="60" y="522" width="250" height="56" fill="#333"/>
+<text x="185.0" y="556.46" text-anchor="middle" font-size="19" letter-spacing="0.00" font-weight="700" fill="white">Bahas peluang kerja</text>
+<text x="350" y="557" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Lihat proyek  →</text>
+<g transform="translate(612 113) scale(1.05600 1.08125)" aria-label="Area potret setengah badan">
+<path d="M0 0H500V480H0Z" fill="#f3f3f3"/>
+<g class="contour" fill="none" stroke="#868686" stroke-width="1.7">
+<path d="M25 464 C105 332 -14 94 165 91 S327 166 392 79 Q440 14 500 27"/>
+<path d="M34 464 C114 332 -5 103 165 100 S327 175 392 88 Q440 23 500 36"/>
+<path d="M43 464 C123 332 4 112 165 109 S327 184 392 97 Q440 32 500 45"/>
+<path d="M52 464 C132 332 13 121 165 118 S327 193 392 106 Q440 41 500 54"/>
+</g>
+<path fill="#bababa" d="M58 480L70 350Q77 307 118 294L199 261L209 204H290L301 261L382 294Q423 307 430 350L442 480Z"/>
+<path fill="#a3a3a3" d="M166 143 Q154 43 245 38 Q337 33 333 140 C349 128 347 180 325 188 Q303 249 251 251 Q202 249 177 188 C155 181 149 131 166 143"/>
+<path d="M188 267Q249 304 312 267" stroke="#999" fill="none" stroke-width="2"/>
+<g class="contour" fill="none" stroke="#555" stroke-width="2.2">
+<path d="M0 438 C104 175 110 517 197 398 S265 355 336 406 Q397 456 500 240"/>
+<path d="M0 446 C104 183 110 525 197 406 S265 363 336 414 Q397 464 500 248"/>
+<path d="M0 454 C104 191 110 533 197 414 S265 371 336 422 Q397 472 500 256"/>
+<path d="M0 462 C104 199 110 541 197 422 S265 379 336 430 Q397 480 500 264"/>
+</g></g>
+<path d="M60 663 L1140 663" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="733" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek pilihan</text>
+<text x="428" y="733" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">SmartOffice</text>
+<text x="428" y="798" text-anchor="start" font-size="45" letter-spacing="-1.53" font-weight="700" fill="#222">Saat internet kembali, data</text>
+<text x="428" y="849" text-anchor="start" font-size="45" letter-spacing="-1.53" font-weight="700" fill="#222">tersinkron otomatis.</text>
+<text x="428" y="907" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang dan membangun sinkronisasi antarserver.</text>
+<text x="428" y="938" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Sebelumnya, pengguna harus menjalankannya secara manual.</text>
+<text x="428" y="996" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Baca studi kasus SmartOffice  →</text>
+<path d="M60 1047 L1140 1047" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1102" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#242424">Phiro HCMS</text>
+<text x="428" y="1102" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Platform pengelolaan SDM untuk beberapa perusahaan.</text>
+<path d="M60 1151 L1140 1151" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1220" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="428" y="1220" text-anchor="start" font-size="36" letter-spacing="-1.22" font-weight="700" fill="#222">Ketika aturan bisnis masih berubah</text>
+<text x="428" y="1276" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Sebagai Tech Lead, saya membagi tugas yang alurnya sudah</text>
+<text x="428" y="1307" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">jelas. Saya bahas aturan yang belum pasti dengan Product</text>
+<text x="428" y="1338" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Owner. Saya meninjau kode dan menguji alur utama dengan</text>
+<text x="428" y="1369" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">unit test dan Playwright.</text>
+<text x="428" y="1427" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Bahas peluang kerja  →</text>
+<path d="M60 1477 L1140 1477" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1546" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="428" y="1546" text-anchor="start" font-size="30" letter-spacing="-1.02" font-weight="700" fill="#242424">Otomasi proses manual</text>
+<text x="428" y="1592" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan langkah yang paling menyita waktu.</text>
+<text x="428" y="1622" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Kita petakan bagian yang bisa diotomasi.</text>
+<text x="428" y="1673" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Ceritakan proses Anda  →</text>
+<path d="M428 1706 L1140 1706" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="428" y="1740" text-anchor="start" font-size="30" letter-spacing="-1.02" font-weight="700" fill="#242424">Integrasi AI ke aplikasi</text>
+<text x="428" y="1786" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Bawa contoh data dan hasil yang dituju.</text>
+<text x="428" y="1816" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Kita tentukan kapan hasil perlu diperiksa.</text>
+<text x="428" y="1867" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Diskusikan kebutuhan integrasi  →</text>
+<path d="M60 1921 L1140 1921" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1988" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="428" y="1986" text-anchor="start" font-size="34" letter-spacing="-1.16" font-weight="700" fill="#242424">Mencari engineer untuk tim Anda?</text>
+<text x="428" y="2040" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan peran dan tantangan tim lewat email atau LinkedIn.</text>
+<text x="428" y="2101" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Kirim email  →</text>
+<text x="618" y="2101" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">LinkedIn  →</text>
+<text x="428" y="2160" text-anchor="start" font-size="18" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Usulkan kolaborasi  →</text>
+<text x="705" y="2160" text-anchor="start" font-size="18" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">GitHub  →</text>
+</svg></template>
+<template id="p0m"><svg xmlns="http://www.w3.org/2000/svg" width="390" height="2333" viewBox="0 0 390 2333" font-family="Arial, sans-serif" role="img" aria-label="Wireframe mobile Profil berdampingan" data-start="0" data-work="801" data-how="1227" data-services="1576" data-contact="1983">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="32" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424">Wahyu Kurnia</text>
+<text x="370" y="32" text-anchor="end" font-size="14" letter-spacing="0.00" font-weight="400" fill="#242424">English summary ↗</text>
+<text x="20" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek</text>
+<text x="101" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="205" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="297" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<path d="M20 95 L370 95" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="155" text-anchor="start" font-size="43" letter-spacing="-1.46" font-weight="700" fill="#222">Wahyu Kurnia</text>
+<text x="20" y="200" text-anchor="start" font-size="43" letter-spacing="-1.46" font-weight="700" fill="#222">Prambudi</text>
+<text x="20" y="242" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#242424">Senior Software Engineer</text>
+<text x="20" y="282" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang backend untuk aplikasi</text>
+<text x="20" y="305" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">enterprise. Terbuka untuk posisi senior</text>
+<text x="20" y="328" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">atau lead, termasuk kerja remote.</text>
+<rect x="20" y="353" width="194" height="48" fill="#333"/>
+<text x="117.0" y="382.1" text-anchor="middle" font-size="15" letter-spacing="0.00" font-weight="700" fill="white">Bahas peluang kerja</text>
+<text x="236" y="383" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Lihat proyek  →</text>
+<g transform="translate(20 429) scale(0.70000 0.70833)" aria-label="Area potret setengah badan">
+<path d="M0 0H500V480H0Z" fill="#f3f3f3"/>
+<g class="contour" fill="none" stroke="#868686" stroke-width="1.7">
+<path d="M25 464 C105 332 -14 94 165 91 S327 166 392 79 Q440 14 500 27"/>
+<path d="M34 464 C114 332 -5 103 165 100 S327 175 392 88 Q440 23 500 36"/>
+<path d="M43 464 C123 332 4 112 165 109 S327 184 392 97 Q440 32 500 45"/>
+<path d="M52 464 C132 332 13 121 165 118 S327 193 392 106 Q440 41 500 54"/>
+</g>
+<path fill="#bababa" d="M58 480L70 350Q77 307 118 294L199 261L209 204H290L301 261L382 294Q423 307 430 350L442 480Z"/>
+<path fill="#a3a3a3" d="M166 143 Q154 43 245 38 Q337 33 333 140 C349 128 347 180 325 188 Q303 249 251 251 Q202 249 177 188 C155 181 149 131 166 143"/>
+<path d="M188 267Q249 304 312 267" stroke="#999" fill="none" stroke-width="2"/>
+<g class="contour" fill="none" stroke="#555" stroke-width="2.2">
+<path d="M0 438 C104 175 110 517 197 398 S265 355 336 406 Q397 456 500 240"/>
+<path d="M0 446 C104 183 110 525 197 406 S265 363 336 414 Q397 464 500 248"/>
+<path d="M0 454 C104 191 110 533 197 414 S265 371 336 422 Q397 472 500 256"/>
+<path d="M0 462 C104 199 110 541 197 422 S265 379 336 430 Q397 480 500 264"/>
+</g></g>
+<path d="M20 801 L370 801" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="845" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek pilihan  /  SmartOffice</text>
+<text x="20" y="892" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#222">Saat internet kembali,</text>
+<text x="20" y="922" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#222">data tersinkron otomatis.</text>
+<text x="20" y="967" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang dan membangun</text>
+<text x="20" y="990" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">sinkronisasi antarserver. Sebelumnya,</text>
+<text x="20" y="1013" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">pengguna memulainya secara manual.</text>
+<text x="20" y="1060" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Baca studi kasus SmartOffice  →</text>
+<path d="M20 1095 L370 1095" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1136" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Phiro HCMS</text>
+<text x="20" y="1168" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Platform pengelolaan SDM untuk</text>
+<text x="20" y="1191" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">beberapa perusahaan.</text>
+<path d="M20 1227 L370 1227" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1277" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="20" y="1324" text-anchor="start" font-size="24" letter-spacing="0.00" font-weight="700" fill="#222">Ketika aturan bisnis</text>
+<text x="20" y="1354" text-anchor="start" font-size="24" letter-spacing="0.00" font-weight="700" fill="#222">masih berubah</text>
+<text x="20" y="1394" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Sebagai Tech Lead, saya membagi tugas</text>
+<text x="20" y="1417" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">yang alurnya sudah jelas. Saya bahas</text>
+<text x="20" y="1440" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">aturan yang belum pasti dengan Product</text>
+<text x="20" y="1463" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Owner. Saya meninjau kode dan menguji</text>
+<text x="20" y="1486" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">alur utama.</text>
+<text x="20" y="1534" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Bahas peluang kerja  →</text>
+<path d="M20 1576 L370 1576" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1626" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="20" y="1672" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Otomasi proses manual</text>
+<text x="20" y="1706" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan langkah yang menyita waktu.</text>
+<text x="20" y="1729" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Kita petakan bagian yang bisa diotomasi.</text>
+<text x="20" y="1775" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Ceritakan proses Anda  →</text>
+<path d="M20 1806 L370 1806" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1836" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Integrasi AI ke aplikasi</text>
+<text x="20" y="1870" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Bawa contoh data dan hasil yang dituju.</text>
+<text x="20" y="1893" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Kita tentukan kapan hasil perlu diperiksa.</text>
+<text x="20" y="1939" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Diskusikan kebutuhan integrasi  →</text>
+<path d="M20 1983 L370 1983" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="2033" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="20" y="2081" text-anchor="start" font-size="26" letter-spacing="0.00" font-weight="700" fill="#222">Mencari engineer</text>
+<text x="20" y="2113" text-anchor="start" font-size="26" letter-spacing="0.00" font-weight="700" fill="#222">untuk tim Anda?</text>
+<text x="20" y="2154" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan peran dan tantangan tim lewat</text>
+<text x="20" y="2177" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">email atau LinkedIn.</text>
+<text x="20" y="2227" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Kirim email  →</text>
+<text x="217" y="2227" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">LinkedIn  →</text>
+<text x="20" y="2283" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Usulkan kolaborasi  →</text>
+<text x="217" y="2283" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">GitHub  →</text>
+</svg></template>
+<template id="p1d"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2267" viewBox="0 0 1200 2267" font-family="Arial, sans-serif" role="img" aria-label="Wireframe desktop Potret editorial" data-start="0" data-work="846" data-how="1260" data-services="1566" data-contact="1893">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="51" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">Wahyu Kurnia</text>
+<text x="430" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek</text>
+<text x="540" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="682" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="811" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="1140" y="50" text-anchor="end" font-size="18" letter-spacing="0.00" font-weight="400" fill="#242424">English summary ↗</text>
+<path d="M60 82 L1140 82" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="600" y="208" text-anchor="middle" font-size="78" letter-spacing="-2.65" font-weight="700" fill="#242424">Wahyu Kurnia Prambudi</text>
+<g transform="translate(60 255) scale(1.24000 1.15417)" aria-label="Area potret setengah badan">
+<path d="M0 0H500V480H0Z" fill="#f3f3f3"/>
+<g class="contour" fill="none" stroke="#868686" stroke-width="1.7">
+<path d="M25 464 C105 332 -14 94 165 91 S327 166 392 79 Q440 14 500 27"/>
+<path d="M34 464 C114 332 -5 103 165 100 S327 175 392 88 Q440 23 500 36"/>
+<path d="M43 464 C123 332 4 112 165 109 S327 184 392 97 Q440 32 500 45"/>
+<path d="M52 464 C132 332 13 121 165 118 S327 193 392 106 Q440 41 500 54"/>
+</g>
+<path fill="#bababa" d="M58 480L70 350Q77 307 118 294L199 261L209 204H290L301 261L382 294Q423 307 430 350L442 480Z"/>
+<path fill="#a3a3a3" d="M166 143 Q154 43 245 38 Q337 33 333 140 C349 128 347 180 325 188 Q303 249 251 251 Q202 249 177 188 C155 181 149 131 166 143"/>
+<path d="M188 267Q249 304 312 267" stroke="#999" fill="none" stroke-width="2"/>
+<g class="contour" fill="none" stroke="#555" stroke-width="2.2">
+<path d="M0 438 C104 175 110 517 197 398 S265 355 336 406 Q397 456 500 240"/>
+<path d="M0 446 C104 183 110 525 197 406 S265 363 336 414 Q397 464 500 248"/>
+<path d="M0 454 C104 191 110 533 197 414 S265 371 336 422 Q397 472 500 256"/>
+<path d="M0 462 C104 199 110 541 197 422 S265 379 336 430 Q397 480 500 264"/>
+</g></g>
+<text x="704" y="398" text-anchor="start" font-size="49" letter-spacing="-1.67" font-weight="700" fill="#222">Senior Software</text>
+<text x="704" y="451" text-anchor="start" font-size="49" letter-spacing="-1.67" font-weight="700" fill="#222">Engineer</text>
+<text x="704" y="511" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang backend untuk</text>
+<text x="704" y="543" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">aplikasi enterprise. Terbuka untuk</text>
+<text x="704" y="575" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">posisi senior atau lead, termasuk</text>
+<text x="704" y="607" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">kerja remote.</text>
+<rect x="704" y="653" width="250" height="56" fill="#333"/>
+<text x="829.0" y="687.46" text-anchor="middle" font-size="19" letter-spacing="0.00" font-weight="700" fill="white">Bahas peluang kerja</text>
+<text x="704" y="757" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Lihat proyek  →</text>
+<path d="M60 846 L1140 846" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="912" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek pilihan  /  SmartOffice</text>
+<text x="60" y="986" text-anchor="start" font-size="40" letter-spacing="-1.36" font-weight="700" fill="#222">Saat internet kembali,</text>
+<text x="60" y="1035" text-anchor="start" font-size="40" letter-spacing="-1.36" font-weight="700" fill="#222">data tersinkron otomatis.</text>
+<text x="704" y="972" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang dan membangun</text>
+<text x="704" y="1002" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">sinkronisasi antarserver. Sebelumnya,</text>
+<text x="704" y="1032" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">pengguna memulainya secara manual.</text>
+<text x="704" y="1103" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Baca studi kasus SmartOffice  →</text>
+<path d="M60 1156 L1140 1156" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1211" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#242424">Phiro HCMS</text>
+<text x="428" y="1211" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Platform pengelolaan SDM untuk beberapa perusahaan.</text>
+<path d="M60 1260 L1140 1260" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1328" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="60" y="1397" text-anchor="start" font-size="40" letter-spacing="-1.36" font-weight="700" fill="#222">Saat aturan bisnis</text>
+<text x="60" y="1445" text-anchor="start" font-size="40" letter-spacing="-1.36" font-weight="700" fill="#222">masih berubah</text>
+<text x="704" y="1329" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Sebagai Tech Lead, saya membagi</text>
+<text x="704" y="1359" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">tugas dan membahas aturan yang</text>
+<text x="704" y="1389" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">belum pasti dengan Product Owner.</text>
+<text x="704" y="1419" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Saya meninjau kode dan menguji</text>
+<text x="704" y="1449" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">alur utama.</text>
+<text x="704" y="1513" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Bahas peluang kerja  →</text>
+<path d="M60 1566 L1140 1566" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1635" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="60" y="1703" text-anchor="start" font-size="30" letter-spacing="-1.02" font-weight="700" fill="#242424">Otomasi proses manual</text>
+<text x="60" y="1750" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan langkah yang paling menyita waktu.</text>
+<text x="60" y="1780" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Kita petakan bagian yang bisa diotomasi.</text>
+<text x="60" y="1836" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Ceritakan proses Anda  →</text>
+<text x="612" y="1703" text-anchor="start" font-size="30" letter-spacing="-1.02" font-weight="700" fill="#242424">Integrasi AI ke aplikasi</text>
+<text x="612" y="1750" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Bawa contoh data dan hasil yang dituju.</text>
+<text x="612" y="1780" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Kita tentukan kapan hasil perlu diperiksa.</text>
+<text x="612" y="1836" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Diskusikan kebutuhan integrasi  →</text>
+<path d="M60 1893 L1140 1893" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1960" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="60" y="2028" text-anchor="start" font-size="34" letter-spacing="-1.16" font-weight="700" fill="#242424">Mencari engineer untuk tim Anda?</text>
+<text x="60" y="2082" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan peran dan tantangan tim lewat email atau LinkedIn.</text>
+<text x="60" y="2143" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Kirim email  →</text>
+<text x="250" y="2143" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">LinkedIn  →</text>
+<text x="60" y="2202" text-anchor="start" font-size="18" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Usulkan kolaborasi  →</text>
+<text x="337" y="2202" text-anchor="start" font-size="18" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">GitHub  →</text>
+</svg></template>
+<template id="p1m"><svg xmlns="http://www.w3.org/2000/svg" width="390" height="2363" viewBox="0 0 390 2363" font-family="Arial, sans-serif" role="img" aria-label="Wireframe mobile Potret editorial" data-start="0" data-work="831" data-how="1257" data-services="1606" data-contact="2013">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="32" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424">Wahyu Kurnia</text>
+<text x="370" y="32" text-anchor="end" font-size="14" letter-spacing="0.00" font-weight="400" fill="#242424">English summary ↗</text>
+<text x="20" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek</text>
+<text x="101" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="205" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="297" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<path d="M20 95 L370 95" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="195" y="157" text-anchor="middle" font-size="44" letter-spacing="-1.50" font-weight="700" fill="#222">Wahyu Kurnia</text>
+<text x="195" y="203" text-anchor="middle" font-size="44" letter-spacing="-1.50" font-weight="700" fill="#222">Prambudi</text>
+<text x="195" y="243" text-anchor="middle" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">Senior Software Engineer</text>
+<g transform="translate(0 272) scale(0.78000 0.73958)" aria-label="Area potret setengah badan">
+<path d="M0 0H500V480H0Z" fill="#f3f3f3"/>
+<g class="contour" fill="none" stroke="#868686" stroke-width="1.7">
+<path d="M25 464 C105 332 -14 94 165 91 S327 166 392 79 Q440 14 500 27"/>
+<path d="M34 464 C114 332 -5 103 165 100 S327 175 392 88 Q440 23 500 36"/>
+<path d="M43 464 C123 332 4 112 165 109 S327 184 392 97 Q440 32 500 45"/>
+<path d="M52 464 C132 332 13 121 165 118 S327 193 392 106 Q440 41 500 54"/>
+</g>
+<path fill="#bababa" d="M58 480L70 350Q77 307 118 294L199 261L209 204H290L301 261L382 294Q423 307 430 350L442 480Z"/>
+<path fill="#a3a3a3" d="M166 143 Q154 43 245 38 Q337 33 333 140 C349 128 347 180 325 188 Q303 249 251 251 Q202 249 177 188 C155 181 149 131 166 143"/>
+<path d="M188 267Q249 304 312 267" stroke="#999" fill="none" stroke-width="2"/>
+<g class="contour" fill="none" stroke="#555" stroke-width="2.2">
+<path d="M0 438 C104 175 110 517 197 398 S265 355 336 406 Q397 456 500 240"/>
+<path d="M0 446 C104 183 110 525 197 406 S265 363 336 414 Q397 464 500 248"/>
+<path d="M0 454 C104 191 110 533 197 414 S265 371 336 422 Q397 472 500 256"/>
+<path d="M0 462 C104 199 110 541 197 422 S265 379 336 430 Q397 480 500 264"/>
+</g></g>
+<text x="20" y="664" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang backend untuk aplikasi</text>
+<text x="20" y="687" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">enterprise. Terbuka untuk posisi senior</text>
+<text x="20" y="710" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">atau lead, termasuk kerja remote.</text>
+<rect x="20" y="740" width="194" height="48" fill="#333"/>
+<text x="117.0" y="769.1" text-anchor="middle" font-size="15" letter-spacing="0.00" font-weight="700" fill="white">Bahas peluang kerja</text>
+<text x="236" y="770" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Lihat proyek  →</text>
+<path d="M20 831 L370 831" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="875" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek pilihan  /  SmartOffice</text>
+<text x="20" y="922" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#222">Saat internet kembali,</text>
+<text x="20" y="952" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#222">data tersinkron otomatis.</text>
+<text x="20" y="997" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang dan membangun</text>
+<text x="20" y="1020" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">sinkronisasi antarserver. Sebelumnya,</text>
+<text x="20" y="1043" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">pengguna memulainya secara manual.</text>
+<text x="20" y="1090" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Baca studi kasus SmartOffice  →</text>
+<path d="M20 1125 L370 1125" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1166" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Phiro HCMS</text>
+<text x="20" y="1198" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Platform pengelolaan SDM untuk</text>
+<text x="20" y="1221" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">beberapa perusahaan.</text>
+<path d="M20 1257 L370 1257" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1307" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="20" y="1354" text-anchor="start" font-size="24" letter-spacing="0.00" font-weight="700" fill="#222">Saat aturan bisnis</text>
+<text x="20" y="1384" text-anchor="start" font-size="24" letter-spacing="0.00" font-weight="700" fill="#222">masih berubah</text>
+<text x="20" y="1424" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Sebagai Tech Lead, saya membagi tugas</text>
+<text x="20" y="1447" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">yang alurnya sudah jelas. Saya bahas</text>
+<text x="20" y="1470" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">aturan yang belum pasti dengan Product</text>
+<text x="20" y="1493" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Owner. Saya meninjau kode dan menguji</text>
+<text x="20" y="1516" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">alur utama.</text>
+<text x="20" y="1564" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Bahas peluang kerja  →</text>
+<path d="M20 1606 L370 1606" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1656" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="20" y="1702" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Otomasi proses manual</text>
+<text x="20" y="1736" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan langkah yang menyita waktu.</text>
+<text x="20" y="1759" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Kita petakan bagian yang bisa diotomasi.</text>
+<text x="20" y="1805" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Ceritakan proses Anda  →</text>
+<path d="M20 1836 L370 1836" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1866" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Integrasi AI ke aplikasi</text>
+<text x="20" y="1900" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Bawa contoh data dan hasil yang dituju.</text>
+<text x="20" y="1923" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Kita tentukan kapan hasil perlu diperiksa.</text>
+<text x="20" y="1969" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Diskusikan kebutuhan integrasi  →</text>
+<path d="M20 2013 L370 2013" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="2063" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="20" y="2111" text-anchor="start" font-size="26" letter-spacing="0.00" font-weight="700" fill="#222">Mencari engineer</text>
+<text x="20" y="2143" text-anchor="start" font-size="26" letter-spacing="0.00" font-weight="700" fill="#222">untuk tim Anda?</text>
+<text x="20" y="2184" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan peran dan tantangan tim lewat</text>
+<text x="20" y="2207" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">email atau LinkedIn.</text>
+<text x="20" y="2257" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Kirim email  →</text>
+<text x="217" y="2257" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">LinkedIn  →</text>
+<text x="20" y="2313" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Usulkan kolaborasi  →</text>
+<text x="217" y="2313" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">GitHub  →</text>
+</svg></template>
+<template id="p2d"><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2126" viewBox="0 0 1200 2126" font-family="Arial, sans-serif" role="img" aria-label="Wireframe desktop Bukti lebih awal" data-start="0" data-work="352" data-how="1015" data-services="1393" data-contact="1822">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="51" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">Wahyu Kurnia</text>
+<text x="430" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek</text>
+<text x="540" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="682" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="811" y="50" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="1140" y="50" text-anchor="end" font-size="18" letter-spacing="0.00" font-weight="400" fill="#242424">English summary ↗</text>
+<path d="M60 82 L1140 82" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="166" text-anchor="start" font-size="60" letter-spacing="-2.04" font-weight="700" fill="#242424">Wahyu Kurnia Prambudi</text>
+<text x="60" y="221" text-anchor="start" font-size="32" letter-spacing="-1.09" font-weight="700" fill="#242424">Senior Software Engineer</text>
+<rect x="890" y="131" width="250" height="56" fill="#333"/>
+<text x="1015.0" y="165.46" text-anchor="middle" font-size="19" letter-spacing="0.00" font-weight="700" fill="white">Bahas peluang kerja</text>
+<text x="60" y="278" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang backend untuk aplikasi enterprise. Terbuka untuk posisi</text>
+<text x="60" y="309" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="400" fill="#454545">senior atau lead, termasuk kerja remote.</text>
+<path d="M60 352 L1140 352" fill="none" stroke="#aaa" stroke-width="1"/>
+<g transform="translate(612 380) scale(1.05600 1.02083)" aria-label="Area potret setengah badan">
+<path d="M0 0H500V480H0Z" fill="#f3f3f3"/>
+<g class="contour" fill="none" stroke="#868686" stroke-width="1.7">
+<path d="M25 464 C105 332 -14 94 165 91 S327 166 392 79 Q440 14 500 27"/>
+<path d="M34 464 C114 332 -5 103 165 100 S327 175 392 88 Q440 23 500 36"/>
+<path d="M43 464 C123 332 4 112 165 109 S327 184 392 97 Q440 32 500 45"/>
+<path d="M52 464 C132 332 13 121 165 118 S327 193 392 106 Q440 41 500 54"/>
+</g>
+<path fill="#bababa" d="M58 480L70 350Q77 307 118 294L199 261L209 204H290L301 261L382 294Q423 307 430 350L442 480Z"/>
+<path fill="#a3a3a3" d="M166 143 Q154 43 245 38 Q337 33 333 140 C349 128 347 180 325 188 Q303 249 251 251 Q202 249 177 188 C155 181 149 131 166 143"/>
+<path d="M188 267Q249 304 312 267" stroke="#999" fill="none" stroke-width="2"/>
+<g class="contour" fill="none" stroke="#555" stroke-width="2.2">
+<path d="M0 438 C104 175 110 517 197 398 S265 355 336 406 Q397 456 500 240"/>
+<path d="M0 446 C104 183 110 525 197 406 S265 363 336 414 Q397 464 500 248"/>
+<path d="M0 454 C104 191 110 533 197 414 S265 371 336 422 Q397 472 500 256"/>
+<path d="M0 462 C104 199 110 541 197 422 S265 379 336 430 Q397 480 500 264"/>
+</g></g>
+<text x="60" y="435" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek pilihan  /  SmartOffice</text>
+<text x="60" y="511" text-anchor="start" font-size="36" letter-spacing="-1.22" font-weight="700" fill="#222">Saat internet kembali,</text>
+<text x="60" y="556" text-anchor="start" font-size="36" letter-spacing="-1.22" font-weight="700" fill="#222">data tersinkron otomatis.</text>
+<text x="60" y="622" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang dan membangun</text>
+<text x="60" y="653" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">sinkronisasi antarserver. Sebelumnya,</text>
+<text x="60" y="684" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">pengguna menjalankannya secara manual.</text>
+<text x="60" y="757" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Baca studi kasus SmartOffice  →</text>
+<path d="M60 911 L1140 911" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="966" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#242424">Phiro HCMS</text>
+<text x="428" y="966" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#454545">Platform pengelolaan SDM untuk beberapa perusahaan.</text>
+<path d="M60 1015 L1140 1015" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1080" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="60" y="1149" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="700" fill="#242424">Membagi tugas</text>
+<text x="428" y="1149" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#242424">Sebagai Tech Lead, saya bagi tugas yang alurnya sudah jelas.</text>
+<text x="60" y="1213" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="700" fill="#242424">Menyepakati aturan</text>
+<text x="428" y="1213" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#242424">Saya bahas bagian yang belum pasti dengan Product Owner.</text>
+<text x="60" y="1277" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="700" fill="#242424">Meninjau kode</text>
+<text x="428" y="1277" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="400" fill="#242424">Saya cek pola yang dipakai tim dan menguji alur utama.</text>
+<text x="428" y="1341" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Bahas peluang kerja  →</text>
+<path d="M60 1393 L1140 1393" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1462" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="60" y="1529" text-anchor="start" font-size="24" letter-spacing="0.00" font-weight="700" fill="#242424">Otomasi proses manual</text>
+<text x="428" y="1529" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan langkah yang paling menyita waktu.</text>
+<text x="428" y="1559" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Kita petakan bagian yang bisa diotomasi.</text>
+<text x="428" y="1613" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Ceritakan proses Anda  →</text>
+<text x="60" y="1679" text-anchor="start" font-size="24" letter-spacing="0.00" font-weight="700" fill="#242424">Integrasi AI ke aplikasi</text>
+<text x="428" y="1679" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Bawa contoh data dan hasil yang dituju.</text>
+<text x="428" y="1709" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Kita tentukan kapan hasil perlu diperiksa.</text>
+<text x="428" y="1763" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Diskusikan kebutuhan integrasi  →</text>
+<path d="M60 1822 L1140 1822" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="60" y="1889" text-anchor="start" font-size="27" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="428" y="1887" text-anchor="start" font-size="34" letter-spacing="-1.16" font-weight="700" fill="#242424">Mencari engineer untuk tim Anda?</text>
+<text x="428" y="1941" text-anchor="start" font-size="21" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan peran dan tantangan tim lewat email atau LinkedIn.</text>
+<text x="428" y="2002" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Kirim email  →</text>
+<text x="618" y="2002" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">LinkedIn  →</text>
+<text x="428" y="2061" text-anchor="start" font-size="18" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Usulkan kolaborasi  →</text>
+<text x="705" y="2061" text-anchor="start" font-size="18" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">GitHub  →</text>
+</svg></template>
+<template id="p2m"><svg xmlns="http://www.w3.org/2000/svg" width="390" height="2356" viewBox="0 0 390 2356" font-family="Arial, sans-serif" role="img" aria-label="Wireframe mobile Bukti lebih awal" data-start="0" data-work="717" data-how="1143" data-services="1599" data-contact="2006">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="32" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424">Wahyu Kurnia</text>
+<text x="370" y="32" text-anchor="end" font-size="14" letter-spacing="0.00" font-weight="400" fill="#242424">English summary ↗</text>
+<text x="20" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek</text>
+<text x="101" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="205" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="297" y="76" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<path d="M20 95 L370 95" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="147" text-anchor="start" font-size="38" letter-spacing="-1.29" font-weight="700" fill="#222">Wahyu Kurnia</text>
+<text x="20" y="186" text-anchor="start" font-size="38" letter-spacing="-1.29" font-weight="700" fill="#222">Prambudi</text>
+<text x="20" y="224" text-anchor="start" font-size="22" letter-spacing="0.00" font-weight="700" fill="#242424">Senior Software Engineer</text>
+<text x="20" y="258" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Backend dan desain sistem enterprise.</text>
+<text x="20" y="281" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Terbuka untuk posisi senior atau lead,</text>
+<text x="20" y="304" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">termasuk kerja remote.</text>
+<rect x="20" y="326" width="194" height="48" fill="#333"/>
+<text x="117.0" y="355.1" text-anchor="middle" font-size="15" letter-spacing="0.00" font-weight="700" fill="white">Bahas peluang kerja</text>
+<g transform="translate(20 396) scale(0.70000 0.63333)" aria-label="Area potret setengah badan">
+<path d="M0 0H500V480H0Z" fill="#f3f3f3"/>
+<g class="contour" fill="none" stroke="#868686" stroke-width="1.7">
+<path d="M25 464 C105 332 -14 94 165 91 S327 166 392 79 Q440 14 500 27"/>
+<path d="M34 464 C114 332 -5 103 165 100 S327 175 392 88 Q440 23 500 36"/>
+<path d="M43 464 C123 332 4 112 165 109 S327 184 392 97 Q440 32 500 45"/>
+<path d="M52 464 C132 332 13 121 165 118 S327 193 392 106 Q440 41 500 54"/>
+</g>
+<path fill="#bababa" d="M58 480L70 350Q77 307 118 294L199 261L209 204H290L301 261L382 294Q423 307 430 350L442 480Z"/>
+<path fill="#a3a3a3" d="M166 143 Q154 43 245 38 Q337 33 333 140 C349 128 347 180 325 188 Q303 249 251 251 Q202 249 177 188 C155 181 149 131 166 143"/>
+<path d="M188 267Q249 304 312 267" stroke="#999" fill="none" stroke-width="2"/>
+<g class="contour" fill="none" stroke="#555" stroke-width="2.2">
+<path d="M0 438 C104 175 110 517 197 398 S265 355 336 406 Q397 456 500 240"/>
+<path d="M0 446 C104 183 110 525 197 406 S265 363 336 414 Q397 464 500 248"/>
+<path d="M0 454 C104 191 110 533 197 414 S265 371 336 422 Q397 472 500 256"/>
+<path d="M0 462 C104 199 110 541 197 422 S265 379 336 430 Q397 480 500 264"/>
+</g></g>
+<path d="M20 717 L370 717" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="761" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424">Proyek pilihan  /  SmartOffice</text>
+<text x="20" y="808" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#222">Saat internet kembali,</text>
+<text x="20" y="838" text-anchor="start" font-size="23" letter-spacing="0.00" font-weight="700" fill="#222">data tersinkron otomatis.</text>
+<text x="20" y="883" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya merancang dan membangun</text>
+<text x="20" y="906" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">sinkronisasi antarserver. Sebelumnya,</text>
+<text x="20" y="929" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">pengguna memulainya secara manual.</text>
+<text x="20" y="976" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Baca studi kasus SmartOffice  →</text>
+<path d="M20 1011 L370 1011" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1052" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Phiro HCMS</text>
+<text x="20" y="1084" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Platform pengelolaan SDM untuk</text>
+<text x="20" y="1107" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">beberapa perusahaan.</text>
+<path d="M20 1143 L370 1143" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1193" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Cara kerja</text>
+<text x="20" y="1241" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Membagi tugas</text>
+<text x="20" y="1272" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Sebagai Tech Lead, saya bagi tugas yang</text>
+<text x="20" y="1295" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">alurnya sudah jelas.</text>
+<text x="20" y="1350" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Menyepakati aturan</text>
+<text x="20" y="1381" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya bahas aturan yang belum pasti</text>
+<text x="20" y="1404" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">dengan Product Owner.</text>
+<text x="20" y="1459" text-anchor="start" font-size="19" letter-spacing="0.00" font-weight="700" fill="#242424">Meninjau kode</text>
+<text x="20" y="1490" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Saya cek pola yang dipakai tim dan</text>
+<text x="20" y="1513" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">menguji alur utama.</text>
+<text x="20" y="1557" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Bahas peluang kerja  →</text>
+<path d="M20 1599 L370 1599" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1649" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Layanan</text>
+<text x="20" y="1695" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Otomasi proses manual</text>
+<text x="20" y="1729" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan langkah yang menyita waktu.</text>
+<text x="20" y="1752" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Kita petakan bagian yang bisa diotomasi.</text>
+<text x="20" y="1798" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Ceritakan proses Anda  →</text>
+<path d="M20 1829 L370 1829" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="1859" text-anchor="start" font-size="20" letter-spacing="0.00" font-weight="700" fill="#242424">Integrasi AI ke aplikasi</text>
+<text x="20" y="1893" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Bawa contoh data dan hasil yang dituju.</text>
+<text x="20" y="1916" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Kita tentukan kapan hasil perlu diperiksa.</text>
+<text x="20" y="1962" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Diskusikan kebutuhan integrasi  →</text>
+<path d="M20 2006 L370 2006" fill="none" stroke="#aaa" stroke-width="1"/>
+<text x="20" y="2056" text-anchor="start" font-size="25" letter-spacing="0.00" font-weight="700" fill="#242424">Kontak</text>
+<text x="20" y="2104" text-anchor="start" font-size="26" letter-spacing="0.00" font-weight="700" fill="#222">Mencari engineer</text>
+<text x="20" y="2136" text-anchor="start" font-size="26" letter-spacing="0.00" font-weight="700" fill="#222">untuk tim Anda?</text>
+<text x="20" y="2177" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">Ceritakan peran dan tantangan tim lewat</text>
+<text x="20" y="2200" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="400" fill="#454545">email atau LinkedIn.</text>
+<text x="20" y="2250" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Kirim email  →</text>
+<text x="217" y="2250" text-anchor="start" font-size="16" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">LinkedIn  →</text>
+<text x="20" y="2306" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">Usulkan kolaborasi  →</text>
+<text x="217" y="2306" text-anchor="start" font-size="15" letter-spacing="0.00" font-weight="700" fill="#242424" text-decoration="underline">GitHub  →</text>
+</svg></template>
+
+<script>
+const get=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
+const pane=get('#pane'),modes=all('header button'),sizes=all('#tools nav:first-child button'),grid=get('#grid'),show=get('#show'),zoom=get('#zoom'),jump=get('select'),note=get('#note');
+let mode=0,phone=innerWidth<560,svg;
+const notes=['Nama, peran, dan ajakan kerja muncul bersama. Potret memberi ruang untuk Kontur. Proyek menyusul setelah pengantar.','Nama membuka halaman. Potret mendapat ruang paling besar. Di ponsel, ajakan kerja ada di bawah foto.','Hasil SmartOffice terlihat lebih awal. Perhatikan apakah potret di dekat studi kasus membuatnya terasa seperti halaman proyek.'];
+const keys=['start','work','how','services','contact'];
+const route={'Proyek':'work','Cara kerja':'how','Layanan':'services','Kontak':'contact','Lihat proyek':'work','Bahas peluang kerja':'contact','Ceritakan proses Anda':'contact','Diskusikan kebutuhan integrasi':'contact'};
+const messages={'English summary':'Ringkasan Inggris · /en/','Baca studi kasus SmartOffice':'Studi kasus · /work/smartoffice/','Kirim email':'Kontak melalui email','LinkedIn':'Profil LinkedIn','GitHub':'Profil GitHub','Usulkan kolaborasi':'Email untuk usulan kolaborasi'};
+function source(i,m){return get('#p'+i+(m?'m':'d')).content.firstElementChild.cloneNode(true)}
+function position(key){
+ const m=svg.getBoundingClientRect().width/svg.viewBox.baseVal.width;
+ pane.scrollTop=Number(svg.dataset[key])*m;
+ pane.scrollLeft=0;jump.value=key
+}
+function info(){note.textContent=notes[mode]}
+function display(){
+ const section=jump.value;
+ modes.forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));
+ sizes.forEach((el,i)=>el.setAttribute('aria-pressed',i===Number(phone)));
+ pane.classList.toggle('phone',phone);pane.classList.toggle('zoom',zoom.checked);
+ svg=source(mode,phone);svg.setAttribute('role','group');pane.replaceChildren(svg);
+ const W=phone?390:1200,H=svg.viewBox.baseVal.height,ns=svg.namespaceURI;
+ const gridLayer=document.createElementNS(ns,'g');
+ for(let i=0;i<(phone?4:12);i++){
+  const r=document.createElementNS(ns,'rect');
+  for(let [k,v] of Object.entries({x:phone?20+i*91:60+i*92,width:phone?77:68,height:H,fill:'#333',opacity:'.09'}))r.setAttribute(k,v);
+  gridLayer.append(r)
+ }
+ svg.append(gridLayer);gridLayer.style.pointerEvents='none';
+ grid.onchange=()=>gridLayer.style.display=grid.checked?'':'none';grid.onchange();
+ svg.querySelectorAll('text').forEach((el,i)=>{
+  const key=el.textContent.replace(/ *[↗→]$/,'');
+  const destination=i===0?'start':route[key];
+  if(!destination&&!messages[key])return;
+  if(i>=6&&!el.hasAttribute('text-decoration')&&el.getAttribute('fill')!=='white')return;
+  const box=el.getBBox(),btn=document.createElementNS(ns,'g'),r=document.createElementNS(ns,'rect');
+  const primary=el.getAttribute('fill')==='white';
+  const w=primary?(phone?194:250):box.width+10,h=primary?(phone?48:56):(phone?39:40);
+  const cx=box.x+box.width/2,cy=box.y+box.height/2;
+  for(const [k,v] of Object.entries({x:cx-w/2,y:cy-h/2,width:w,height:h,fill:'transparent'}))r.setAttribute(k,v);
+  btn.append(r);btn.setAttribute('role','button');btn.setAttribute('tabindex','0');btn.setAttribute('aria-label',key);
+  btn.onclick=()=>{
+   if(destination){position(destination);info();pane.focus({preventScroll:true})}
+   else note.textContent='Simulasi tujuan · '+messages[key]+'. Tautan eksternal dan halaman lain tidak dibuka.';
+  };
+  btn.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.onclick()}};
+  svg.append(btn)
+ });
+ position(section);info()
+}
+modes.forEach((el,i)=>{
+ const pic=source(i,false);pic.setAttribute('viewBox','0 0 1200 844');pic.setAttribute('height',844);
+ pic.setAttribute('aria-hidden','true');pic.style.pointerEvents='none';el.prepend(pic);
+ el.onclick=()=>{mode=i;display()}
+});
+sizes.forEach((el,i)=>el.onclick=()=>{phone=i===1;display()});
+show.onchange=()=>document.querySelector('main').classList.toggle('no-lines',!show.checked);
+zoom.onchange=display;
+jump.onchange=()=>{position(jump.value);info()};get('#back').onclick=()=>{position('start');info()};
+pane.onscroll=()=>{
+ const m=svg.getBoundingClientRect().width/svg.viewBox.baseVal.width;
+ const end=pane.scrollTop+pane.clientHeight>=pane.scrollHeight-2;
+ if (end&&Number(svg.dataset[jump.value])*m>=pane.scrollTop-2) return; jump.value=end?'contact':keys.filter(k=>Number(svg.dataset[k])*m<=pane.scrollTop+5).pop()||'start';
+};
+display();
+</script></html>

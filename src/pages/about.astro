@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import PortraitStage from '@components/ui/PortraitStage.astro';
+
+import { hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const writingAvailable = hasPublishedWriting(blogEntries);
+---
+
+<BaseLayout
+  title="Tentang · Wahyu Kurnia Prambudi"
+  description="Pengalaman sekitar sepuluh tahun di bidang software engineering, merancang backend aplikasi enterprise, praktik Tech Lead, dan arah mentoring."
+  currentPath="/about/"
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <section class="hero" aria-labelledby="about-name">
+      <div class="hero-bio">
+        <div class="t-eyebrow">Tentang saya</div>
+        <h1 id="about-name" class="t-display-name about-name">
+          Wahyu Kurnia<br />Prambudi
+        </h1>
+        <p class="t-lead about-summary">
+          Selama sekitar sepuluh tahun di bidang software engineering, saya banyak bekerja di balik
+          aplikasi enterprise, dari merancang backend hingga mengurus infrastruktur.
+        </p>
+        <ActionRow>
+          <TextLink href="/#work">Lihat proyek</TextLink>
+          <TextLink href="/#contact">Hubungi saya</TextLink>
+        </ActionRow>
+      </div>
+
+      <PortraitStage autoPlay={false} />
+    </section>
+
+    <Chapter id="how-i-work" number="01" label="Pengalaman & stack">
+      <h2>Dari arsitektur backend hingga delivery lintas platform</h2>
+      <p class="chapter-copy">
+        Fokus utama saya adalah menjaga kejelasan aturan bisnis dan keandalan data di aplikasi
+        enterprise—mulai dari merancang layanan backend, menyepakati batasan dengan Product Owner,
+        meninjau kode tim, hingga memastikan alur kritis teruji lewat unit test dan Playwright.
+      </p>
+      <p class="chapter-copy">
+        Dalam pekerjaan sehari-hari, saya membangun sistem dengan PHP/Laravel, Go, TypeScript, dan
+        PostgreSQL, serta mengembangkan antarmuka web dan mobile memakai Next.js, Astro, React,
+        Svelte, Bun, React Native, dan Flutter.
+      </p>
+      <TextLink href="/work/smartoffice/">Baca studi kasus SmartOffice</TextLink>
+    </Chapter>
+
+    <Chapter id="next" number="02" label="Arah karier">
+      <h2>Lebih banyak ruang untuk membimbing tim.</h2>
+      <p class="chapter-copy">
+        Saya ingin mengambil tanggung jawab lebih besar dalam desain sistem dan membantu engineer
+        lain memahami alasan di balik keputusan teknis.
+      </p>
+      <ActionRow>
+        {writingAvailable && <TextLink href="/blog/">Baca catatan saya</TextLink>}
+        <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20coaching`}>
+          Diskusikan coaching
+        </TextLink>
+      </ActionRow>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-bio {
+    padding-block: 78px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-name {
+    margin-top: 22px;
+  }
+
+  .about-summary {
+    margin-block: 24px 34px;
+    max-width: 40ch;
+  }
+
+  .chapter-copy {
+    margin-block: 20px 24px;
+  }
+
+  @media (max-width: 1199px) {
+    .hero-bio {
+      padding-block: 64px;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .hero {
+      display: block;
+    }
+
+    .hero-bio {
+      padding-block: 52px 20px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .hero-bio {
+      padding-block: 24px 8px;
+    }
+
+    .about-summary {
+      margin-block: 14px 20px;
+    }
+  }
+</style>

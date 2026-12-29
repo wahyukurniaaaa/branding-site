@@ -1,0 +1,29 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Lewati ke konten utama' } = Astro.props;
+---
+
+<a class="skip-link" href="#main-content">{label}</a>
+
+<style>
+  .skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    background: var(--accent);
+    color: var(--surface-base);
+    font-weight: 600;
+    font-size: var(--text-action);
+    border-radius: var(--radius-control);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+</style>

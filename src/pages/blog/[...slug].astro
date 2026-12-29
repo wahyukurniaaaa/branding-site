@@ -1,106 +1,176 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import BlogLayout from "../../layouts/BlogLayout.astro";
-import Section from "@/components/Section.astro";
-import Comments from "../../components/Comments.astro";
+import { getCollection, render } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import Icon from '@components/ui/Icon.astro';
+
+import { filterPublishedWriting, hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
 
 export async function getStaticPaths() {
-    const posts = await getCollection("blog");
-    return posts.map((post) => ({
-        params: { slug: post.slug },
-        props: post,
-    }));
+  const entries = await getCollection('blog');
+  const published = filterPublishedWriting(entries);
+  return published.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }
-type Props = CollectionEntry<"blog">;
 
-const post = Astro.props;
-const { Content } = await post.render();
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const allEntries = await getCollection('blog');
+const writingAvailable = hasPublishedWriting(allEntries);
+
+const isLab = entry.data.category === 'lab';
+const backHref = isLab ? '/lab/' : '/blog/';
+const backLabel = isLab ? 'Kembali ke AI & Automation Lab' : 'Kembali ke Insights';
+const categoryLabel = isLab ? 'AI & Automation Lab' : 'Insights';
+
+const formattedDate = entry.data.publishedAt
+  ? new Intl.DateTimeFormat('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(entry.data.publishedAt)
+  : '';
 ---
 
-<BlogLayout title={post.data.title} description={post.data.description}>
-    <article
-        class="prose prose-invert max-w-none prose-headings:text-skin-base prose-p:text-skin-muted prose-a:text-skin-hue hover:prose-a:underline prose-strong:text-skin-base prose-code:text-skin-hue"
-    >
-        <div class="mb-8">
-            <h1 class="text-3xl font-bold text-skin-base mb-2">
-                {post.data.title}
-            </h1>
-            <div class="flex gap-4 text-sm text-skin-muted items-center">
-                <time datetime={post.data.pubDate.toISOString()}>
-                    {
-                        post.data.pubDate.toLocaleDateString("en-US", {
-                            year: "numeric",
-                            month: "long",
-                            day: "numeric",
-                        })
-                    }
-                </time>
-                <span>•</span>
-                <div class="flex gap-2">
-                    {
-                        post.data.tags.map((tag) => (
-                            <span class="text-skin-hue">#{tag}</span>
-                        ))
-                    }
-                </div>
-            </div>
-        </div>
+<BaseLayout
+  title={`${entry.data.title} · ${SITE.name}`}
+  description={entry.data.description}
+  lang={entry.data.lang}
+  currentPath={backHref}
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <article class="story">
+      <a class="back-link" href={backHref}>
+        <Icon name="arrow-left" />
+        <span>{backLabel}</span>
+      </a>
 
-        {
-            post.data.heroImage && (
-                <img
-                    transition:name="hero-image"
-                    src={post.data.heroImage}
-                    alt=""
-                    class="w-full rounded-xl mb-8 aspect-video object-cover"
-                />
-            )
-        }
+      <div class="t-eyebrow story-eyebrow">
+        {categoryLabel}
+        {formattedDate && ` / ${formattedDate}`}
+      </div>
+      <h1 class="story-title">{entry.data.title}</h1>
+      <p class="t-lead story-lead">{entry.data.description}</p>
+      <div class="story-byline">{SITE.name} · {SITE.role}</div>
 
-        <div class="content">
-            <Content />
+      <div class="story-measure">
+        <Content />
+
+        <div class="story-cta">
+          <ActionRow>
+            <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20coaching`}>
+              Diskusikan coaching
+            </TextLink>
+            <TextLink href={`mailto:${SITE.email}?subject=Undangan%20seminar`}>
+              Undang saya sebagai pembicara
+            </TextLink>
+          </ActionRow>
         </div>
-        <div class="mt-8">
-            <Comments />
-        </div>
+      </div>
     </article>
-</BlogLayout>
+  </Container>
+</BaseLayout>
 
-<style is:global>
-    /* Custom prose styling to match theme */
-    .content h1,
-    .content h2,
-    .content h3,
-    .content h4 {
-        margin-top: 2rem;
-        margin-bottom: 1rem;
-        font-weight: 700;
+<style>
+  .story {
+    max-width: 930px;
+    margin-inline: auto;
+    padding-block: 50px 68px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--target-min);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color var(--motion-feedback) var(--motion-ease);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .story-eyebrow {
+    margin-top: 32px;
+  }
+
+  .story-title {
+    margin-block: 20px;
+  }
+
+  .story-lead {
+    max-width: 58ch;
+  }
+
+  .story-byline {
+    margin-top: 24px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .story-measure {
+    max-width: var(--measure-reading);
+    margin-top: 44px;
+    padding-top: 38px;
+    border-top: 1px solid var(--line-rule);
+  }
+
+  .story-measure :global(h2) {
+    margin: 48px 0 18px;
+    font-size: clamp(1.5625rem, 2.2vw, 1.8125rem);
+  }
+
+  .story-measure :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .story-measure :global(p) {
+    margin-top: 16px;
+  }
+
+  .story-measure :global(blockquote) {
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    padding-left: 24px;
+    border-left: 3px solid var(--accent);
+    margin-block: 44px;
+    color: var(--text-primary);
+  }
+
+  .story-measure :global(pre) {
+    background: var(--surface-subtle);
+    border: 1px solid var(--line-rule);
+    padding: var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  .story-cta {
+    padding-top: 36px;
+    margin-top: 48px;
+    border-top: 1px solid var(--line-rule);
+  }
+
+  @media (max-width: 599px) {
+    .story {
+      padding-block: 26px 52px;
     }
-    .content p {
-        margin-bottom: 1.5rem;
-        line-height: 1.75;
+
+    .story-measure :global(blockquote) {
+      margin-block: 32px;
+      padding-left: 18px;
     }
-    .content ul {
-        list-style-type: disc;
-        padding-left: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-    .content code {
-        background: rgba(125, 125, 125, 0.1);
-        padding: 0.2em 0.4em;
-        border-radius: 0.25rem;
-        font-size: 0.875em;
-    }
-    .content pre {
-        background: #1e1e1e;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        overflow-x: auto;
-        margin-bottom: 1.5rem;
-    }
-    .content pre code {
-        background: transparent;
-        padding: 0;
-        color: inherit;
-    }
+  }
 </style>

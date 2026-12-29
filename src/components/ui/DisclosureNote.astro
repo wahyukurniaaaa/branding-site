@@ -1,0 +1,79 @@
+---
+interface Props {
+  summary: string;
+  open?: boolean;
+}
+
+const { summary, open = false } = Astro.props;
+---
+
+<details class="disclosure" open={open}>
+  <summary class="disclosure__trigger">{summary}</summary>
+  <div class="disclosure__body">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .disclosure {
+    border-top: 1px solid var(--line-rule);
+    padding-block: var(--space-3);
+  }
+
+  .disclosure__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--target-min);
+    cursor: pointer;
+    font-size: var(--text-action);
+    font-weight: 600;
+    color: var(--text-primary);
+    list-style: none;
+    transition: color var(--motion-feedback) var(--motion-ease);
+  }
+
+  .disclosure__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .disclosure__trigger::after {
+    content: '+';
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 1.125rem;
+    flex: none;
+  }
+
+  .disclosure[open] .disclosure__trigger::after {
+    content: '−';
+  }
+
+  .disclosure__trigger:hover {
+    color: var(--accent);
+  }
+
+  .disclosure__body {
+    margin-top: var(--space-3);
+    padding: var(--space-2) 0 var(--space-2) var(--space-5);
+    border-left: 2px solid var(--accent);
+    color: var(--text-secondary);
+    max-width: 60ch;
+  }
+
+  .disclosure[open] .disclosure__body {
+    animation: disclosure-reveal var(--motion-reveal) var(--motion-ease);
+  }
+
+  @keyframes disclosure-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

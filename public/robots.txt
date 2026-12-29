@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://wahyukurnia.com/sitemap.xml 
+Sitemap: https://wahyukurnia.com/sitemap-index.xml

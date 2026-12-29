@@ -1,0 +1,66 @@
+---
+interface Props {
+  id?: string;
+  number?: string;
+  label: string;
+  class?: string;
+}
+
+const { id, number, label, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['chapter', className]} tabindex={id ? -1 : undefined}>
+  <div class="chapter-label t-meta">
+    {number && <span class="chapter-num">{number}</span>}
+    <span>{label}</span>
+  </div>
+  <div class="chapter-piece">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .chapter {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    border-top: 1px solid var(--line-rule);
+    padding-block: var(--space-9);
+    scroll-margin-top: var(--space-5);
+  }
+
+  .chapter-label {
+    grid-column: span 4;
+    padding-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+  }
+
+  .chapter-num {
+    color: var(--accent);
+    margin-right: var(--space-4);
+  }
+
+  .chapter-piece {
+    grid-column: span 8;
+    min-width: 0;
+  }
+
+  @media (max-width: 959px) {
+    .chapter {
+      display: block;
+      padding-block: var(--space-8);
+    }
+
+    .chapter-label {
+      padding-top: 0;
+      margin-bottom: var(--space-5);
+    }
+  }
+
+  @media (max-width: 599px) {
+    .chapter {
+      padding-block: var(--space-7) var(--space-8);
+    }
+  }
+</style>

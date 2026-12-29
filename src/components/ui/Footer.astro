@@ -1,0 +1,98 @@
+---
+import Container from '@components/primitives/Container.astro';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { SITE } from '@lib/site';
+
+interface Props {
+  lang?: 'id' | 'en';
+}
+
+const { lang = 'id' } = Astro.props;
+---
+
+<footer class="site-footer">
+  <Container>
+    <div class="footer-inner">
+      <a class="brand" href={lang === 'en' ? '/en/' : '/'}>
+        <BrandMark />
+        <span>{SITE.shortName}</span>
+      </a>
+
+      <div class="footer-links">
+        {
+          lang === 'id' && (
+            <>
+              <a href="/about/">Tentang</a>
+              <a href="/services/">Layanan</a>
+              <a href="/lab/">AI Lab</a>
+            </>
+          )
+        }
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <Icon name="arrow-ne" class="footer-icon" />
+        </a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <Icon name="arrow-ne" class="footer-icon" />
+        </a>
+        <a href={lang === 'en' ? '/en/#contact' : '/#contact'}>
+          {lang === 'en' ? 'Contact' : 'Kontak'}
+        </a>
+      </div>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line-rule);
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--target-min);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--target-min);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color var(--motion-feedback) var(--motion-ease);
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+
+  .footer-links :global(.footer-icon) {
+    width: 15px;
+    height: 15px;
+  }
+</style>

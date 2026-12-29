@@ -1,0 +1,35 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const offsets = [0, 9, 18, 27, 36];
+---
+
+<svg
+  class:list={['brand-mark', className]}
+  viewBox="-2 -2 101 42"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.5"
+  aria-hidden="true"
+>
+  {offsets.map((x) => <path transform={`translate(${x} 0)`} d="M0 0L13 36 31 0 44 36 61 0" />)}
+</svg>
+
+<style>
+  .brand-mark {
+    width: 52px;
+    height: 23px;
+    color: var(--accent);
+    flex: none;
+  }
+
+  @media (max-width: 599px) {
+    .brand-mark {
+      width: 38px;
+      height: 17px;
+    }
+  }
+</style>

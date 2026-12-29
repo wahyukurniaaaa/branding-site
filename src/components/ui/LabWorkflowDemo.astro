@@ -1,0 +1,193 @@
+---
+import { LAB_SCENARIOS } from '@lib/lab-simulator';
+
+const initial = LAB_SCENARIOS[0];
+---
+
+<div class="lab-demo" data-lab-demo>
+  <div class="lab-demo__head">
+    <span class="t-meta">Simulasi data sintetis · Tidak terhubung ke rekening atau API</span>
+    <div class="lab-demo__tabs" role="group" aria-label="Pilih contoh masukan sintetis">
+      {
+        LAB_SCENARIOS.map((item, idx) => (
+          <button
+            type="button"
+            class="scenario-btn"
+            data-scenario-id={item.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {item.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="lab-demo__grid">
+    <div class="lab-panel">
+      <div class="t-meta lab-panel__title">01 / Masukan sintetis</div>
+      <code class="lab-input" data-lab-input>{initial.rawInput}</code>
+    </div>
+
+    <div class="lab-panel">
+      <div class="t-meta lab-panel__title">02 / Pemeriksaan alur n8n</div>
+      <dl class="lab-fields">
+        <div>
+          <dt>Nominal</dt>
+          <dd data-lab-amount>{initial.parsed.amount}</dd>
+        </div>
+        <div>
+          <dt>Jenis</dt>
+          <dd data-lab-direction>{initial.parsed.direction}</dd>
+        </div>
+        <div>
+          <dt>Kategori</dt>
+          <dd data-lab-category>{initial.parsed.category}</dd>
+        </div>
+      </dl>
+      <p class="lab-check" data-lab-check>{initial.parsed.check}</p>
+    </div>
+
+    <div
+      class="lab-panel lab-panel--result"
+      data-lab-result
+      data-review={String(initial.requiresHumanReview)}
+    >
+      <div class="t-meta lab-panel__title">03 / Cek lewat Telegram</div>
+      <p class="lab-reply" data-lab-reply>{initial.telegramReply}</p>
+    </div>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" data-lab-live></p>
+</div>
+
+<script>
+  import { initLabDemos } from '@scripts/lab-demo';
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLabDemos, { once: true });
+  } else {
+    initLabDemos();
+  }
+</script>
+
+<style>
+  .lab-demo {
+    margin-block: var(--space-6);
+    border-top: 1px solid var(--line-rule);
+    padding-top: var(--space-5);
+  }
+
+  .lab-demo__head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .lab-demo__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .scenario-btn {
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--line-rule);
+    border-radius: var(--radius-control);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      color var(--motion-feedback) var(--motion-ease),
+      border-color var(--motion-feedback) var(--motion-ease),
+      background-color var(--motion-feedback) var(--motion-ease);
+  }
+
+  .scenario-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--line-control);
+  }
+
+  .scenario-btn[aria-pressed='true'] {
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+    border-color: var(--accent);
+    box-shadow: inset 0 -2px 0 0 var(--accent);
+  }
+
+  .lab-demo__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .lab-panel {
+    background: var(--surface-subtle);
+    border-top: 2px solid var(--line-control);
+    padding: var(--space-4);
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .lab-panel--result {
+    border-top-color: var(--accent);
+  }
+
+  .lab-panel--result[data-review='true'] {
+    border-top-color: var(--feedback-error);
+  }
+
+  .lab-input {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+
+  .lab-fields {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+    font-size: 0.9375rem;
+  }
+
+  .lab-fields > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--line-rule);
+    padding-bottom: var(--space-2);
+  }
+
+  .lab-fields dt {
+    color: var(--text-secondary);
+  }
+
+  .lab-fields dd {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .lab-check {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .lab-reply {
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 959px) {
+    .lab-demo__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+export interface StepItem {
+  label: string;
+  text: string;
+}
+
+interface Props {
+  items: readonly StepItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="step-chain">
+  {
+    items.map((item) => (
+      <li class="step-chain__item">
+        <span class="step-chain__label t-meta">{item.label}</span>
+        <span class="step-chain__text">{item.text}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .step-chain {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .step-chain__item {
+    flex: 1;
+    padding-block: 15px;
+    border-top: 2px solid var(--line-control);
+    font-size: 1.0625rem;
+    color: var(--text-primary);
+  }
+
+  .step-chain__item:last-child {
+    border-color: var(--accent);
+  }
+
+  .step-chain__label {
+    display: block;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 599px) {
+    .step-chain {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-chain__label {
+      margin-bottom: 6px;
+    }
+  }
+</style>

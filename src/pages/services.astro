@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import PageIntro from '@components/primitives/PageIntro.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import DetailList from '@components/ui/DetailList.astro';
+import DisclosureNote from '@components/ui/DisclosureNote.astro';
+
+import { hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const writingAvailable = hasPublishedWriting(blogEntries);
+
+const automationDetails = [
+  {
+    term: 'Masukan',
+    description: 'Satu pekerjaan berulang dan orang yang menjalankannya.',
+  },
+  {
+    term: 'Langkah awal',
+    description: 'Petakan perpindahan data, tindakan manual dan titik pengecekan.',
+  },
+  {
+    term: 'Hasil awal',
+    description: 'Satu kandidat otomasi dan cara membandingkan alur sebelum dan sesudahnya.',
+  },
+] as const;
+
+const integrationDetails = [
+  {
+    term: 'Masukan',
+    description: 'Contoh data dan hasil yang dianggap benar.',
+  },
+  {
+    term: 'Langkah awal',
+    description: 'Pilih satu tugas dan tentukan kapan pengguna perlu memeriksa hasilnya.',
+  },
+  {
+    term: 'Hasil awal',
+    description: 'Lingkup uji coba dan kriteria untuk menilai hasil yang meragukan.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Layanan · Wahyu Kurnia Prambudi"
+  description="Otomasi proses manual dan integrasi AI ke aplikasi yang ada, dimulai dari pemetaan satu alur kerja nyata."
+  currentPath="/services/"
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <PageIntro
+      eyebrow="Layanan"
+      title="Proses mana yang paling menyita waktu?"
+      lead="Saya mulai dengan mengikuti satu alur kerja dari awal sampai akhir. Dari situ kita bisa menilai langkah mana yang layak diotomasi."
+    />
+
+    <Chapter id="automation" number="01" label="Otomasi">
+      <h2>Otomasi proses manual</h2>
+      <DetailList items={automationDetails} />
+      <DisclosureNote summary="Ceritakan proses Anda">
+        <p>Apa yang paling sering diulang, siapa yang mengerjakannya, dan berapa lama?</p>
+        <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
+          Kirim email
+        </TextLink>
+      </DisclosureNote>
+    </Chapter>
+
+    <Chapter id="integration" number="02" label="Integrasi AI">
+      <h2>Integrasi AI ke aplikasi</h2>
+      <DetailList items={integrationDetails} />
+      <DisclosureNote summary="Diskusikan kebutuhan integrasi">
+        <p>Bagikan contoh masukan, hasil yang benar, dan kapan perlu diperiksa manusia.</p>
+        <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20integrasi%20AI`}>
+          Kirim email
+        </TextLink>
+      </DisclosureNote>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  :global(.disclosure__body p) {
+    margin-bottom: var(--space-2);
+  }
+</style>

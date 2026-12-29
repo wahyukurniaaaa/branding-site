@@ -1,0 +1,35 @@
+---
+export type IconName = 'arrow-ne' | 'arrow-down' | 'arrow-left';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const PATHS: Record<IconName, string> = {
+  'arrow-ne': 'M5 19 19 5M6 5h13v13',
+  'arrow-down': 'M12 3v17M5 13l7 7 7-7',
+  'arrow-left': 'M20 12H4m7-7-7 7 7 7',
+};
+---
+
+<svg
+  class:list={['icon', className]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  aria-hidden="true"
+>
+  <path d={PATHS[name]}></path>
+</svg>
+
+<style>
+  .icon {
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+</style>

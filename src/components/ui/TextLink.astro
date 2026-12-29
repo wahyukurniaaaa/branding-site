@@ -1,0 +1,90 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  icon?: IconName | null;
+  emphasis?: 'default' | 'accent';
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  icon = 'arrow-ne',
+  emphasis = 'default',
+  external = false,
+  class: className,
+} = Astro.props;
+
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a
+  href={href}
+  class:list={['text-link', emphasis === 'accent' && 'text-link--accent', className]}
+  data-icon={icon ?? undefined}
+  {...externalAttrs}
+>
+  <span class="text-link__label"><slot /></span>
+  {icon && <Icon name={icon} class="text-link__icon" />}
+</a>
+
+<style>
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--target-min);
+    font-size: var(--text-action);
+    font-weight: 600;
+    line-height: var(--leading-action);
+    color: var(--text-primary);
+    transition: color var(--motion-feedback) var(--motion-ease);
+  }
+
+  .text-link__label {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--line-control);
+    transition:
+      text-decoration-color var(--motion-feedback) var(--motion-ease),
+      text-decoration-thickness var(--motion-feedback) var(--motion-ease);
+  }
+
+  .text-link :global(.text-link__icon) {
+    color: var(--accent);
+    transition: transform var(--motion-feedback) var(--motion-ease);
+  }
+
+  .text-link:hover {
+    color: var(--accent);
+  }
+
+  .text-link:hover :global(.text-link__icon) {
+    transform: translate(2px, -2px);
+  }
+
+  .text-link[data-icon='arrow-down']:hover :global(.text-link__icon) {
+    transform: translateY(3px);
+  }
+
+  .text-link:hover .text-link__label {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  .text-link--accent {
+    color: var(--accent);
+    font-size: clamp(1.25rem, 1.8vw, 1.4375rem);
+    letter-spacing: -0.02em;
+  }
+
+  .text-link--accent .text-link__label {
+    text-decoration-color: transparent;
+  }
+
+  .text-link--accent:hover .text-link__label {
+    text-decoration-color: var(--accent);
+  }
+</style>

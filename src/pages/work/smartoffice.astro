@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import SmartOfficeDiagram from '@components/ui/SmartOfficeDiagram.astro';
+import StepChain from '@components/ui/StepChain.astro';
+
+import { hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const writingAvailable = hasPublishedWriting(blogEntries);
+
+const syncSteps = [
+  { label: '01 / Putus', text: 'Koneksi tidak tersedia.' },
+  { label: '02 / Kembali', text: 'Sistem mencoba menyambung ulang.' },
+  { label: '03 / Periksa', text: 'Penerima memeriksa duplikasi.' },
+] as const;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Saat internet kembali, data tersinkron otomatis.',
+  description:
+    'Studi kasus perancangan dan implementasi sinkronisasi antarserver berbasis MQTT pada aplikasi memo SmartOffice di produksi.',
+  author: {
+    '@type': 'Person',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  inLanguage: 'id',
+  mainEntityOfPage: `${SITE.url}/work/smartoffice/`,
+};
+---
+
+<BaseLayout
+  title="SmartOffice — Studi kasus · Wahyu Kurnia Prambudi"
+  description="Bagaimana saya merancang dan membangun sinkronisasi antarserver berbasis MQTT untuk aplikasi memo SmartOffice yang berjalan di produksi."
+  currentPath="/work/smartoffice/"
+  hasWriting={writingAvailable}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+
+  <Container>
+    <section class="case-cover">
+      <div class="case-cover__copy">
+        <div class="t-eyebrow">SmartOffice &nbsp; / &nbsp; Studi kasus</div>
+        <h1 class="case-cover__title">Saat internet kembali, data tersinkron otomatis.</h1>
+        <p class="t-lead case-cover__lead">
+          Saya merancang dan membangun sinkronisasi antarserver untuk aplikasi memo yang sudah
+          digunakan di produksi.
+        </p>
+        <div class="case-cover__byline">{SITE.name} · {SITE.role}</div>
+      </div>
+
+      <div class="case-cover__figure">
+        <SmartOfficeDiagram />
+      </div>
+    </section>
+
+    <Chapter id="problem" number="01" label="Masalah">
+      <h2>Internet belum tentu tersedia setiap hari.</h2>
+      <p class="chapter-copy">
+        Pengguna perlu memulai sinkronisasi secara manual. Ketika jaringan hanya tersedia sesekali,
+        proses itu bergantung pada seseorang yang tahu kapan harus menjalankannya.
+      </p>
+    </Chapter>
+
+    <Chapter id="decision" number="02" label="Keputusan">
+      <StepChain items={syncSteps} />
+      <h2>Mengapa saya memilih MQTT?</h2>
+      <p class="chapter-copy">
+        Saat itu saya menilai MQTT paling cepat saya terapkan. Pilihan ini tetap menyisakan dua hal
+        yang perlu ditangani aplikasi, yaitu menyambung ulang dan memeriksa apakah pembaruan yang
+        masuk pernah diproses.
+      </p>
+      <p class="chapter-copy">
+        Pengiriman perubahan dipisahkan dari alur memo. Di sisi penerima, pemeriksaan duplikasi
+        dilakukan dalam transaksi database.
+      </p>
+    </Chapter>
+
+    <Chapter id="result" number="03" label="Hasil">
+      <h2>Pengguna tak perlu lagi memulai sinkronisasi.</h2>
+      <p class="chapter-copy">
+        Pembaruan berjalan otomatis saat internet tersedia. Waktu penerimaan tetap bergantung pada
+        ketersediaan jaringan.
+      </p>
+      <ActionRow class="result-actions">
+        <TextLink href="/#how-i-work">Cara kerja saya</TextLink>
+        <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+        <TextLink href="/en/">English summary</TextLink>
+      </ActionRow>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .case-cover {
+    padding-block: 86px 78px;
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .case-cover__title {
+    margin-top: 22px;
+    max-width: 24ch;
+  }
+
+  .case-cover__lead {
+    margin-top: 22px;
+    max-width: 38ch;
+  }
+
+  .case-cover__byline {
+    margin-top: 26px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .chapter-copy {
+    margin-top: 20px;
+  }
+
+  .result-actions {
+    margin-top: 26px;
+  }
+
+  @media (max-width: 959px) {
+    .case-cover {
+      display: block;
+      padding-block: 58px;
+    }
+
+    .case-cover__figure {
+      max-width: 460px;
+      margin-top: 40px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .case-cover {
+      padding-block: 43px 46px;
+    }
+  }
+</style>

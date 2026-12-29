@@ -1,40 +1,120 @@
 ---
-import BlogLayout from "../../layouts/BlogLayout.astro";
-import Section from "@/components/Section.astro";
-import { getCollection } from "astro:content";
+import { getCollection } from 'astro:content';
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import WritingTabs from '@components/ui/WritingTabs.astro';
 
-const year = new Date().getFullYear();
+import { filterPublishedWriting, hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const publishedWriting = filterPublishedWriting(blogEntries);
+const insights = publishedWriting.filter((entry) => entry.data.category === 'insights');
+const writingAvailable = hasPublishedWriting(blogEntries);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
 ---
 
-<BlogLayout title="Blog | Wahyu Kurnia" description="Wahyu Kurnia's personal blog">
-  <Section title="Blog">
-    <div class="flex flex-col gap-8">
-      {
-        posts.map((post) => (
-          <a href={`/blog/${post.slug}`} class="group flex flex-col gap-2 rounded-xl border border-skin-hue/20 p-4 transition-all hover:bg-skin-hue/5">
-            <div class="flex justify-between items-start">
-              <h3 class="text-xl font-bold text-skin-base group-hover:text-skin-hue transition-colors">
-                {post.data.title}
-              </h3>
-              <time datetime={post.data.pubDate.toISOString()} class="text-sm text-skin-muted whitespace-nowrap">
-                {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-              </time>
+<BaseLayout
+  title="Tulisan · Insights · Wahyu Kurnia Prambudi"
+  description="Catatan engineering, desain sistem enterprise, dan praktik technical leadership oleh Wahyu Kurnia Prambudi."
+  currentPath="/blog/"
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <WritingTabs active="insights" />
+
+    {
+      insights.length > 0 ? (
+        insights.map((entry) => (
+          <article class="reading-row">
+            <div class="t-meta reading-meta">
+              Insights &nbsp; / &nbsp;{' '}
+              {entry.data.publishedAt ? formatDate(entry.data.publishedAt) : ''}
             </div>
-            <p class="text-skin-muted line-clamp-2">{post.data.description}</p>
-            <div class="flex gap-2 mt-2">
-              {post.data.tags.map((tag) => (
-                <span class="px-2 py-1 text-xs rounded-md bg-skin-hue/10 text-skin-hue font-mono">
-                  #{tag}
-                </span>
-              ))}
+            <div class="reading-body">
+              <h2>{entry.data.title}</h2>
+              <p>{entry.data.description}</p>
+              <TextLink href={`/blog/${entry.id}/`}>Baca tulisan</TextLink>
             </div>
-          </a>
+          </article>
         ))
-      }
-    </div>
-  </Section>
-</BlogLayout>
+      ) : (
+        <section class="reading-row">
+          <div class="t-meta reading-meta">Insights &nbsp; / &nbsp; Sedang disiapkan</div>
+          <div class="reading-body">
+            <h2>Tulisan pertama sedang disiapkan sebelum diterbitkan.</h2>
+            <p>
+              Saya menyiapkan catatan nyata tentang desain sistem, cara membagi pekerjaan saat
+              aturan bisnis belum final, dan pengujian hasil kerja tim. Sementara menunggu terbit,
+              Anda dapat membaca studi kasus SmartOffice atau catatan eksplorasi di AI &amp;
+              Automation Lab.
+            </p>
+            <ActionRow>
+              <TextLink href="/work/smartoffice/">Baca studi kasus SmartOffice</TextLink>
+              <TextLink href="/lab/">Lihat AI &amp; Automation Lab</TextLink>
+            </ActionRow>
+          </div>
+        </section>
+      )
+    }
+
+    <Chapter id="discussion" number="↗" label="Diskusi">
+      <h2>Ingin membahasnya bersama tim?</h2>
+      <p class="chapter-copy">Ceritakan topik dan siapa yang akan ikut dalam diskusi.</p>
+      <ActionRow>
+        <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20coaching`}>
+          Diskusikan coaching
+        </TextLink>
+        <TextLink href={`mailto:${SITE.email}?subject=Undangan%20seminar`}>
+          Undang saya sebagai pembicara
+        </TextLink>
+      </ActionRow>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .reading-row {
+    display: grid;
+    grid-template-columns: 1fr 2.08fr;
+    align-items: baseline;
+    gap: 32px;
+    border-top: 1px solid var(--line-rule);
+    padding-block: 52px;
+  }
+
+  .reading-body p {
+    margin-block: 18px 22px;
+    max-width: 57ch;
+  }
+
+  .chapter-copy {
+    margin-block: 20px 24px;
+  }
+
+  @media (max-width: 959px) {
+    .reading-row {
+      display: block;
+    }
+
+    .reading-meta {
+      margin-bottom: 18px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .reading-row {
+      padding-block: 35px;
+    }
+  }
+</style>

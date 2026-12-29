@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import WritingTabs from '@components/ui/WritingTabs.astro';
+import StepChain from '@components/ui/StepChain.astro';
+import LabWorkflowDemo from '@components/ui/LabWorkflowDemo.astro';
+
+import { filterPublishedWriting, hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const publishedWriting = filterPublishedWriting(blogEntries);
+const labEntries = publishedWriting.filter((entry) => entry.data.category === 'lab');
+const writingAvailable = hasPublishedWriting(blogEntries);
+
+const labSteps = [
+  { label: 'Awal', text: 'Input manual' },
+  { label: 'Otomasi', text: 'Alur n8n' },
+  { label: 'Hasil', text: 'Cek lewat Telegram' },
+] as const;
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+---
+
+<BaseLayout
+  title="AI & Automation Lab · Wahyu Kurnia Prambudi"
+  description="Catatan eksperimen otomasi workflow dan integrasi AI praktis oleh Wahyu Kurnia Prambudi, termasuk eksplorasi alur n8n ke Telegram."
+  currentPath="/lab/"
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <WritingTabs active="lab" />
+
+    <section class="reading-row">
+      <div class="t-meta reading-meta">Lab &nbsp; / &nbsp; Eksplorasi pribadi</div>
+      <div class="reading-body">
+        <h2>Dari input transaksi manual ke Telegram dengan n8n</h2>
+        <p>
+          Saya membuat alur n8n untuk mengecek transaksi pribadi lewat Telegram tanpa memasukkan
+          ulang setiap transaksi.
+        </p>
+        <TextLink href="#note" icon="arrow-down">Lihat catatan</TextLink>
+      </div>
+    </section>
+
+    <Chapter id="note" number="01" label="Catatan Lab">
+      <StepChain items={labSteps} />
+      <h2>Bagaimana memeriksa hasilnya?</h2>
+      <p class="chapter-copy">
+        Untuk mendemonstrasikan alurnya, saya akan memakai contoh sintetis dan membandingkan nominal
+        serta jenis transaksi di sumber dengan hasil pencatatan. Data keuangan pribadi tidak
+        ditampilkan.
+      </p>
+      <LabWorkflowDemo />
+      <ActionRow>
+        <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
+          Ceritakan proses Anda
+        </TextLink>
+        <TextLink href="/services/">Lihat layanan</TextLink>
+      </ActionRow>
+    </Chapter>
+
+    {
+      labEntries.length > 0 && (
+        <Chapter id="lab-archive" number="02" label="Catatan terbit">
+          <div class="archive-list">
+            {labEntries.map((entry) => (
+              <article class="archive-item">
+                <div class="t-meta">
+                  {entry.data.publishedAt ? formatDate(entry.data.publishedAt) : ''}
+                </div>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.description}</p>
+                <TextLink href={`/blog/${entry.id}/`}>Baca catatan</TextLink>
+              </article>
+            ))}
+          </div>
+        </Chapter>
+      )
+    }
+  </Container>
+</BaseLayout>
+
+<style>
+  .reading-row {
+    display: grid;
+    grid-template-columns: 1fr 2.08fr;
+    align-items: baseline;
+    gap: 32px;
+    border-top: 1px solid var(--line-rule);
+    padding-block: 52px;
+  }
+
+  .reading-body p {
+    margin-block: 18px 22px;
+    max-width: 57ch;
+  }
+
+  .chapter-copy {
+    margin-block: 20px 24px;
+  }
+
+  .archive-list {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .archive-item {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 959px) {
+    .reading-row {
+      display: block;
+    }
+
+    .reading-meta {
+      margin-bottom: 18px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .reading-row {
+      padding-block: 35px;
+    }
+  }
+</style>

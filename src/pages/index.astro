@@ -1,141 +1,301 @@
 ---
-import Layout from "@layouts/Layout.astro";
+import { getCollection } from 'astro:content';
 
-import About from "@/components/sections/About.astro";
-import Experience from "@/components/sections/Experience.astro";
-import Hero from "@/components/sections/Hero.astro";
-import Projects from "@/components/sections/Projects.astro";
-import Skills from "@/components/sections/Skills.astro";
-import KeyboardManager from "@/components/KeyboardManager.astro";
-import ThemeSwitch from "@/components/ThemeSwitch.astro";
-import NeovimButton from "../components/neovim/Button.astro";
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import Button from '@components/ui/Button.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import DisclosureNote from '@components/ui/DisclosureNote.astro';
+import EmailAction from '@components/ui/EmailAction.astro';
+import PortraitStage from '@components/ui/PortraitStage.astro';
+
+import { filterPublishedWriting, hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const publishedWriting = filterPublishedWriting(blogEntries);
+const writingAvailable = hasPublishedWriting(blogEntries);
+const latestArticle = publishedWriting[0];
+const contactChapterNum = writingAvailable ? '05' : '04';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: SITE.role,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.github, SITE.linkedin],
+};
 ---
 
-<Layout title="Wahyu Kurnia Prambudi | Senior Software Engineer | wahyukurnia.com">
-  <main
-    class="relative grid h-full max-w-7xl gap-12 p-8 max-sm:py-16 md:min-h-screen md:grid-cols-6 md:p-16 xl:gap-24 text-skin-base print:gap-4"
-  >
-    <div
-      class="slide-enter space-y-6 ease-in md:col-span-2 print:grid print:grid-cols-5 print:space-y-0 md:sticky top-0 self-start h-min"
-    >
-      <Hero className="col-span-2" />
-      <About className="col-span-3" />
-      <ThemeSwitch />
-      <NeovimButton />
-    </div>
-    <div
-      class="slide-enter-content space-y-12 md:col-span-4 print:grid print:grid-cols-5 print:grid-flow-row print:gap-2 print:space-y-0"
-    >
-      <Experience className="print:col-span-3" />
-      {
-        (
-          <>
-            <Projects className="print:hidden" />
-            <Skills className="print:col-span-full" />
-          </>
-        )
-      }
-    </div>
-  </main>
-  <KeyboardManager />
-</Layout>
+<BaseLayout
+  title="Wahyu Kurnia Prambudi — Senior Software Engineer"
+  description="Senior Software Engineer spesialis backend aplikasi enterprise dan desain sistem. Terbuka untuk posisi senior atau lead, termasuk kerja remote."
+  hasWriting={writingAvailable}
+  alternateUrl="/en/"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
 
-<style is:global>
-  * {
-    scrollbar-color: var(--color-button-muted) var(--color-fill);
+  <Container>
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero-bio">
+        <h1 id="hero-name" class="t-display-name">
+          Wahyu Kurnia<br />Prambudi
+        </h1>
+        <div class="t-role hero-role">Senior Software Engineer</div>
+        <p class="t-lead hero-summary">
+          Saya merancang backend untuk aplikasi enterprise. Saya terbuka untuk posisi senior atau
+          lead, termasuk kerja remote.
+        </p>
+        <ActionRow>
+          <Button href="/#contact">Bahas peluang kerja</Button>
+          <TextLink href="/#work" icon="arrow-down">Lihat proyek</TextLink>
+        </ActionRow>
+      </div>
+
+      <PortraitStage />
+    </section>
+
+    <Chapter id="work" number="01" label="Proyek pilihan">
+      <div class="t-eyebrow">SmartOffice</div>
+      <h2 class="work-headline">Saat internet kembali, data tersinkron otomatis.</h2>
+      <p class="chapter-copy">
+        Saya merancang dan membangun sinkronisasi antarserver. Sebelumnya, pengguna harus
+        menjalankannya secara manual.
+      </p>
+      <TextLink href="/work/smartoffice/">Baca studi kasus SmartOffice</TextLink>
+
+      <div class="minor-work">
+        <h3>Phiro HCMS</h3>
+        <p>Platform pengelolaan SDM untuk beberapa perusahaan.</p>
+      </div>
+    </Chapter>
+
+    <Chapter id="how-i-work" number="02" label="Cara kerja">
+      <h2>Ketika aturan bisnis masih berubah</h2>
+      <p class="chapter-copy">
+        Sebagai Tech Lead, saya membagi tugas yang alurnya sudah jelas. Saya membahas aturan yang
+        belum pasti dengan Product Owner, meninjau kode, lalu menguji alur utama dengan unit test
+        dan Playwright.
+      </p>
+      <p class="stack-note">
+        Sehari-hari saya bekerja dengan PHP/Laravel, Go, TypeScript, dan PostgreSQL di sisi backend,
+        serta Next.js, Astro, React, Svelte, Bun, React Native, dan Flutter untuk web dan mobile.
+      </p>
+      <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+    </Chapter>
+
+    <Chapter id="services" number="03" label="Layanan">
+      <h2 class="sr-only">Layanan</h2>
+      <div class="service-unit">
+        <h3>Otomasi proses manual</h3>
+        <p>Ceritakan langkah yang paling menyita waktu. Kita petakan bagian yang bisa diotomasi.</p>
+        <ActionRow compact={true}>
+          <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
+            Ceritakan proses Anda
+          </TextLink>
+          <TextLink href="/lab/">Lihat simulasi n8n di Lab</TextLink>
+        </ActionRow>
+      </div>
+
+      <div class="service-unit">
+        <h3>Integrasi AI ke aplikasi</h3>
+        <p>Bawa contoh data dan hasil yang dituju. Kita tentukan kapan hasil perlu diperiksa.</p>
+        <ActionRow compact={true}>
+          <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20integrasi%20AI`}>
+            Diskusikan kebutuhan integrasi
+          </TextLink>
+          <TextLink href="/services/">Lihat rincian proses layanan</TextLink>
+        </ActionRow>
+      </div>
+    </Chapter>
+
+    {
+      writingAvailable && latestArticle && (
+        <Chapter id="writing" number="04" label="Tulisan terbaru">
+          <div class="t-meta writing-meta">
+            {latestArticle.data.category === 'lab' ? 'AI & Automation Lab' : 'Insights'}
+          </div>
+          <h2>{latestArticle.data.title}</h2>
+          <ActionRow class="writing-actions">
+            <TextLink href={`/blog/${latestArticle.id}/`}>Baca tulisan</TextLink>
+            <TextLink href="/blog/">Semua tulisan</TextLink>
+          </ActionRow>
+        </Chapter>
+      )
+    }
+
+    <Chapter id="contact" number={contactChapterNum} label="Kontak">
+      <h2 class="contact-headline">Mencari engineer untuk tim Anda?</h2>
+      <p class="chapter-copy">Ceritakan peran dan tantangan tim lewat email atau LinkedIn.</p>
+      <ActionRow class="contact-channels">
+        <EmailAction />
+        <TextLink href={SITE.linkedin} external={true}>LinkedIn</TextLink>
+      </ActionRow>
+
+      <div class="invites">
+        <p class="invites-intro">
+          Saya juga terbuka untuk coaching, undangan seminar, dan kolaborasi.
+        </p>
+
+        <DisclosureNote summary="Diskusikan coaching">
+          <p>Ceritakan tujuan belajar, pengalaman saat ini, dan hal yang ingin dibahas.</p>
+          <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20coaching`}>
+            Kirim email
+          </TextLink>
+        </DisclosureNote>
+
+        <DisclosureNote summary="Undang saya sebagai pembicara">
+          <p>Sertakan topik, audiens, tanggal, dan format atau lokasi acara.</p>
+          <TextLink href={`mailto:${SITE.email}?subject=Undangan%20seminar`}>
+            Kirim email
+          </TextLink>
+        </DisclosureNote>
+
+        <DisclosureNote summary="Usulkan kolaborasi">
+          <p>Ceritakan ide, peran yang diharapkan, dan langkah pertama.</p>
+          <TextLink href={`mailto:${SITE.email}?subject=Usulan%20kolaborasi`}>
+            Kirim email
+          </TextLink>
+        </DisclosureNote>
+      </div>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    align-items: center;
+    position: relative;
   }
-  @page {
-    size: auto;
-    margin: 0;
-  }
-  main {
-    margin: auto;
-    width: 100%;
+
+  .hero-bio {
+    padding-block: 78px;
+    position: relative;
+    z-index: 1;
   }
 
-  @keyframes slide-enter {
-    0% {
-      transform: translateY(10px);
-      opacity: 0;
-    }
+  .hero-role {
+    margin-top: 26px;
+  }
 
-    to {
-      transform: translateY(0);
-      opacity: 1;
+  .hero-summary {
+    margin-block: 21px 34px;
+    max-width: 39ch;
+  }
+
+  .work-headline {
+    font-size: var(--text-heading-page);
+    line-height: var(--leading-heading-page);
+    margin-top: var(--space-4);
+  }
+
+  .chapter-copy {
+    margin-block: 20px 24px;
+  }
+
+  .stack-note {
+    margin-block: -8px 24px;
+    font-size: 1rem;
+    color: var(--text-secondary);
+  }
+
+  .minor-work {
+    border-top: 1px solid var(--line-rule);
+    padding-top: var(--space-6);
+    margin-top: 42px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--grid-gutter);
+    align-items: baseline;
+  }
+
+  .minor-work h3 {
+    font-size: 1.4375rem;
+  }
+
+  .service-unit + .service-unit {
+    border-top: 1px solid var(--line-rule);
+    margin-top: 36px;
+    padding-top: 36px;
+  }
+
+  .service-unit p {
+    margin-block: 14px 18px;
+  }
+
+  .writing-meta {
+    margin-bottom: var(--space-4);
+  }
+
+  .writing-actions {
+    margin-top: var(--space-5);
+  }
+
+  .contact-headline {
+    font-size: clamp(2.1875rem, 3.4vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  .contact-channels {
+    margin-block: 18px 0;
+  }
+
+  .invites {
+    border-top: 1px solid var(--line-rule);
+    padding-top: 28px;
+    margin-top: 36px;
+  }
+
+  .invites-intro {
+    margin-bottom: var(--space-4);
+  }
+
+  .invites :global(.disclosure__body p) {
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 1199px) {
+    .hero-bio {
+      padding-block: 64px;
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .slide-enter,
-    .slide-enter-content > *:not(:has(.table-of-contents)) {
-      --enter-stage: 0;
-      --enter-step: 150ms;
-      --enter-initial: 0ms;
-      animation: slide-enter 1s both 1;
-      animation-delay: calc(
-        var(--enter-initial) + var(--enter-stage) * var(--enter-step)
-      );
+  @media (max-width: 959px) {
+    .hero {
+      display: block;
     }
 
-    .slide-enter-content > *:nth-child(1) {
-      --enter-stage: 1 !important;
+    .hero-bio {
+      padding-block: 52px 20px;
     }
-    .slide-enter-content > *:nth-child(2) {
-      --enter-stage: 2 !important;
+  }
+
+  @media (max-width: 599px) {
+    .hero-bio {
+      padding-block: 24px 8px;
     }
-    .slide-enter-content > *:nth-child(3) {
-      --enter-stage: 3 !important;
+
+    .hero-role {
+      margin-top: 14px;
     }
-    .slide-enter-content > *:nth-child(4) {
-      --enter-stage: 4 !important;
+
+    .hero-summary {
+      margin-block: 12px 20px;
     }
-    .slide-enter-content > *:nth-child(5) {
-      --enter-stage: 5 !important;
+
+    .minor-work {
+      display: block;
     }
-    .slide-enter-content > *:nth-child(6) {
-      --enter-stage: 6 !important;
-    }
-    .slide-enter-content > *:nth-child(7) {
-      --enter-stage: 7 !important;
-    }
-    .slide-enter-content > *:nth-child(8) {
-      --enter-stage: 8 !important;
-    }
-    .slide-enter-content > *:nth-child(9) {
-      --enter-stage: 9 !important;
-    }
-    .slide-enter-content > *:nth-child(10) {
-      --enter-stage: 10 !important;
-    }
-    .slide-enter-content > *:nth-child(11) {
-      --enter-stage: 11 !important;
-    }
-    .slide-enter-content > *:nth-child(12) {
-      --enter-stage: 12 !important;
-    }
-    .slide-enter-content > *:nth-child(13) {
-      --enter-stage: 13 !important;
-    }
-    .slide-enter-content > *:nth-child(14) {
-      --enter-stage: 14 !important;
-    }
-    .slide-enter-content > *:nth-child(15) {
-      --enter-stage: 15 !important;
-    }
-    .slide-enter-content > *:nth-child(16) {
-      --enter-stage: 16 !important;
-    }
-    .slide-enter-content > *:nth-child(17) {
-      --enter-stage: 17 !important;
-    }
-    .slide-enter-content > *:nth-child(18) {
-      --enter-stage: 18 !important;
-    }
-    .slide-enter-content > *:nth-child(19) {
-      --enter-stage: 19 !important;
-    }
-    .slide-enter-content > *:nth-child(20) {
-      --enter-stage: 20 !important;
+
+    .minor-work p {
+      margin-top: var(--space-2);
     }
   }
 </style>
