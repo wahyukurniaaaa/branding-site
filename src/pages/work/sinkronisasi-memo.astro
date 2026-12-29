@@ -6,7 +6,7 @@ import Container from '@components/primitives/Container.astro';
 import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
-import SmartOfficeDiagram from '@components/ui/SmartOfficeDiagram.astro';
+import MemoSyncDiagram from '@components/ui/MemoSyncDiagram.astro';
 import StepChain from '@components/ui/StepChain.astro';
 
 import { hasPublishedWriting } from '@lib/content';
@@ -14,6 +14,9 @@ import { SITE } from '@lib/site';
 
 const blogEntries = await getCollection('blog');
 const writingAvailable = hasPublishedWriting(blogEntries);
+const casePath = '/work/sinkronisasi-memo/';
+const caseDescription =
+  'Bagaimana saya merancang dan membangun sinkronisasi antarserver berbasis MQTT untuk aplikasi memo yang berjalan di produksi.';
 
 const syncSteps = [
   { label: '01 / Putus', text: 'Koneksi tidak tersedia.' },
@@ -25,22 +28,21 @@ const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Saat internet kembali, data tersinkron otomatis.',
-  description:
-    'Studi kasus perancangan dan implementasi sinkronisasi antarserver berbasis MQTT pada aplikasi memo SmartOffice di produksi.',
+  description: caseDescription,
   author: {
     '@type': 'Person',
     name: SITE.name,
     url: SITE.url,
   },
   inLanguage: 'id',
-  mainEntityOfPage: `${SITE.url}/work/smartoffice/`,
+  mainEntityOfPage: `${SITE.url}${casePath}`,
 };
 ---
 
 <BaseLayout
-  title="SmartOffice — Studi kasus · Wahyu Kurnia Prambudi"
-  description="Bagaimana saya merancang dan membangun sinkronisasi antarserver berbasis MQTT untuk aplikasi memo SmartOffice yang berjalan di produksi."
-  currentPath="/work/smartoffice/"
+  title="Sinkronisasi memo antarserver · Studi kasus · Wahyu Kurnia Prambudi"
+  description={caseDescription}
+  currentPath={casePath}
   hasWriting={writingAvailable}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
@@ -48,7 +50,7 @@ const articleJsonLd = {
   <Container>
     <section class="case-cover">
       <div class="case-cover__copy">
-        <div class="t-eyebrow">SmartOffice &nbsp; / &nbsp; Studi kasus</div>
+        <div class="t-eyebrow">Sinkronisasi memo antarserver &nbsp; / &nbsp; Studi kasus</div>
         <h1 class="case-cover__title">Saat internet kembali, data tersinkron otomatis.</h1>
         <p class="t-lead case-cover__lead">
           Saya merancang dan membangun sinkronisasi antarserver untuk aplikasi memo yang sudah
@@ -58,7 +60,7 @@ const articleJsonLd = {
       </div>
 
       <div class="case-cover__figure">
-        <SmartOfficeDiagram />
+        <MemoSyncDiagram />
       </div>
     </section>
 
