@@ -6,7 +6,9 @@ import Container from '@components/primitives/Container.astro';
 import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
+import DetailList from '@components/ui/DetailList.astro';
 import MemoSyncDiagram from '@components/ui/MemoSyncDiagram.astro';
+import CasePlate from '@components/ui/CasePlate.astro';
 
 import { hasPublishedWriting } from '@lib/content';
 import { SITE } from '@lib/site';
@@ -15,7 +17,35 @@ const blogEntries = await getCollection('blog');
 const writingAvailable = hasPublishedWriting(blogEntries);
 const casePath = '/work/sinkronisasi-memo/';
 const caseDescription =
-  'Bagaimana pembaruan memo antarserver dikirim otomatis saat koneksi internet kembali.';
+  'Studi kasus arsitektur sinkronisasi memo lintas server berbasis trigger PostgreSQL, worker Python MQTT, dan verifikasi lampiran SHA-256 untuk jaringan berkala.';
+
+const specItems = [
+  {
+    term: 'Peran',
+    description:
+      'Tech Lead & Full-Stack Engineer (pemilik penuh arsitektur sinkronisasi, worker, dan UI kontrol).',
+  },
+  {
+    term: 'Stack',
+    description:
+      'PHP 8.2 / CodeIgniter 4, Propel 2 ORM, Python (asyncio, MQTT, Pydantic), PostgreSQL Triggers, TUS / HTTP Range.',
+  },
+  {
+    term: 'Pemicu data',
+    description:
+      'Trigger sync_capture() hanya menangkap memo final (memo_type = 1) dengan UUID sync_id agar draf tidak ikut terkirim.',
+  },
+  {
+    term: 'Keutuhan data',
+    description:
+      'Transaksi idempoten ON CONFLICT (sync_id) DO NOTHING dengan pemetaan ulang primary/foreign key lokal di 8 tabel.',
+  },
+  {
+    term: 'Lampiran file',
+    description:
+      'Upload TUS (situs ke pusat) dan unduh HTTP Range (pusat ke situs) dengan cek SHA-256 per 1MB dan proteksi path traversal.',
+  },
+] as const;
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -43,13 +73,13 @@ const articleJsonLd = {
   <Container>
     <section class="case-cover">
       <div class="case-cover__copy">
-        <div class="t-eyebrow">Sinkronisasi memo antarserver &nbsp; / &nbsp; Studi kasus</div>
+        <div class="t-eyebrow">Studi kasus 01 &nbsp; / &nbsp; Operasi terdistribusi</div>
         <h1 class="case-cover__title">Saat internet kembali, data tersinkron otomatis.</h1>
         <p class="t-lead case-cover__lead">
-          Saya merancang dan membangun sinkronisasi antarserver untuk aplikasi memo yang sudah
-          digunakan di produksi.
+          Merancang dan membangun sinkronisasi lintas server antara portal e-Office PHP/CI4 dan
+          worker Python MQTT untuk lokasi operasional dengan internet berkala.
         </p>
-        <div class="case-cover__byline">{SITE.name} · {SITE.role}</div>
+        <div class="case-cover__byline">{SITE.name} · Tech Lead &amp; Full-Stack Engineer</div>
       </div>
 
       <div class="case-cover__figure">
@@ -60,29 +90,75 @@ const articleJsonLd = {
     <Chapter id="problem" number="01" label="Masalah">
       <h2>Internet belum tentu tersedia setiap hari.</h2>
       <p class="chapter-copy">
-        Pengguna perlu memulai sinkronisasi secara manual. Ketika jaringan hanya tersedia sesekali,
-        proses itu bergantung pada seseorang yang tahu kapan harus menjalankannya.
+        Unit operasional di lokasi terpencil bekerja memakai server lokal dan database PostgreSQL
+        masing-masing. Sebelumnya, staf harus memicu sinkronisasi secara manual tiap kali jaringan
+        tersedia. Proses itu menghambat pengiriman surat dinas sekaligus membuka risiko data ganda,
+        bentrokan primary key antar-database, dan file lampiran rusak saat koneksi putus di tengah
+        pengiriman.
+      </p>
+      <DetailList items={specItems} />
+    </Chapter>
+
+    <Chapter id="architecture" number="02" label="Arsitektur">
+      <h2>Trigger database, pull-from-edge MQTT, dan jalur file terpisah.</h2>
+      <p class="chapter-copy">
+        Perubahan surat hanya dicatat ke tabel outbox setelah memo berstatus final (<code
+          >memo_type = 1</code
+        >) dengan identitas lintas server berupa UUID
+        <code>sync_id</code>. Worker Python <code>asyncio</code> di sisi cabang membuka koneksi keluar
+        menuju broker MQTT (<code>eof/sync/v1/...</code>) untuk mengirim perubahan maupun menarik
+        surat masuk begitu jaringan kembali tersambung.
+      </p>
+      <p class="chapter-copy">
+        Di server penerima, seluruh catatan diterapkan dalam transaksi PostgreSQL secara idempoten (<code
+          >ON CONFLICT (sync_id) DO NOTHING</code
+        >) sambil memetakan ulang primary key dan foreign key lokal di 8 tabel terkait. Lampiran PDF
+        dikirim di luar broker MQTT menggunakan upload resumable TUS dan unduhan HTTP Range, lalu
+        diverifikasi checksum SHA-256 sebelum ditandai tersedia.
       </p>
     </Chapter>
 
-    <Chapter id="decision" number="02" label="Keputusan">
-      <h2>Sinkronisasi berjalan otomatis.</h2>
+    <Chapter id="tradeoff" number="03" label="Pertimbangan">
+      <h2>Kenapa MQTT pull-from-edge, bukan REST polling atau Kafka?</h2>
       <p class="chapter-copy">
-        Saya merancang dan membangun sinkronisasi antarserver berbasis MQTT agar pembaruan memo bisa
-        dikirim saat koneksi kembali.
+        REST polling sinkron rapuh saat koneksi tidak stabil dan menyulitkan pelacakan status
+        resumable. Sebaliknya, menjalankan klaster Kafka terlalu berat untuk server cabang berdaya
+        terbatas dan tenggat rilis yang ketat.
+      </p>
+      <p class="chapter-copy">
+        Topologi pull-from-edge lewat MQTT membuat server pusat tidak perlu membuka port masuk ke
+        lokasi terpencil, cepat diimplementasikan, dan otomatis menyambung ulang saat jaringan
+        pulih, sementara pemisahan file lewat TUS dan HTTP Range mencegah broker terbebani lampiran
+        besar.
       </p>
     </Chapter>
 
-    <Chapter id="result" number="03" label="Hasil">
-      <h2>Pengguna tak perlu lagi memulai sinkronisasi.</h2>
+    <Chapter id="result" number="04" label="Hasil & tampilan">
+      <h2>Berjalan di produksi tanpa pemicu manual.</h2>
       <p class="chapter-copy">
-        Di produksi, pengguna cukup bekerja seperti biasa. Sistem mengirim pembaruan saat jaringan
-        tersedia.
+        Di produksi, staf cukup memproses surat seperti biasa. Administrator dapat memilih mode
+        Otomatis saat terhubung, Terjadwal, atau Manual serta memantau jumlah data terkirim,
+        diterima, durasi, dan status tiap sesi sinkronisasi dari panel kontrol. Identitas klien dan
+        data pada tangkapan layar di bawah telah dianonimkan.
       </p>
+
+      <CasePlate
+        src="/work/sync-run-history.png"
+        alt="Riwayat sesi sinkronisasi lintas server menampilkan waktu mulai, pemicu, jumlah data terkirim dan diterima, durasi, serta status"
+        label="FIG 01.1"
+        caption="Riwayat sesi sinkronisasi (Automatic, Scheduled, Manual) dengan hitungan event terkirim/diterima, durasi, dan status."
+      />
+
+      <CasePlate
+        src="/work/sync-settings.png"
+        alt="Pengaturan kebijakan sinkronisasi otomatis saat terhubung, terjadwal, dan manual"
+        label="FIG 01.2"
+        caption="Pengaturan kebijakan sinkronisasi untuk memilih mode otomatis saat jaringan pulih, jadwal hemat bandwidth, atau manual."
+      />
+
       <ActionRow class="result-actions">
-        <TextLink href="/#how-i-work">Cara kerja saya</TextLink>
+        <TextLink href="/work/tata-kelola-akses/">Studi kasus berikutnya: UAM Perbankan</TextLink>
         <TextLink href="/#contact">Bahas peluang kerja</TextLink>
-        <TextLink href="/en/">English summary</TextLink>
       </ActionRow>
     </Chapter>
   </Container>
@@ -104,7 +180,7 @@ const articleJsonLd = {
 
   .case-cover__lead {
     margin-top: 22px;
-    max-width: 38ch;
+    max-width: 40ch;
   }
 
   .case-cover__byline {
@@ -117,8 +193,14 @@ const articleJsonLd = {
     margin-top: 20px;
   }
 
+  .chapter-copy code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--text-primary);
+  }
+
   .result-actions {
-    margin-top: 26px;
+    margin-top: 28px;
   }
 
   @media (max-width: 959px) {

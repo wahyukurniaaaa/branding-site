@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import DetailList from '@components/ui/DetailList.astro';
+import CasePlate from '@components/ui/CasePlate.astro';
+
+import { hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const writingAvailable = hasPublishedWriting(blogEntries);
+const casePath = '/work/tata-kelola-akses/';
+const caseDescription =
+  'Studi kasus platform User Access Management (UAM) perbankan untuk 52 aplikasi dengan kontrak antarmuka Core ke UAM, PocketVue SPA, kontrol dormant 90 hari, dan log audit OWASP.';
+
+const specItems = [
+  {
+    term: 'Peran',
+    description:
+      'Tech Lead & Full-Stack Engineer (arsitektur Core ke UAM, desain PocketVue SPA, kontrol keamanan, dan review kode tim).',
+  },
+  {
+    term: 'Stack',
+    description:
+      'PHP 8.2 / CodeIgniter 4, PocketVue ES-Module SPA (tanpa jQuery), PostgreSQL, Propel 2 ORM, PHPUnit.',
+  },
+  {
+    term: 'Batas modul',
+    description:
+      'Core hanya bergantung pada interface PHP (EmployeeDirectoryInterface, WorkflowCasePresenterInterface), nol impor model ORM UAM.',
+  },
+  {
+    term: 'Keamanan',
+    description:
+      'Enkripsi ID entitas di URL (anti-IDOR, 404 untuk ID numerik), default-deny v-html, CSP nonce, dan antrean token CSRF writeChain.',
+  },
+  {
+    term: 'Kepatuhan',
+    description:
+      'Penonaktifan otomatis akses pasif 90 hari, kampanye recertification berkala, dan log audit berstandar OWASP Logging Cheat Sheet.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Tata kelola akses perbankan (UAM) · Studi kasus · Wahyu Kurnia Prambudi"
+  description={caseDescription}
+  currentPath={casePath}
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <section class="case-cover">
+      <div class="t-eyebrow">Studi kasus 02 &nbsp; / &nbsp; Perbankan &amp; kepatuhan</div>
+      <h1 class="case-cover__title">
+        Tata kelola akses untuk 52 aplikasi perbankan dalam satu portal.
+      </h1>
+      <p class="t-lead case-cover__lead">
+        Menggantikan pelacakan hak akses berbasis spreadsheet dan email menjadi platform Identity
+        Governance dengan kontrol keamanan ketat, penonaktifan otomatis akun pasif 90 hari, dan log
+        audit siap ekspor.
+      </p>
+      <div class="case-cover__byline">{SITE.name} · Tech Lead &amp; Full-Stack Engineer</div>
+    </section>
+
+    <Chapter id="problem" number="01" label="Masalah">
+      <h2>Spreadsheet tidak bisa mengawal kepatuhan akses puluhan aplikasi.</h2>
+      <p class="chapter-copy">
+        Mengelola permintaan akses, perpindahan jabatan, dan pencabutan hak akses di 52 aplikasi
+        perbankan lewat spreadsheet dan email memicu penumpukan hak akses lama, akun pasif yang
+        terlewat, serta persiapan audit yang memakan waktu. Dari sisi arsitektur, membangun kontrol
+        keamanan tingkat perbankan di atas core aplikasi perusahaan menuntut pemisahan modul yang
+        jelas agar core tetap bisa dipakai produk lain.
+      </p>
+      <DetailList items={specItems} />
+    </Chapter>
+
+    <Chapter id="architecture" number="02" label="Arsitektur">
+      <h2>Kontrak antarmuka Core ke UAM dan PocketVue ES-module SPA.</h2>
+      <p class="chapter-copy">
+        Saya menyusun standar kontrak PHP sehingga modul core tidak pernah mengimpor kelas ORM milik
+        UAM secara langsung. Di lapisan HTTP, seluruh parameter ID entitas dienkripsi menggunakan
+        <code>MySecurity::encrypt</code> dan mengembalikan HTTP 404 jika menerima ID numerik mentah. Seluruh
+        mutasi melewati filter RBAC berbasis database (<code>AccessMenuFilter</code>) dan antrean
+        klien <code>writeChain</code> agar rotasi token CSRF tidak bentrok pada permintaan bersamaan.
+      </p>
+      <p class="chapter-copy">
+        Untuk pendaftaran massal 52 aplikasi, proses dipisah menjadi dua tahap: validasi payload di
+        tabel staging terlebih dahulu sebelum commit transaksional. Worker CLI terjadwal menjalankan
+        kampanye peninjauan akses berkala serta sinkronisasi identitas HR dari email.
+      </p>
+    </Chapter>
+
+    <Chapter id="tradeoff" number="03" label="Pertimbangan">
+      <h2>Kenapa modular ES-module di dalam CI4, bukan repo React terpisah?</h2>
+      <p class="chapter-copy">
+        Membuat frontend React/Next.js terpisah di lingkungan server on-premise perbankan akan
+        menggandakan sesi autentikasi, filter CSRF/RBAC, serta jalur deployment. Modul ES PocketVue
+        yang dibatasi maksimal 400 baris per file memberi pengalaman SPA responsif tanpa beban build
+        tambahan dan tetap mudah dirawat engineer backend maupun full-stack di tim.
+      </p>
+    </Chapter>
+
+    <Chapter id="evidence" number="04" label="Tampilan sistem">
+      <h2>Visibilitas akses aktif, dormant 90 hari, dan log audit OWASP.</h2>
+      <p class="chapter-copy">
+        Karyawan, manajer, dan IT Security bekerja di satu tampilan terpusat untuk memantau hak
+        akses, persetujuan tertunda, dan jejak aktivitas per endpoint. Seluruh identitas institusi
+        dan data karyawan pada tangkapan layar di bawah telah dianonimkan.
+      </p>
+
+      <CasePlate
+        src="/work/uam-dashboard.png"
+        alt="Dashboard tata kelola akses menampilkan aplikasi aktif, peran, status dormant 90 hari, dan antrean persetujuan"
+        label="FIG 02.1"
+        caption="Dashboard tata kelola akses dengan peran ganda karyawan/approver, peringatan akun pasif 90 hari, dan antrean persetujuan."
+      />
+
+      <CasePlate
+        src="/work/uam-audit-trail.png"
+        alt="Log audit aktivitas berstandar OWASP menampilkan waktu UTC, Interaction ID, endpoint HTTP, node server, dan ekspor CSV"
+        label="FIG 02.2"
+        caption="Log audit aktivitas mengikuti standar OWASP Logging Cheat Sheet lengkap dengan waktu UTC, Interaction ID, endpoint, dan ekspor CSV."
+      />
+
+      <ActionRow class="result-actions">
+        <TextLink href="/work/hcms-multi-perusahaan/"
+          >Studi kasus berikutnya: HCMS Multi-Perusahaan</TextLink
+        >
+        <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+      </ActionRow>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .case-cover {
+    padding-block: 86px 72px;
+    max-width: 72ch;
+  }
+
+  .case-cover__title {
+    margin-top: 22px;
+  }
+
+  .case-cover__lead {
+    margin-top: 22px;
+    max-width: 54ch;
+  }
+
+  .case-cover__byline {
+    margin-top: 26px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .chapter-copy {
+    margin-top: 20px;
+  }
+
+  .chapter-copy code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--text-primary);
+  }
+
+  .result-actions {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 599px) {
+    .case-cover {
+      padding-block: 44px 42px;
+    }
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/primitives/Container.astro';
+import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
+import TextLink from '@components/ui/TextLink.astro';
+import DetailList from '@components/ui/DetailList.astro';
+import CasePlate from '@components/ui/CasePlate.astro';
+
+import { hasPublishedWriting } from '@lib/content';
+import { SITE } from '@lib/site';
+
+const blogEntries = await getCollection('blog');
+const writingAvailable = hasPublishedWriting(blogEntries);
+const casePath = '/work/hcms-multi-perusahaan/';
+const caseDescription =
+  'Studi kasus platform HCMS multi-perusahaan 31 modul dengan isolasi skema PostgreSQL per entitas, studio dashboard BI mandiri, worker payroll latar belakang, dan slip gaji PDF terenkripsi qpdf.';
+
+const specItems = [
+  {
+    term: 'Peran',
+    description:
+      'Tech Lead & Full-Stack Engineer lintas 16 hingga 31 repositori modul, routing multi-tenant, payroll worker, dan porting rilis.',
+  },
+  {
+    term: 'Stack',
+    description:
+      'PHP 8.2 / CodeIgniter 4, PostgreSQL Multi-Schema, Propel 2 ORM (runtime patch), ApexCharts BI Studio, CLI POSIX Worker, wkhtmltopdf + qpdf.',
+  },
+  {
+    term: 'Isolasi tenant',
+    description:
+      'Skema public menyimpan autentikasi dan daftar entitas; setiap anak perusahaan memakai skema PostgreSQL terpisah.',
+  },
+  {
+    term: 'BI mandiri',
+    description:
+      'Studio dashboard berbasis browser untuk memilih dataset, mengikat sumbu X/Y, dan menerbitkan grafik langsung tanpa deploy kode.',
+  },
+  {
+    term: 'Payroll & PDF',
+    description:
+      'DetachedProcessLauncher menjalankan hitung gaji besar di luar siklus HTTP dan mengunci slip PDF dengan kata sandi via qpdf.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="HCMS multi-perusahaan & BI mandiri · Studi kasus · Wahyu Kurnia Prambudi"
+  description={caseDescription}
+  currentPath={casePath}
+  hasWriting={writingAvailable}
+>
+  <Container>
+    <section class="case-cover">
+      <div class="t-eyebrow">Studi kasus 03 &nbsp; / &nbsp; Grup korporasi &amp; multi-tenant</div>
+      <h1 class="case-cover__title">
+        Satu platform HRIS dan BI untuk banyak anak perusahaan dengan isolasi skema database.
+      </h1>
+      <p class="t-lead case-cover__lead">
+        Mengelola data karyawan, jadwal shift, payroll, dan analitik bisnis lintas entitas korporasi
+        dalam arsitektur 31 modul yang memisahkan database tiap anak usaha di level skema
+        PostgreSQL.
+      </p>
+      <div class="case-cover__byline">{SITE.name} · Tech Lead &amp; Full-Stack Engineer</div>
+    </section>
+
+    <Chapter id="problem" number="01" label="Masalah">
+      <h2>Isolasi data per badan hukum tanpa memecah aplikasi jadi puluhan instalasi.</h2>
+      <p class="chapter-copy">
+        Grup perusahaan dengan banyak anak usaha membutuhkan pemisahan data yang tegas di tiap
+        entitas, aturan komponen gaji dan pajak yang bervariasi, pemrosesan hitung gaji massal yang
+        tidak memicu timeout browser, serta laporan manajemen yang bisa disusun sendiri oleh tim HR
+        tanpa ekspor spreadsheet manual berulang.
+      </p>
+      <DetailList items={specItems} />
+    </Chapter>
+
+    <Chapter id="architecture" number="02" label="Arsitektur">
+      <h2>Routing skema PostgreSQL otomatis, BI Studio, dan worker payroll terpisah.</h2>
+      <p class="chapter-copy">
+        Autentikasi, peran, dan peta entitas ditempatkan di skema <code>public</code>, sementara
+        seluruh data HR, organisasi, absensi, dan payroll tiap anak usaha disimpan pada skema
+        PostgreSQL terpisah (<code>dbschema</code>). Patch runtime pada Propel ORM (<code
+          >DatabaseMap</code
+        >, <code>TableMap</code>, <code>Select/UpdateSqlBuilder</code>, dan
+        <code>ConnectionWrapper</code>) menulis ulang target skema <code>entities.*</code> secara otomatis
+        mengikuti sesi aktif atau parameter CLI.
+      </p>
+      <p class="chapter-copy">
+        Pada lini perbankan, eksekusi hitung gaji besar dipindahkan ke worker CLI POSIX (<code
+          >DetachedProcessLauncher</code
+        >) agar tidak terhenti batas waktu HTTP, sementara slip gaji diproses lewat jalur <code
+          >Twig -> wkhtmltopdf -> qpdf</code
+        > dengan proteksi kata sandi otomatis.
+      </p>
+    </Chapter>
+
+    <Chapter id="tradeoff" number="03" label="Pertimbangan">
+      <h2>Kenapa skema per entitas, bukan kolom company_id atau database terpisah?</h2>
+      <p class="chapter-copy">
+        Penyaringan baris lewat <code>WHERE company_id</code> di lebih dari 400 tabel berisiko membocorkan
+        data lintas perusahaan bila satu query saja terlewat. Di sisi lain, membuat database terpisah
+        per anak usaha menggandakan connection pool dan operasional backup. Isolasi skema per entitas
+        di dalam satu klaster PostgreSQL memberi batas data keras sekaligus memudahkan admin holding berpindah
+        konteks perusahaan.
+      </p>
+    </Chapter>
+
+    <Chapter id="evidence" number="04" label="Tampilan sistem">
+      <h2>Studio dashboard BI langsung di browser dan registri tenant.</h2>
+      <p class="chapter-copy">
+        Analis HR dan keuangan dapat memilih dataset, mengatur tipe grafik serta tabel KPI, lalu
+        menayangkan dashboard pimpinan tanpa menunggu rilis frontend khusus. Seluruh nama entitas
+        dan data pada tangkapan layar di bawah telah dianonimkan.
+      </p>
+
+      <CasePlate
+        src="/work/hcms-bi-studio.png"
+        alt="BI Dashboard Studio menampilkan panel konfigurasi dataset di kiri dan grafik KPI, batang, donat, serta tabel di kanan"
+        label="FIG 03.1"
+        caption="BI Dashboard Studio mandiri untuk menyusun kartu KPI, grafik batang/donat, dan tabel langsung dari dataset di browser."
+      />
+
+      <CasePlate
+        src="/work/hcms-multi-company.png"
+        alt="Tabel administrasi database multi-perusahaan yang memetakan setiap anak usaha ke skema PostgreSQL tersendiri"
+        label="FIG 03.2"
+        caption="Registri entitas multi-perusahaan yang memetakan setiap anak usaha ke skema PostgreSQL terisolasi."
+      />
+
+      <ActionRow class="result-actions">
+        <TextLink href="/lab/">Eksplorasi berikutnya: AI &amp; Automation Lab</TextLink>
+        <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+      </ActionRow>
+    </Chapter>
+  </Container>
+</BaseLayout>
+
+<style>
+  .case-cover {
+    padding-block: 86px 72px;
+    max-width: 72ch;
+  }
+
+  .case-cover__title {
+    margin-top: 22px;
+  }
+
+  .case-cover__lead {
+    margin-top: 22px;
+    max-width: 54ch;
+  }
+
+  .case-cover__byline {
+    margin-top: 26px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .chapter-copy {
+    margin-top: 20px;
+  }
+
+  .chapter-copy code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--text-primary);
+  }
+
+  .result-actions {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 599px) {
+    .case-cover {
+      padding-block: 44px 42px;
+    }
+  }
+</style>

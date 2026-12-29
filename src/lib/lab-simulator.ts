@@ -1,6 +1,6 @@
 /**
  * Deterministic synthetic-data scenarios for the AI & Automation Lab demo (/lab/).
- * Uses strictly fictional examples — zero personal financial data, zero external API calls.
+ * Uses strictly fictional examples: zero personal financial data, zero external API calls.
  */
 
 export interface LabScenario {
@@ -20,43 +20,47 @@ export interface LabScenario {
 export const LAB_SCENARIOS: readonly LabScenario[] = [
   {
     id: 'normal',
-    label: '01 · Catat langsung',
+    label: '01 · Teks Telegram',
     rawInput: 'Kopi diskusi tim 45000',
     parsed: {
       amount: 'Rp45.000',
       direction: 'Pengeluaran',
       category: 'Konsumsi',
-      check: 'Nominal dan arah transaksi cocok dengan sumber.',
+      check:
+        'Skema valid, tidak ada duplikat dalam rentang waktu. Siap dikonfirmasi sebelum tulis ke SQLite.',
     },
     requiresHumanReview: false,
-    telegramReply: 'Tercatat: Pengeluaran Rp45.000 (Konsumsi) — "Kopi diskusi tim".',
+    telegramReply:
+      'Draf siap konfirmasi: Pengeluaran Rp45.000 (Konsumsi) untuk "Kopi diskusi tim". Ketuk Setujui untuk simpan ke SQLite.',
   },
   {
     id: 'shorthand',
-    label: '02 · Format singkat',
-    rawInput: 'Sewa server uji coba 150rb',
+    label: '02 · Foto struk / format singkat',
+    rawInput: '[Foto struk] Sewa server uji coba 150rb',
     parsed: {
       amount: 'Rp150.000',
       direction: 'Pengeluaran',
       category: 'Infrastruktur',
-      check: 'Nominal "150rb" dinormalisasi ke Rp150.000 sebelum dicatat.',
+      check: 'Nominal "150rb" dinormalisasi ke Rp150.000 dan lolos cek duplikasi lintas kanal.',
     },
     requiresHumanReview: false,
-    telegramReply: 'Tercatat: Pengeluaran Rp150.000 (Infrastruktur) — "Sewa server uji coba".',
+    telegramReply:
+      'Draf siap konfirmasi: Pengeluaran Rp150.000 (Infrastruktur) untuk "Sewa server uji coba". Ketuk Setujui untuk simpan ke SQLite dan sinkron ke Sheets.',
   },
   {
     id: 'ambiguous',
     label: '03 · Perlu cek manusia',
-    rawInput: 'Transfer 250000 proyek',
+    rawInput: '[Email bank] Transfer 250000 proyek',
     parsed: {
       amount: 'Rp250.000',
       direction: 'Perlu konfirmasi',
       category: 'Belum ditentukan',
-      check: 'Arah transaksi (masuk atau keluar) tidak eksplisit. Ditahan untuk konfirmasi.',
+      check:
+        'Arah transaksi (masuk atau keluar) tidak eksplisit. Penyimpanan otomatis ditahan sampai dipilih.',
     },
     requiresHumanReview: true,
     telegramReply:
-      'Perlu konfirmasi: "Transfer 250000 proyek" (Rp250.000). Apakah ini pemasukan atau pengeluaran?',
+      'Ditahan untuk pemeriksaan: "Transfer 250000 proyek" (Rp250.000). Pilih apakah ini pemasukan atau pengeluaran sebelum dicatat.',
   },
 ] as const;
 

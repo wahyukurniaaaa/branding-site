@@ -5,6 +5,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Container from '@components/primitives/Container.astro';
 import PageIntro from '@components/primitives/PageIntro.astro';
 import Chapter from '@components/primitives/Chapter.astro';
+import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
 import DetailList from '@components/ui/DetailList.astro';
 import DisclosureNote from '@components/ui/DisclosureNote.astro';
@@ -15,51 +16,114 @@ import { SITE } from '@lib/site';
 const blogEntries = await getCollection('blog');
 const writingAvailable = hasPublishedWriting(blogEntries);
 
-const automationDetails = [
+const enterpriseDetails = [
   {
     term: 'Masukan',
-    description: 'Satu pekerjaan berulang dan orang yang menjalankannya.',
+    description:
+      'Kebutuhan proses bisnis, aturan persetujuan, dan batasan keamanan atau multi-entitas.',
   },
   {
     term: 'Langkah awal',
-    description: 'Petakan perpindahan data, tindakan manual dan titik pengecekan.',
+    description:
+      'Petakan model data, batas modul, dan prioritas rilis agar fondasi aman dikembangkan.',
   },
   {
-    term: 'Hasil awal',
-    description: 'Satu kandidat otomasi dan cara membandingkan alur sebelum dan sesudahnya.',
+    term: 'Hasil',
+    description:
+      'Aplikasi web siap produksi, migrasi database terstruktur, tes otomatis, dan dokumentasi serah terima.',
+  },
+] as const;
+
+const automationDetails = [
+  {
+    term: 'Masukan',
+    description: 'Satu pekerjaan berulang dan orang yang menjalankannya setiap hari.',
+  },
+  {
+    term: 'Langkah awal',
+    description: 'Petakan perpindahan data, tindakan manual, dan titik pengecekan kesalahan.',
+  },
+  {
+    term: 'Hasil',
+    description:
+      'Alur otomasi (n8n atau layanan khusus TypeScript/Python), pengaman duplikasi, dan log aktivitas.',
   },
 ] as const;
 
 const integrationDetails = [
   {
     term: 'Masukan',
-    description: 'Contoh data dan hasil yang dianggap benar.',
+    description: 'Contoh data (dokumen, struk, pesan, atau email) dan hasil yang dianggap benar.',
   },
   {
     term: 'Langkah awal',
-    description: 'Pilih satu tugas dan tentukan kapan pengguna perlu memeriksa hasilnya.',
+    description:
+      'Pilih satu tugas spesifik lalu tentukan aturan validasi dan kapan manusia harus menyetujui hasil.',
   },
   {
-    term: 'Hasil awal',
-    description: 'Lingkup uji coba dan kriteria untuk menilai hasil yang meragukan.',
+    term: 'Hasil',
+    description:
+      'Pilot terukur, skema validasi, alur konfirmasi pengguna, dan integrasi yang cocok dengan codebase Anda.',
+  },
+] as const;
+
+const advisoryDetails = [
+  {
+    term: 'Masukan',
+    description:
+      'Codebase berjalan, kendala performa/keamanan, atau tantangan struktur tim engineering.',
+  },
+  {
+    term: 'Langkah awal',
+    description:
+      'Tinjau batas modul, pola query database, kontrol akses, dan kebiasaan review kode.',
+  },
+  {
+    term: 'Hasil',
+    description:
+      'Daftar temuan prioritas, urutan perbaikan bertahap, standar tertulis, dan sesi pendampingan tim.',
   },
 ] as const;
 ---
 
 <BaseLayout
   title="Layanan · Wahyu Kurnia Prambudi"
-  description="Otomasi proses manual dan integrasi AI ke aplikasi yang ada, dimulai dari pemetaan satu alur kerja nyata."
+  description="Pengembangan aplikasi web enterprise, otomasi proses manual, integrasi AI terkendali, dan audit arsitektur dimulai dari pemetaan alur kerja nyata."
   currentPath="/services/"
   hasWriting={writingAvailable}
 >
   <Container>
     <PageIntro
       eyebrow="Layanan"
-      title="Proses mana yang paling menyita waktu?"
-      lead="Saya mulai dengan mengikuti satu alur kerja dari awal sampai akhir. Dari situ kita bisa menilai langkah mana yang layak diotomasi."
+      title="Mulai dari alur kerja nyata, bukan asumsi."
+      lead="Sebelum menyarankan sistem baru atau AI, saya mengikuti proses kerja Anda dari awal sampai akhir untuk melihat titik hambatan, pekerjaan berulang, dan risiko kesalahan data."
     />
 
-    <Chapter id="automation" number="01" label="Otomasi">
+    <div class="portfolio-strip">
+      <ActionRow compact={true}>
+        <TextLink href="/portfolio/Wahyu-Kurnia-Client-Portfolio-Executive-ID.pdf" external={true}>
+          Unduh Portofolio Klien (PDF · ID · 8 hal)
+        </TextLink>
+        <TextLink href="/portfolio/Wahyu-Kurnia-Client-Portfolio-Executive-EN.pdf" external={true}>
+          Client Executive Portfolio (PDF · EN · 8p)
+        </TextLink>
+      </ActionRow>
+    </div>
+
+    <Chapter id="enterprise" number="01" label="Aplikasi enterprise">
+      <h2>Pengembangan aplikasi web enterprise</h2>
+      <DetailList items={enterpriseDetails} />
+      <DisclosureNote summary="Diskusikan kebutuhan sistem">
+        <p>
+          Ceritakan proses internal, jumlah entitas/pengguna, dan kendala sistem yang ada saat ini.
+        </p>
+        <TextLink href={`mailto:${SITE.email}?subject=Pengembangan%20aplikasi%20enterprise`}>
+          Kirim email
+        </TextLink>
+      </DisclosureNote>
+    </Chapter>
+
+    <Chapter id="automation" number="02" label="Otomasi">
       <h2>Otomasi proses manual</h2>
       <DetailList items={automationDetails} />
       <DisclosureNote summary="Ceritakan proses Anda">
@@ -70,8 +134,8 @@ const integrationDetails = [
       </DisclosureNote>
     </Chapter>
 
-    <Chapter id="integration" number="02" label="Integrasi AI">
-      <h2>Integrasi AI ke aplikasi</h2>
+    <Chapter id="integration" number="03" label="Integrasi AI">
+      <h2>Integrasi AI terkendali ke aplikasi</h2>
       <DetailList items={integrationDetails} />
       <DisclosureNote summary="Diskusikan kebutuhan integrasi">
         <p>Bagikan contoh masukan, hasil yang benar, dan kapan perlu diperiksa manusia.</p>
@@ -80,10 +144,27 @@ const integrationDetails = [
         </TextLink>
       </DisclosureNote>
     </Chapter>
+
+    <Chapter id="advisory" number="04" label="Advisory">
+      <h2>Audit arsitektur &amp; pendampingan teknis</h2>
+      <DetailList items={advisoryDetails} />
+      <DisclosureNote summary="Jadwalkan tinjauan teknis">
+        <p>
+          Bagikan stack saat ini, kendala terbesar tim, dan tujuan dalam 3 hingga 6 bulan ke depan.
+        </p>
+        <TextLink href={`mailto:${SITE.email}?subject=Audit%20arsitektur%20dan%20advisory`}>
+          Kirim email
+        </TextLink>
+      </DisclosureNote>
+    </Chapter>
   </Container>
 </BaseLayout>
 
 <style>
+  .portfolio-strip {
+    margin-bottom: var(--space-7);
+  }
+
   :global(.disclosure__body p) {
     margin-bottom: var(--space-2);
   }

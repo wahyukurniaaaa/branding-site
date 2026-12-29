@@ -1,0 +1,63 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+}
+
+const { src, alt, label, caption } = Astro.props;
+---
+
+<figure class="case-plate">
+  <div class="case-plate__frame">
+    <img src={src} alt={alt} loading="lazy" decoding="async" width="1440" height="900" />
+  </div>
+  <figcaption class="case-plate__caption">
+    <span class="t-eyebrow case-plate__label">{label}</span>
+    <span class="case-plate__text">{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .case-plate {
+    margin-block: var(--space-6);
+  }
+
+  .case-plate__frame {
+    border: 1px solid var(--line-rule);
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .case-plate__frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .case-plate__caption {
+    margin-top: var(--space-3);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  .case-plate__label {
+    white-space: nowrap;
+  }
+
+  .case-plate__text {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 599px) {
+    .case-plate__caption {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

@@ -5,16 +5,40 @@ import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import Button from '@components/ui/Button.astro';
 import TextLink from '@components/ui/TextLink.astro';
+import DetailList from '@components/ui/DetailList.astro';
 import DisclosureNote from '@components/ui/DisclosureNote.astro';
 import EmailAction from '@components/ui/EmailAction.astro';
 import PortraitStage from '@components/ui/PortraitStage.astro';
 
 import { SITE } from '@lib/site';
+
+const consultingServices = [
+  {
+    term: 'Enterprise systems',
+    description:
+      'Architecture and full-stack delivery for internal web portals, multi-company platforms, approval workflows, and reporting dashboards.',
+  },
+  {
+    term: 'Process automation',
+    description:
+      'Mapping repetitive operational tasks and automating data capture, notifications, and cross-system sync with audit logs.',
+  },
+  {
+    term: 'Controlled AI',
+    description:
+      'Adding document, receipt, or message extraction into existing apps with schema checks and human confirmation before writes.',
+  },
+  {
+    term: 'Technical advisory',
+    description:
+      'Codebase audits, module decoupling, security controls, release hygiene, and developer mentoring.',
+  },
+] as const;
 ---
 
 <BaseLayout
-  title="Wahyu Kurnia Prambudi — Senior Software Engineer (English Summary)"
-  description="Senior Software Engineer specializing in backend systems for enterprise applications. Open to senior and lead engineering roles, including international remote work."
+  title="Wahyu Kurnia Prambudi · Senior Software Engineer (English Summary)"
+  description="Senior Software Engineer & Technical Lead (9+ years) building enterprise web platforms, multi-tenant PostgreSQL systems, and workflow automation. Open to remote roles and consulting."
   lang="en"
   currentPath="/en/"
   alternateUrl="/"
@@ -25,13 +49,13 @@ import { SITE } from '@lib/site';
         <h1 id="hero-name-en" class="t-display-name">
           Wahyu Kurnia<br />Prambudi
         </h1>
-        <div class="t-role hero-role">Senior Software Engineer</div>
+        <div class="t-role hero-role">Senior Software Engineer &amp; Technical Lead</div>
         <p class="t-lead hero-summary">
-          I design backend systems for enterprise applications. I’m open to senior and lead
-          engineering roles, including international remote work.
+          I architect and build enterprise web applications full-stack. Open to senior or lead
+          engineering roles (including international remote) and scoped technology consulting.
         </p>
         <ActionRow>
-          <Button href="/en/#contact">Discuss a role</Button>
+          <Button href="/en/#contact">Discuss a role or project</Button>
           <TextLink href="/en/#work" icon="arrow-down">Selected work</TextLink>
         </ActionRow>
       </div>
@@ -43,28 +67,94 @@ import { SITE } from '@lib/site';
       <div class="t-eyebrow">Cross-server memo synchronization</div>
       <h2 class="work-headline">When the connection returns, servers sync automatically.</h2>
       <p class="chapter-copy">
-        I built automatic synchronization for a memo system. Users no longer need to start each sync
-        manually.
+        Built cross-server synchronization connecting a PHP/CodeIgniter 4 e-Office portal with a
+        Python asyncio MQTT worker, PostgreSQL change-capture triggers, UUID identity remapping, and
+        SHA-256 verified attachment transfers.
       </p>
-      <TextLink href="/work/sinkronisasi-memo/">Full case study in Indonesian</TextLink>
+
+      <div class="minor-work">
+        <h3>Banking User Access Management (UAM)</h3>
+        <p>
+          Moved access governance for 52 banking applications off spreadsheets into one controlled
+          platform featuring Core-to-UAM PHP interface contracts, modular PocketVue SPAs, encrypted
+          anti-IDOR URLs, 90-day dormant revocation, and OWASP audit logging.
+        </p>
+      </div>
+
+      <div class="minor-work">
+        <h3>Multi-company HCMS &amp; BI Studio</h3>
+        <p>
+          Engineered and led full-stack delivery across a 31-module HRIS using PostgreSQL
+          schema-per-entity isolation, patched Propel ORM routing, a live browser BI Dashboard
+          Studio, detached CLI payroll workers, and qpdf-encrypted payslips.
+        </p>
+      </div>
+
+      <div class="minor-work">
+        <h3>AI-assisted finance automation</h3>
+        <p>
+          Prototyped in n8n and rebuilt as a typed TypeScript/Bun service handling Telegram text,
+          receipt photos, voice notes, and bank emails with schema checks, deduplication, human
+          confirmation, and SQLite primary storage.
+        </p>
+      </div>
+
+      <div class="minor-work">
+        <h3>Downloadable PDF portfolios</h3>
+        <div>
+          <p>
+            Choose the edition that matches your evaluation: concise recruiter summary, business
+            client overview, or the 20-page technical architecture monograph.
+          </p>
+          <ActionRow compact={true}>
+            <TextLink
+              href="/portfolio/Wahyu-Kurnia-Software-Engineering-Portfolio-HR-Recruiter.pdf"
+              external={true}
+            >
+              Recruiter Edition (8p)
+            </TextLink>
+            <TextLink
+              href="/portfolio/Wahyu-Kurnia-Client-Portfolio-Executive-EN.pdf"
+              external={true}
+            >
+              Client Executive (8p)
+            </TextLink>
+            <TextLink
+              href="/portfolio/Wahyu-Kurnia-Software-Engineering-Portfolio-Full.pdf"
+              external={true}
+            >
+              Full Technical Edition (20p)
+            </TextLink>
+          </ActionRow>
+        </div>
+      </div>
     </Chapter>
 
     <Chapter id="team" number="02" label="How I work">
-      <h2>Helping the team move forward</h2>
+      <h2>Hands-on leadership across the stack</h2>
       <p class="chapter-copy">
-        As a tech lead, I assigned work with clear requirements, reviewed code and worked with the
-        product owner to resolve open business rules.
+        Over nine years in enterprise engineering, I have operated as both Technical Lead and
+        hands-on Full-Stack Engineer: aligning open business rules with Product Owners, enforcing
+        module contracts, reviewing pull requests, and guarding critical paths with PHPUnit and
+        Playwright tests.
       </p>
       <p class="chapter-copy">
-        Day to day, I build with PHP/Laravel, Go, TypeScript, and PostgreSQL on the backend,
-        alongside Next.js, Astro, React, Svelte, Bun, React Native, and Flutter for web and mobile.
+        Day to day, I build with PHP (CodeIgniter 4, Laravel, Propel 2 ORM), Python (asyncio, MQTT),
+        Go, TypeScript/Bun, and PostgreSQL on the backend, alongside vanilla ES-module SPAs,
+        Next.js, Astro, React, Svelte, React Native, and Flutter for web and mobile.
       </p>
     </Chapter>
 
-    <Chapter id="contact" number="03" label="Contact">
-      <h2>Discuss a role</h2>
+    <Chapter id="services" number="03" label="Consulting">
+      <h2>Scoped engineering and advisory</h2>
+      <DetailList items={consultingServices} />
+    </Chapter>
+
+    <Chapter id="contact" number="04" label="Contact">
+      <h2>Discuss a role or project</h2>
       <p class="chapter-copy">
-        Tell me about your team, its challenges and the role you have in mind.
+        Tell me about your team, its technical challenges, and the role or engagement you have in
+        mind.
       </p>
       <ActionRow class="contact-channels">
         <EmailAction lang="en" />
@@ -124,6 +214,24 @@ import { SITE } from '@lib/site';
     margin-block: 20px 24px;
   }
 
+  .minor-work {
+    border-top: 1px solid var(--line-rule);
+    padding-top: var(--space-6);
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--grid-gutter);
+    align-items: baseline;
+  }
+
+  .minor-work h3 {
+    font-size: 1.375rem;
+  }
+
+  .minor-work p + :global(.action-row) {
+    margin-top: var(--space-3);
+  }
+
   .contact-channels {
     margin-block: 18px 0;
   }
@@ -165,6 +273,14 @@ import { SITE } from '@lib/site';
 
     .hero-summary {
       margin-block: 12px 20px;
+    }
+
+    .minor-work {
+      display: block;
+    }
+
+    .minor-work p {
+      margin-top: var(--space-2);
     }
   }
 </style>

@@ -8,6 +8,7 @@ import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
 import WritingTabs from '@components/ui/WritingTabs.astro';
 import StepChain from '@components/ui/StepChain.astro';
+import DetailList from '@components/ui/DetailList.astro';
 import LabWorkflowDemo from '@components/ui/LabWorkflowDemo.astro';
 
 import { filterPublishedWriting, hasPublishedWriting } from '@lib/content';
@@ -19,9 +20,28 @@ const labEntries = publishedWriting.filter((entry) => entry.data.category === 'l
 const writingAvailable = hasPublishedWriting(blogEntries);
 
 const labSteps = [
-  { label: 'Awal', text: 'Input manual' },
-  { label: 'Otomasi', text: 'Alur n8n' },
-  { label: 'Hasil', text: 'Cek lewat Telegram' },
+  { label: '01 · Input', text: 'Teks, foto struk, suara, atau email bank' },
+  { label: '02 · Validasi', text: 'Ekstraksi AI + cek skema & duplikat' },
+  { label: '03 · Konfirmasi', text: 'Persetujuan satu klik di Telegram' },
+  { label: '04 · Simpan', text: 'SQLite lokal + sinkron Google Sheets' },
+] as const;
+
+const architectureNotes = [
+  {
+    term: 'Evolusi',
+    description:
+      'Berawal dari prototipe n8n + Telegram untuk menguji kegunaan harian, lalu dibangun ulang ke layanan TypeScript/Bun agar cabang logika dan validasi mudah diuji.',
+  },
+  {
+    term: 'Modul inti',
+    description:
+      'router.ts (normalisasi kanal), transaction.ts (validasi draf hasil ekstraksi), dan dual-write-pipeline.ts (penyimpanan SQLite utama + proyeksi Google Sheets).',
+  },
+  {
+    term: 'Batasan AI',
+    description:
+      'Hasil ekstraksi LLM selalu diperlakukan sebagai draf tidak tepercaya yang wajib lolos cek tipe, deduplikasi, dan konfirmasi manusia sebelum masuk buku kas.',
+  },
 ] as const;
 
 const formatDate = (date: Date) =>
@@ -34,7 +54,7 @@ const formatDate = (date: Date) =>
 
 <BaseLayout
   title="AI & Automation Lab · Wahyu Kurnia Prambudi"
-  description="Catatan eksperimen otomasi workflow dan integrasi AI praktis oleh Wahyu Kurnia Prambudi, termasuk eksplorasi alur n8n ke Telegram."
+  description="Eksperimen otomasi pencatatan keuangan dari prototipe n8n ke layanan TypeScript/Bun dengan input multi-kanal, validasi skema, konfirmasi Telegram, dan SQLite."
   currentPath="/lab/"
   hasWriting={writingAvailable}
 >
@@ -44,24 +64,27 @@ const formatDate = (date: Date) =>
     <section class="reading-row">
       <div class="t-meta reading-meta">Lab &nbsp; / &nbsp; Eksplorasi pribadi</div>
       <div class="reading-body">
-        <h2>Dari input transaksi manual ke Telegram dengan n8n</h2>
+        <h2>Otomasi pencatatan keuangan: dari prototipe n8n ke layanan TypeScript/Bun</h2>
         <p>
-          Saya membuat alur n8n untuk mengecek transaksi pribadi lewat Telegram tanpa memasukkan
-          ulang setiap transaksi.
+          Dimulai sebagai alur n8n sederhana untuk mencatat transaksi lewat Telegram, sistem ini
+          berkembang menjadi layanan TypeScript/Bun yang menerima teks, foto struk, pesan suara, dan
+          email notifikasi bank, lalu menahan setiap hasil ekstraksi AI di langkah validasi dan
+          konfirmasi sebelum tersimpan di SQLite.
         </p>
-        <TextLink href="#note" icon="arrow-down">Lihat catatan</TextLink>
+        <TextLink href="#note" icon="arrow-down">Lihat alur &amp; simulasi</TextLink>
       </div>
     </section>
 
     <Chapter id="note" number="01" label="Catatan Lab">
       <StepChain items={labSteps} />
-      <h2>Bagaimana memeriksa hasilnya?</h2>
+      <h2>Bagaimana akurasi data dijaga sebelum masuk buku kas?</h2>
       <p class="chapter-copy">
-        Untuk mendemonstrasikan alurnya, saya akan memakai contoh sintetis dan membandingkan nominal
-        serta jenis transaksi di sumber dengan hasil pencatatan. Data keuangan pribadi tidak
-        ditampilkan.
+        Simulasi di bawah menggunakan contoh sintetis untuk menunjukkan bagaimana input multi-kanal
+        diekstrak menjadi draf, dicek secara deterministik, dan ditahan untuk konfirmasi manusia di
+        Telegram. Tidak ada rekening nyata atau panggilan API eksternal yang terhubung.
       </p>
       <LabWorkflowDemo />
+      <DetailList items={architectureNotes} />
       <ActionRow>
         <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
           Ceritakan proses Anda

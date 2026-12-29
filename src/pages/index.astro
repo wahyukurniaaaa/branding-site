@@ -32,8 +32,8 @@ const personJsonLd = {
 ---
 
 <BaseLayout
-  title="Wahyu Kurnia Prambudi — Senior Software Engineer"
-  description="Senior Software Engineer spesialis backend aplikasi enterprise dan desain sistem. Terbuka untuk posisi senior atau lead, termasuk kerja remote."
+  title="Wahyu Kurnia Prambudi · Senior Software Engineer"
+  description="Senior Software Engineer & Technical Lead (9+ tahun) untuk aplikasi web enterprise, arsitektur multi-tenant, dan otomasi proses bisnis. Terbuka untuk posisi senior/lead remote dan konsultasi teknologi."
   hasWriting={writingAvailable}
   alternateUrl="/en/"
 >
@@ -45,10 +45,10 @@ const personJsonLd = {
         <h1 id="hero-name" class="t-display-name">
           Wahyu Kurnia<br />Prambudi
         </h1>
-        <div class="t-role hero-role">Senior Software Engineer</div>
+        <div class="t-role hero-role">Senior Software Engineer &amp; Technical Lead</div>
         <p class="t-lead hero-summary">
-          Saya merancang backend untuk aplikasi enterprise. Saya terbuka untuk posisi senior atau
-          lead, termasuk kerja remote.
+          Saya merancang arsitektur dan membangun aplikasi web enterprise secara full-stack. Terbuka
+          untuk posisi senior atau lead (termasuk kerja remote) serta konsultasi teknologi.
         </p>
         <ActionRow>
           <Button href="/#contact">Bahas peluang kerja</Button>
@@ -63,72 +63,148 @@ const personJsonLd = {
       <div class="t-eyebrow">Sinkronisasi memo antarserver</div>
       <h2 class="work-headline">Saat internet kembali, data tersinkron otomatis.</h2>
       <p class="chapter-copy">
-        Saya merancang dan membangun sinkronisasi antarserver. Sebelumnya, pengguna harus
-        menjalankannya secara manual.
+        Saya merancang dan membangun sinkronisasi lintas server berbasis trigger PostgreSQL, worker
+        Python MQTT, dan pengiriman lampiran terverifikasi SHA-256 untuk lokasi dengan internet
+        berkala.
       </p>
       <TextLink href="/work/sinkronisasi-memo/">Baca studi kasus sinkronisasi memo</TextLink>
 
       <div class="minor-work">
-        <h3>HRIS untuk beberapa perusahaan</h3>
-        <p>Mengelola data karyawan, struktur organisasi, waktu kerja, dan penggajian.</p>
+        <h3>Tata kelola akses perbankan (UAM)</h3>
+        <div>
+          <p>
+            Memindahkan pengelolaan hak akses 52 aplikasi perbankan dari spreadsheet ke satu portal
+            dengan kontrak antarmuka Core ke UAM, PocketVue SPA, penonaktifan otomatis akun pasif 90
+            hari, dan log audit OWASP.
+          </p>
+          <TextLink href="/work/tata-kelola-akses/">Baca studi kasus tata kelola akses</TextLink>
+        </div>
+      </div>
+
+      <div class="minor-work">
+        <h3>HCMS multi-perusahaan &amp; BI mandiri</h3>
+        <div>
+          <p>
+            Platform HRIS 31 modul dengan pemisahan skema PostgreSQL per anak usaha, studio
+            dashboard BI langsung di browser, proses hitung gaji latar belakang, dan slip gaji PDF
+            terenkripsi qpdf.
+          </p>
+          <TextLink href="/work/hcms-multi-perusahaan/"
+            >Baca studi kasus HCMS multi-perusahaan</TextLink
+          >
+        </div>
       </div>
 
       <div class="minor-work">
         <h3>Otomasi pencatatan transaksi</h3>
         <div>
           <p>
-            Saya mengotomasi pencatatan transaksi pribadi agar bisa dicek langsung lewat Telegram.
+            Berawal dari prototipe n8n lalu dibangun ulang menjadi layanan TypeScript/Bun untuk
+            input teks, foto struk, suara, dan email bank dengan validasi serta konfirmasi Telegram
+            sebelum tersimpan di SQLite.
           </p>
           <TextLink href="/lab/">Lihat simulasi di Lab</TextLink>
         </div>
       </div>
 
       <div class="minor-work">
-        <h3>Dashboard operasional toko</h3>
-        <p>Membantu pengelola memantau transaksi, perubahan stok, dan penjualan per outlet.</p>
-      </div>
-
-      <div class="minor-work">
-        <h3>Sistem pengelolaan kelas</h3>
-        <p>Membantu penyelenggara menjadwalkan kelas, mengelola peserta, dan mencatat kehadiran.</p>
+        <h3>Portofolio PDF siap unduh</h3>
+        <div>
+          <p>
+            Tersedia ringkasan bisnis untuk calon klien dan edisi teknis lengkap (20 halaman) berisi
+            diagram arsitektur serta tangkapan layar ter-anonimisasi.
+          </p>
+          <ActionRow compact={true}>
+            <TextLink
+              href="/portfolio/Wahyu-Kurnia-Client-Portfolio-Executive-ID.pdf"
+              external={true}
+            >
+              Portofolio Klien (ID · 8 hal)
+            </TextLink>
+            <TextLink
+              href="/portfolio/Wahyu-Kurnia-Software-Engineering-Portfolio-Full.pdf"
+              external={true}
+            >
+              Edisi Teknis Lengkap (EN · 20 hal)
+            </TextLink>
+          </ActionRow>
+        </div>
       </div>
     </Chapter>
 
     <Chapter id="how-i-work" number="02" label="Cara kerja">
       <h2>Ketika aturan bisnis masih berubah</h2>
       <p class="chapter-copy">
-        Sebagai Tech Lead, saya membagi tugas yang alurnya sudah jelas. Saya membahas aturan yang
-        belum pasti dengan Product Owner, meninjau kode, lalu menguji alur utama dengan unit test
-        dan Playwright.
+        Sebagai Tech Lead sekaligus engineer yang tetap menulis kode produksi, saya membagi tugas
+        yang alurnya sudah jelas, menyepakati batasan aturan dengan Product Owner, meninjau pull
+        request tim, dan menguji alur kritis dengan PHPUnit serta Playwright.
       </p>
       <p class="stack-note">
-        Sehari-hari saya bekerja dengan PHP/Laravel, Go, TypeScript, dan PostgreSQL di sisi backend,
-        serta Next.js, Astro, React, Svelte, Bun, React Native, dan Flutter untuk web dan mobile.
+        Sehari-hari saya bekerja dengan PHP (CodeIgniter 4, Laravel, Propel 2 ORM), Python (asyncio,
+        MQTT), Go, TypeScript/Bun, dan PostgreSQL di sisi backend, serta vanilla ES-module SPA,
+        Next.js, Astro, React, Svelte, React Native, dan Flutter untuk antarmuka web dan mobile.
       </p>
-      <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+      <ActionRow compact={true}>
+        <TextLink href="/about/">Tentang pengalaman saya</TextLink>
+        <TextLink href="/#contact">Bahas peluang kerja</TextLink>
+      </ActionRow>
     </Chapter>
 
     <Chapter id="services" number="03" label="Layanan">
       <h2 class="sr-only">Layanan</h2>
       <div class="service-unit">
-        <h3>Otomasi proses manual</h3>
-        <p>Ceritakan langkah yang paling menyita waktu. Kita petakan bagian yang bisa diotomasi.</p>
+        <h3>Pengembangan aplikasi web enterprise</h3>
+        <p>
+          Perancangan arsitektur dan pembangunan penuh untuk portal internal, platform
+          multi-perusahaan, alur persetujuan berjenjang, dan dashboard pelaporan.
+        </p>
         <ActionRow compact={true}>
-          <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
-            Ceritakan proses Anda
+          <TextLink href={`mailto:${SITE.email}?subject=Pengembangan%20aplikasi%20enterprise`}>
+            Diskusikan kebutuhan sistem
           </TextLink>
-          <TextLink href="/lab/">Lihat simulasi n8n di Lab</TextLink>
+          <TextLink href="/services/">Lihat rincian proses layanan</TextLink>
         </ActionRow>
       </div>
 
       <div class="service-unit">
-        <h3>Integrasi AI ke aplikasi</h3>
-        <p>Bawa contoh data dan hasil yang dituju. Kita tentukan kapan hasil perlu diperiksa.</p>
+        <h3>Otomasi proses manual</h3>
+        <p>
+          Ceritakan langkah yang paling menyita waktu. Kita petakan alur kerja nyata dan bangun
+          otomasi lengkap dengan pengecekan duplikasi serta catatan aktivitas.
+        </p>
+        <ActionRow compact={true}>
+          <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
+            Ceritakan proses Anda
+          </TextLink>
+          <TextLink href="/lab/">Lihat simulasi di Lab</TextLink>
+        </ActionRow>
+      </div>
+
+      <div class="service-unit">
+        <h3>Integrasi AI terkendali ke aplikasi</h3>
+        <p>
+          Tambahkan ekstraksi dokumen, struk, atau pesan berbasis AI ke sistem yang sudah ada,
+          dengan validasi skema dan konfirmasi manusia sebelum data permanen tersimpan.
+        </p>
         <ActionRow compact={true}>
           <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20integrasi%20AI`}>
             Diskusikan kebutuhan integrasi
           </TextLink>
-          <TextLink href="/services/">Lihat rincian proses layanan</TextLink>
+          <TextLink href="/services/#integration">Lihat rincian integrasi AI</TextLink>
+        </ActionRow>
+      </div>
+
+      <div class="service-unit">
+        <h3>Audit arsitektur &amp; pendampingan teknis</h3>
+        <p>
+          Meninjau aplikasi berjalan untuk mengurai ketergantungan antar-modul, memperkuat kontrol
+          keamanan dan log audit, serta mendampingi tim developer internal.
+        </p>
+        <ActionRow compact={true}>
+          <TextLink href={`mailto:${SITE.email}?subject=Audit%20arsitektur%20dan%20advisory`}>
+            Jadwalkan tinjauan teknis
+          </TextLink>
+          <TextLink href="/services/#advisory">Lihat rincian audit</TextLink>
         </ActionRow>
       </div>
     </Chapter>
@@ -149,8 +225,10 @@ const personJsonLd = {
     }
 
     <Chapter id="contact" number={contactChapterNum} label="Kontak">
-      <h2 class="contact-headline">Mencari engineer untuk tim Anda?</h2>
-      <p class="chapter-copy">Ceritakan peran dan tantangan tim lewat email atau LinkedIn.</p>
+      <h2 class="contact-headline">Mencari engineer atau partner teknis untuk tim Anda?</h2>
+      <p class="chapter-copy">
+        Ceritakan peran, tantangan sistem, atau kebutuhan proyek lewat email atau LinkedIn.
+      </p>
       <ActionRow class="contact-channels">
         <EmailAction />
         <TextLink href={SITE.linkedin} external={true}>LinkedIn</TextLink>
@@ -240,8 +318,9 @@ const personJsonLd = {
     font-size: 1.4375rem;
   }
 
-  .minor-work p + :global(a) {
-    margin-top: var(--space-2);
+  .minor-work p + :global(a),
+  .minor-work p + :global(.action-row) {
+    margin-top: var(--space-3);
   }
 
   .service-unit + .service-unit {

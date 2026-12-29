@@ -17,7 +17,7 @@ const writingAvailable = hasPublishedWriting(blogEntries);
 
 <BaseLayout
   title="Tentang · Wahyu Kurnia Prambudi"
-  description="Pengalaman sekitar sepuluh tahun di bidang software engineering, merancang backend aplikasi enterprise, praktik Tech Lead, dan arah mentoring."
+  description="Pengalaman 9+ tahun di bidang software engineering, merancang dan membangun aplikasi enterprise full-stack, praktik Tech Lead, serta konsultasi teknologi."
   currentPath="/about/"
   hasWriting={writingAvailable}
 >
@@ -29,8 +29,9 @@ const writingAvailable = hasPublishedWriting(blogEntries);
           Wahyu Kurnia<br />Prambudi
         </h1>
         <p class="t-lead about-summary">
-          Selama sekitar sepuluh tahun di bidang software engineering, saya banyak bekerja di balik
-          aplikasi enterprise, dari merancang backend hingga mengurus infrastruktur.
+          Selama lebih dari sembilan tahun di software engineering, saya membangun dan memimpin
+          pengembangan aplikasi web enterprise secara full-stack, dari arsitektur backend dan
+          database multi-tenant hingga antarmuka operasional dan infrastruktur rilis.
         </p>
         <ActionRow>
           <TextLink href="/#work">Lihat proyek</TextLink>
@@ -42,25 +43,32 @@ const writingAvailable = hasPublishedWriting(blogEntries);
     </section>
 
     <Chapter id="how-i-work" number="01" label="Pengalaman & stack">
-      <h2>Dari arsitektur backend hingga delivery lintas platform</h2>
+      <h2>Dari arsitektur backend hingga delivery full-stack</h2>
       <p class="chapter-copy">
         Fokus utama saya adalah menjaga kejelasan aturan bisnis dan keandalan data di aplikasi
-        enterprise—mulai dari merancang layanan backend, menyepakati batasan dengan Product Owner,
-        meninjau kode tim, hingga memastikan alur kritis teruji lewat unit test dan Playwright.
+        enterprise, mulai dari merancang batas modul dan kontrak antarmuka, menyepakati batasan
+        dengan Product Owner, meninjau pull request tim, hingga memastikan alur kritis teruji lewat
+        PHPUnit dan Playwright.
       </p>
       <p class="chapter-copy">
-        Dalam pekerjaan sehari-hari, saya membangun sistem dengan PHP/Laravel, Go, TypeScript, dan
-        PostgreSQL, serta mengembangkan antarmuka web dan mobile memakai Next.js, Astro, React,
-        Svelte, Bun, React Native, dan Flutter.
+        Dalam pekerjaan sehari-hari, saya membangun sistem dengan PHP (CodeIgniter 4, Laravel,
+        Propel 2 ORM), Python (asyncio, MQTT), Go, TypeScript/Bun, dan PostgreSQL, serta
+        mengembangkan antarmuka web dan mobile memakai vanilla ES-module SPA, Next.js, Astro, React,
+        Svelte, React Native, dan Flutter.
       </p>
-      <TextLink href="/work/sinkronisasi-memo/">Baca studi kasus sinkronisasi memo</TextLink>
+      <ActionRow compact={true}>
+        <TextLink href="/work/sinkronisasi-memo/">Studi kasus sinkronisasi memo</TextLink>
+        <TextLink href="/work/tata-kelola-akses/">Studi kasus UAM perbankan</TextLink>
+        <TextLink href="/work/hcms-multi-perusahaan/">Studi kasus HCMS</TextLink>
+      </ActionRow>
     </Chapter>
 
     <Chapter id="next" number="02" label="Arah karier">
-      <h2>Lebih banyak ruang untuk membimbing tim.</h2>
+      <h2>Lebih banyak ruang untuk arsitektur dan membimbing tim.</h2>
       <p class="chapter-copy">
-        Saya ingin mengambil tanggung jawab lebih besar dalam desain sistem dan membantu engineer
-        lain memahami alasan di balik keputusan teknis.
+        Saya terbuka untuk mengambil tanggung jawab lebih besar pada desain sistem enterprise,
+        membantu engineer lain memahami alasan di balik keputusan teknis, serta mendampingi
+        organisasi dalam otomasi proses operasional.
       </p>
       <ActionRow>
         {writingAvailable && <TextLink href="/blog/">Baca catatan saya</TextLink>}
