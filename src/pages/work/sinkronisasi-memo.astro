@@ -7,7 +7,6 @@ import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
 import MemoSyncDiagram from '@components/ui/MemoSyncDiagram.astro';
-import StepChain from '@components/ui/StepChain.astro';
 
 import { hasPublishedWriting } from '@lib/content';
 import { SITE } from '@lib/site';
@@ -16,13 +15,7 @@ const blogEntries = await getCollection('blog');
 const writingAvailable = hasPublishedWriting(blogEntries);
 const casePath = '/work/sinkronisasi-memo/';
 const caseDescription =
-  'Bagaimana saya merancang dan membangun sinkronisasi antarserver berbasis MQTT untuk aplikasi memo yang berjalan di produksi.';
-
-const syncSteps = [
-  { label: '01 / Putus', text: 'Koneksi tidak tersedia.' },
-  { label: '02 / Kembali', text: 'Sistem mencoba menyambung ulang.' },
-  { label: '03 / Periksa', text: 'Penerima memeriksa duplikasi.' },
-] as const;
+  'Bagaimana pembaruan memo antarserver dikirim otomatis saat koneksi internet kembali.';
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -73,24 +66,18 @@ const articleJsonLd = {
     </Chapter>
 
     <Chapter id="decision" number="02" label="Keputusan">
-      <StepChain items={syncSteps} />
-      <h2>Mengapa saya memilih MQTT?</h2>
+      <h2>Sinkronisasi berjalan otomatis.</h2>
       <p class="chapter-copy">
-        Saat itu saya menilai MQTT paling cepat saya terapkan. Pilihan ini tetap menyisakan dua hal
-        yang perlu ditangani aplikasi, yaitu menyambung ulang dan memeriksa apakah pembaruan yang
-        masuk pernah diproses.
-      </p>
-      <p class="chapter-copy">
-        Pengiriman perubahan dipisahkan dari alur memo. Di sisi penerima, pemeriksaan duplikasi
-        dilakukan dalam transaksi database.
+        Saya merancang dan membangun sinkronisasi antarserver berbasis MQTT agar pembaruan memo bisa
+        dikirim saat koneksi kembali.
       </p>
     </Chapter>
 
     <Chapter id="result" number="03" label="Hasil">
       <h2>Pengguna tak perlu lagi memulai sinkronisasi.</h2>
       <p class="chapter-copy">
-        Pembaruan berjalan otomatis saat internet tersedia. Waktu penerimaan tetap bergantung pada
-        ketersediaan jaringan.
+        Di produksi, pengguna cukup bekerja seperti biasa. Sistem mengirim pembaruan saat jaringan
+        tersedia.
       </p>
       <ActionRow class="result-actions">
         <TextLink href="/#how-i-work">Cara kerja saya</TextLink>
