@@ -162,7 +162,8 @@ function mountKonturStage(stage: HTMLElement): void {
   let targetPanY = 0;
   let dpr = 1;
   let isPhone = window.innerWidth < 768;
-  let isVisible = true;
+  let isVisible = false;
+  let imageReady = false;
   let degraded = false;
   let slowFrames = 0;
 
@@ -375,8 +376,9 @@ function mountKonturStage(stage: HTMLElement): void {
       isVisible = entries[0]?.isIntersecting ?? true;
       if (!isVisible) {
         stopLoop();
-      } else if (playing) {
-        scheduleLoop();
+      } else {
+        activate();
+        if (playing) scheduleLoop();
       }
     },
     { threshold: 0.05 },
@@ -418,7 +420,7 @@ function mountKonturStage(stage: HTMLElement): void {
   });
 
   function activate(): void {
-    if (!fallbackImg || !canvas) return;
+    if (!isVisible || !imageReady || portraitLayer || !fallbackImg || !canvas) return;
     portraitLayer = buildFeatheredPortrait(fallbackImg);
     if (!portraitLayer) {
       stage.dataset.konturState = 'fallback';
@@ -426,9 +428,6 @@ function mountKonturStage(stage: HTMLElement): void {
     }
 
     resize();
-    canvas.hidden = false;
-    fallbackImg.dataset.enhanced = 'true';
-
     if (reducedQuery.matches) {
       t = 1;
       stage.dataset.konturState = 'reduced';
@@ -445,12 +444,20 @@ function mountKonturStage(stage: HTMLElement): void {
       stage.dataset.konturState = 'ready';
       draw();
     }
+
+    canvas.hidden = false;
+    fallbackImg.dataset.enhanced = 'true';
+  }
+
+  function onImageReady(): void {
+    imageReady = true;
+    activate();
   }
 
   if (fallbackImg.complete && fallbackImg.naturalWidth > 0) {
-    activate();
+    onImageReady();
   } else {
-    fallbackImg.addEventListener('load', activate, { once: true });
+    fallbackImg.addEventListener('load', onImageReady, { once: true });
     fallbackImg.addEventListener(
       'error',
       () => {
