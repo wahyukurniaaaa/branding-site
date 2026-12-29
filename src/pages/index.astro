@@ -69,8 +69,28 @@ const personJsonLd = {
       <TextLink href="/work/sinkronisasi-memo/">Baca studi kasus sinkronisasi memo</TextLink>
 
       <div class="minor-work">
-        <h3>Platform SDM untuk beberapa perusahaan</h3>
+        <h3>HRIS untuk beberapa perusahaan</h3>
         <p>Mengelola data karyawan, struktur organisasi, waktu kerja, dan penggajian.</p>
+      </div>
+
+      <div class="minor-work">
+        <h3>Otomasi pencatatan transaksi</h3>
+        <div>
+          <p>
+            Saya mengotomasi pencatatan transaksi pribadi agar bisa dicek langsung lewat Telegram.
+          </p>
+          <TextLink href="/lab/">Lihat simulasi di Lab</TextLink>
+        </div>
+      </div>
+
+      <div class="minor-work">
+        <h3>Dashboard operasional toko</h3>
+        <p>Membantu pengelola memantau transaksi, perubahan stok, dan penjualan per outlet.</p>
+      </div>
+
+      <div class="minor-work">
+        <h3>Sistem pengelolaan kelas</h3>
+        <p>Membantu penyelenggara menjadwalkan kelas, mengelola peserta, dan mencatat kehadiran.</p>
       </div>
     </Chapter>
 
@@ -218,6 +238,10 @@ const personJsonLd = {
 
   .minor-work h3 {
     font-size: 1.4375rem;
+  }
+
+  .minor-work p + :global(a) {
+    margin-top: var(--space-2);
   }
 
   .service-unit + .service-unit {
