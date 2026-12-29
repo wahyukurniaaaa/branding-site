@@ -7,7 +7,6 @@ import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
 import DetailList from '@components/ui/DetailList.astro';
-import CasePlate from '@components/ui/CasePlate.astro';
 
 import { hasPublishedWriting } from '@lib/content';
 import { SITE } from '@lib/site';
@@ -109,27 +108,12 @@ const specItems = [
       </p>
     </Chapter>
 
-    <Chapter id="evidence" number="04" label="Tampilan sistem">
+    <Chapter id="evidence" number="04" label="Pelaporan HR dan keuangan">
       <h2>Studio dashboard BI langsung di browser dan registri tenant.</h2>
       <p class="chapter-copy">
         Analis HR dan keuangan dapat memilih dataset, mengatur tipe grafik serta tabel KPI, lalu
-        menayangkan dashboard pimpinan tanpa menunggu rilis frontend khusus. Seluruh nama entitas
-        dan data pada tangkapan layar di bawah telah dianonimkan.
+        menayangkan dashboard pimpinan tanpa menunggu rilis frontend khusus.
       </p>
-
-      <CasePlate
-        src="/work/hcms-bi-studio.png"
-        alt="BI Dashboard Studio menampilkan panel konfigurasi dataset di kiri dan grafik KPI, batang, donat, serta tabel di kanan"
-        label="FIG 03.1"
-        caption="BI Dashboard Studio mandiri untuk menyusun kartu KPI, grafik batang/donat, dan tabel langsung dari dataset di browser."
-      />
-
-      <CasePlate
-        src="/work/hcms-multi-company.png"
-        alt="Tabel administrasi database multi-perusahaan yang memetakan setiap anak usaha ke skema PostgreSQL tersendiri"
-        label="FIG 03.2"
-        caption="Registri entitas multi-perusahaan yang memetakan setiap anak usaha ke skema PostgreSQL terisolasi."
-      />
 
       <ActionRow class="result-actions">
         <TextLink href="/lab/">Eksplorasi berikutnya: AI &amp; Automation Lab</TextLink>

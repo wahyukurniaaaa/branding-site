@@ -8,7 +8,6 @@ import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
 import DetailList from '@components/ui/DetailList.astro';
 import MemoSyncDiagram from '@components/ui/MemoSyncDiagram.astro';
-import CasePlate from '@components/ui/CasePlate.astro';
 
 import { hasPublishedWriting } from '@lib/content';
 import { SITE } from '@lib/site';
@@ -133,28 +132,13 @@ const articleJsonLd = {
       </p>
     </Chapter>
 
-    <Chapter id="result" number="04" label="Hasil & tampilan">
+    <Chapter id="result" number="04" label="Hasil">
       <h2>Berjalan di produksi tanpa pemicu manual.</h2>
       <p class="chapter-copy">
         Di produksi, staf cukup memproses surat seperti biasa. Administrator dapat memilih mode
         Otomatis saat terhubung, Terjadwal, atau Manual serta memantau jumlah data terkirim,
-        diterima, durasi, dan status tiap sesi sinkronisasi dari panel kontrol. Identitas klien dan
-        data pada tangkapan layar di bawah telah dianonimkan.
+        diterima, durasi, dan status tiap sesi sinkronisasi dari panel kontrol.
       </p>
-
-      <CasePlate
-        src="/work/sync-run-history.png"
-        alt="Riwayat sesi sinkronisasi lintas server menampilkan waktu mulai, pemicu, jumlah data terkirim dan diterima, durasi, serta status"
-        label="FIG 01.1"
-        caption="Riwayat sesi sinkronisasi (Automatic, Scheduled, Manual) dengan hitungan event terkirim/diterima, durasi, dan status."
-      />
-
-      <CasePlate
-        src="/work/sync-settings.png"
-        alt="Pengaturan kebijakan sinkronisasi otomatis saat terhubung, terjadwal, dan manual"
-        label="FIG 01.2"
-        caption="Pengaturan kebijakan sinkronisasi untuk memilih mode otomatis saat jaringan pulih, jadwal hemat bandwidth, atau manual."
-      />
 
       <ActionRow class="result-actions">
         <TextLink href="/work/tata-kelola-akses/">Studi kasus berikutnya: UAM Perbankan</TextLink>

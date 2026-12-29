@@ -5,7 +5,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Container from '@components/primitives/Container.astro';
 import PageIntro from '@components/primitives/PageIntro.astro';
 import Chapter from '@components/primitives/Chapter.astro';
-import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
 import DetailList from '@components/ui/DetailList.astro';
 import DisclosureNote from '@components/ui/DisclosureNote.astro';
@@ -99,17 +98,6 @@ const advisoryDetails = [
       lead="Sebelum menyarankan sistem baru atau AI, saya mengikuti proses kerja Anda dari awal sampai akhir untuk melihat titik hambatan, pekerjaan berulang, dan risiko kesalahan data."
     />
 
-    <div class="portfolio-strip">
-      <ActionRow compact={true}>
-        <TextLink href="/portfolio/Wahyu-Kurnia-Client-Portfolio-Executive-ID.pdf" external={true}>
-          Unduh Portofolio Klien (PDF · ID · 8 hal)
-        </TextLink>
-        <TextLink href="/portfolio/Wahyu-Kurnia-Client-Portfolio-Executive-EN.pdf" external={true}>
-          Client Executive Portfolio (PDF · EN · 8p)
-        </TextLink>
-      </ActionRow>
-    </div>
-
     <Chapter id="enterprise" number="01" label="Aplikasi enterprise">
       <h2>Pengembangan aplikasi web enterprise</h2>
       <DetailList items={enterpriseDetails} />
@@ -161,10 +149,6 @@ const advisoryDetails = [
 </BaseLayout>
 
 <style>
-  .portfolio-strip {
-    margin-bottom: var(--space-7);
-  }
-
   :global(.disclosure__body p) {
     margin-bottom: var(--space-2);
   }
