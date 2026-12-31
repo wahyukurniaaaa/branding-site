@@ -164,6 +164,7 @@ function mountKonturStage(stage: HTMLElement): void {
   let isPhone = window.innerWidth < 768;
   let isVisible = false;
   let imageReady = false;
+  let activating = false;
   let degraded = false;
   let slowFrames = 0;
 
@@ -419,9 +420,25 @@ function mountKonturStage(stage: HTMLElement): void {
     draw();
   });
 
-  function activate(): void {
-    if (!isVisible || !imageReady || portraitLayer || !fallbackImg || !canvas) return;
+  async function activate(): Promise<void> {
+    if (!isVisible || !imageReady || portraitLayer || activating || !fallbackImg || !canvas) return;
+    activating = true;
+
+    try {
+      if (typeof fallbackImg.decode === 'function') {
+        await fallbackImg.decode();
+      }
+    } catch {
+      // Some browsers reject decode() on cached/already-decoded images; proceed if dimensions exist.
+    }
+
+    if (!isVisible || portraitLayer || !fallbackImg.naturalWidth) {
+      activating = false;
+      return;
+    }
+
     portraitLayer = buildFeatheredPortrait(fallbackImg);
+    activating = false;
     if (!portraitLayer) {
       stage.dataset.konturState = 'fallback';
       return;
@@ -445,6 +462,7 @@ function mountKonturStage(stage: HTMLElement): void {
       draw();
     }
 
+    // Swap only after the first canvas frame has been painted
     canvas.hidden = false;
     fallbackImg.dataset.enhanced = 'true';
   }

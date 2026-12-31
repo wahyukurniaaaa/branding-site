@@ -23,11 +23,12 @@ const { alt = 'Potret Wahyu Kurnia Prambudi', lang = 'id', autoPlay = true } = A
     widths={[480, 720, 900]}
     sizes="(max-width: 959px) 92vw, 560px"
     formats={['avif', 'webp']}
+    fallbackFormat="webp"
     alt={alt}
     class="hero-portrait"
     fetchpriority="high"
     loading="eager"
-    decoding="async"
+    decoding="sync"
     data-kontur-fallback
   />
 
