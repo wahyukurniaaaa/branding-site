@@ -6,7 +6,6 @@ import Container from '@components/primitives/Container.astro';
 import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
-import DetailList from '@components/ui/DetailList.astro';
 import MemoSyncDiagram from '@components/ui/MemoSyncDiagram.astro';
 
 import { hasPublishedWriting } from '@lib/content';
@@ -16,40 +15,12 @@ const blogEntries = await getCollection('blog');
 const writingAvailable = hasPublishedWriting(blogEntries);
 const casePath = '/work/sinkronisasi-memo/';
 const caseDescription =
-  'Studi kasus arsitektur sinkronisasi memo lintas server berbasis trigger PostgreSQL, worker Python MQTT, dan verifikasi lampiran SHA-256 untuk jaringan berkala.';
-
-const specItems = [
-  {
-    term: 'Peran',
-    description:
-      'Tech Lead & Full-Stack Engineer (bertanggung jawab penuh atas arsitektur sinkronisasi, worker, dan panel kontrol).',
-  },
-  {
-    term: 'Stack',
-    description:
-      'PHP 8.2 / CodeIgniter 4, Propel 2 ORM, Python (asyncio, MQTT, Pydantic), PostgreSQL Triggers, TUS / HTTP Range.',
-  },
-  {
-    term: 'Pemicu data',
-    description:
-      'Trigger sync_capture() hanya menangkap memo final (memo_type = 1) dengan UUID sync_id agar draf tidak ikut terkirim.',
-  },
-  {
-    term: 'Keutuhan data',
-    description:
-      'Transaksi idempoten ON CONFLICT (sync_id) DO NOTHING dengan pemetaan ulang primary/foreign key lokal di 8 tabel.',
-  },
-  {
-    term: 'Lampiran file',
-    description:
-      'Upload TUS (situs ke pusat) dan unduh HTTP Range (pusat ke situs) dengan cek SHA-256 per 1MB dan proteksi path traversal.',
-  },
-] as const;
+  'Cara saya membangun sinkronisasi agar staf tetap bisa memproses memo saat internet putus. Sistem mengirim memo dan lampiran saat koneksi pulih.';
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Saat internet kembali, data tersinkron otomatis.',
+  headline: 'Memo tetap bisa diproses saat internet putus',
   description: caseDescription,
   author: {
     '@type': 'Person',
@@ -62,7 +33,7 @@ const articleJsonLd = {
 ---
 
 <BaseLayout
-  title="Sinkronisasi memo antarserver · Studi kasus · Wahyu Kurnia Prambudi"
+  title="Memo tetap bisa diproses saat internet putus · Wahyu Kurnia Prambudi"
   description={caseDescription}
   currentPath={casePath}
   hasWriting={writingAvailable}
@@ -72,13 +43,16 @@ const articleJsonLd = {
   <Container>
     <section class="case-cover">
       <div class="case-cover__copy">
-        <div class="t-eyebrow">Studi kasus 01 &nbsp; / &nbsp; Operasi terdistribusi</div>
-        <h1 class="case-cover__title">Saat internet kembali, data tersinkron otomatis.</h1>
+        <div class="t-eyebrow">
+          Studi kasus 01 &nbsp; / &nbsp; Operasi di lokasi dengan koneksi terbatas
+        </div>
+        <h1 class="case-cover__title">Memo tetap bisa diproses saat internet putus</h1>
         <p class="t-lead case-cover__lead">
-          Merancang dan membangun sinkronisasi lintas server antara portal e-Office PHP/CI4 dan
-          worker Python MQTT untuk lokasi operasional dengan internet berkala.
+          Saya membangun sinkronisasi agar staf di lokasi dengan koneksi terbatas tetap bisa
+          memproses memo. Begitu internet kembali, sistem mengirim memo yang sudah final beserta
+          lampirannya secara otomatis.
         </p>
-        <div class="case-cover__byline">{SITE.name} · Tech Lead &amp; Full-Stack Engineer</div>
+        <div class="case-cover__byline">{SITE.name}</div>
       </div>
 
       <div class="case-cover__figure">
@@ -87,62 +61,48 @@ const articleJsonLd = {
     </section>
 
     <Chapter id="problem" number="01" label="Masalah">
-      <h2>Internet belum tentu tersedia setiap hari.</h2>
+      <h2>Gangguan internet menunda pengiriman memo</h2>
       <p class="chapter-copy">
-        Unit operasional di lokasi terpencil bekerja memakai server lokal dan database PostgreSQL
-        masing-masing. Sebelumnya, staf harus memicu sinkronisasi secara manual tiap kali jaringan
-        tersedia. Proses itu menghambat pengiriman surat dinas sekaligus membuka risiko data ganda,
-        bentrokan primary key antar-database, dan file lampiran rusak saat koneksi putus di tengah
-        pengiriman.
+        Staf bisa memproses memo di lokasi masing-masing saat koneksi putus. Yang perlu ditangani
+        adalah pengiriman setelah jaringan kembali, termasuk risiko memo tercatat dua kali atau
+        lampiran rusak di tengah pengiriman.
       </p>
-      <DetailList items={specItems} />
     </Chapter>
 
     <Chapter id="architecture" number="02" label="Arsitektur">
-      <h2>Trigger database, pull-from-edge MQTT, dan jalur file terpisah.</h2>
+      <h2>Memo dan lampiran dikirim melalui jalur terpisah</h2>
       <p class="chapter-copy">
-        Perubahan surat hanya dicatat ke tabel outbox setelah memo berstatus final (<code
-          >memo_type = 1</code
-        >) dengan identitas lintas server berupa UUID
-        <code>sync_id</code>. Worker Python <code>asyncio</code> di sisi cabang membuka koneksi keluar
-        menuju broker MQTT (<code>eof/sync/v1/...</code>) untuk mengirim perubahan maupun menarik
-        surat masuk begitu jaringan kembali tersambung.
+        Saya membangun sinkronisasi dengan MQTT agar server di lokasi bisa kembali tersambung dan
+        bertukar memo dengan server pusat. Sistem hanya mengirim memo yang sudah final dan mencegah
+        pengiriman ulang membuat catatan ganda.
       </p>
       <p class="chapter-copy">
-        Di server penerima, seluruh catatan diterapkan dalam transaksi PostgreSQL secara idempoten (<code
-          >ON CONFLICT (sync_id) DO NOTHING</code
-        >) sambil memetakan ulang primary key dan foreign key lokal di 8 tabel terkait. Lampiran PDF
-        dikirim di luar broker MQTT menggunakan upload resumable TUS dan unduhan HTTP Range, lalu
-        diverifikasi checksum SHA-256 sebelum ditandai tersedia.
+        Lampiran dikirim lewat jalur terpisah. Transfer bisa dilanjutkan setelah koneksi terputus,
+        dan sistem memeriksa keutuhan file sebelum menandainya tersedia.
       </p>
     </Chapter>
 
     <Chapter id="tradeoff" number="03" label="Pertimbangan">
-      <h2>Kenapa MQTT pull-from-edge, bukan REST polling atau Kafka?</h2>
+      <h2>Mengapa koneksi dimulai dari lokasi</h2>
       <p class="chapter-copy">
-        REST polling biasa mudah gagal saat koneksi tidak stabil dan menyulitkan pelacakan status
-        resumable. Sebaliknya, menjalankan klaster Kafka terlalu berat untuk server cabang berdaya
-        terbatas dan tenggat rilis yang ketat.
-      </p>
-      <p class="chapter-copy">
-        Topologi pull-from-edge lewat MQTT membuat server pusat tidak perlu membuka port masuk ke
-        lokasi terpencil, cepat diimplementasikan, dan otomatis menyambung ulang saat jaringan
-        pulih, sementara pemisahan file lewat TUS dan HTTP Range mencegah broker terbebani lampiran
-        besar.
+        Server di lokasi memulai koneksi ke pusat, sehingga server pusat tidak perlu membuka akses
+        masuk ke jaringan lokasi. Pemisahan jalur lampiran juga mencegah file besar membebani
+        saluran pesan.
       </p>
     </Chapter>
 
     <Chapter id="result" number="04" label="Hasil">
-      <h2>Berjalan di produksi tanpa pemicu manual.</h2>
+      <h2>Staf bisa melanjutkan pekerjaan saat koneksi putus</h2>
       <p class="chapter-copy">
-        Di produksi, staf cukup memproses surat seperti biasa. Administrator dapat memilih mode
-        Otomatis saat terhubung, Terjadwal, atau Manual serta memantau jumlah data terkirim,
-        diterima, durasi, dan status tiap sesi sinkronisasi dari panel kontrol.
+        Sistem menangani pengiriman ketika koneksi pulih. Administrator bisa memilih jadwal
+        pengiriman atau menjalankannya secara manual, serta memantau status dan jumlah memo yang
+        dikirim dan diterima.
       </p>
 
       <ActionRow class="result-actions">
-        <TextLink href="/work/tata-kelola-akses/">Studi kasus berikutnya: UAM Perbankan</TextLink>
-        <TextLink href="/#contact">Hubungi saya</TextLink>
+        <TextLink href="/work/tata-kelola-akses/">Berikutnya · Tata kelola akses perbankan</TextLink
+        >
+        <TextLink href="/#contact">Bahas kebutuhan sinkronisasi</TextLink>
       </ActionRow>
     </Chapter>
   </Container>

@@ -26,41 +26,40 @@ export const LAB_SCENARIOS: readonly LabScenario[] = [
       amount: 'Rp45.000',
       direction: 'Pengeluaran',
       category: 'Konsumsi',
-      check:
-        'Format valid dan tidak terdeteksi duplikat. Menunggu konfirmasi sebelum disimpan ke SQLite.',
+      check: 'Format sesuai. Duplikat tidak ditemukan. Draf menunggu konfirmasi.',
     },
     requiresHumanReview: false,
     telegramReply:
-      'Draf siap konfirmasi: Pengeluaran Rp45.000 (Konsumsi) untuk "Kopi diskusi tim". Ketuk Setujui untuk simpan ke SQLite.',
+      'Pengeluaran Rp45.000 untuk kopi diskusi tim (Konsumsi). Ketuk Setujui untuk mencatatnya.',
   },
   {
     id: 'shorthand',
-    label: '02 · Foto struk / format singkat',
+    label: '02 · Foto struk',
     rawInput: '[Foto struk] Sewa server uji coba 150rb',
     parsed: {
       amount: 'Rp150.000',
       direction: 'Pengeluaran',
       category: 'Infrastruktur',
-      check: 'Nominal "150rb" dinormalisasi ke Rp150.000 dan lolos cek duplikasi lintas kanal.',
+      check: '“150rb” dibaca sebagai Rp150.000. Duplikat tidak ditemukan di sumber lain.',
     },
     requiresHumanReview: false,
     telegramReply:
-      'Draf siap konfirmasi: Pengeluaran Rp150.000 (Infrastruktur) untuk "Sewa server uji coba". Ketuk Setujui untuk simpan ke SQLite dan sinkron ke Sheets.',
+      'Pengeluaran Rp150.000 untuk sewa server uji coba (Infrastruktur). Ketuk Setujui untuk mencatatnya dan menyinkronkan catatan ke Google Sheets.',
   },
   {
     id: 'ambiguous',
-    label: '03 · Perlu cek manusia',
+    label: '03 · Jenis transaksi belum jelas',
     rawInput: '[Email bank] Transfer 250000 proyek',
     parsed: {
       amount: 'Rp250.000',
       direction: 'Perlu konfirmasi',
       category: 'Belum ditentukan',
       check:
-        'Arah transaksi (masuk atau keluar) tidak eksplisit. Penyimpanan otomatis ditahan sampai dipilih.',
+        'Pesan bank belum menjelaskan apakah dana masuk atau keluar. Draf menunggu pilihan Anda.',
     },
     requiresHumanReview: true,
     telegramReply:
-      'Ditahan untuk pemeriksaan: "Transfer 250000 proyek" (Rp250.000). Pilih apakah ini pemasukan atau pengeluaran sebelum dicatat.',
+      'Transfer proyek sebesar Rp250.000. Pilih pemasukan atau pengeluaran untuk melanjutkan.',
   },
 ] as const;
 

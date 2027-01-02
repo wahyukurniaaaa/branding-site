@@ -17,7 +17,7 @@ const writingAvailable = hasPublishedWriting(blogEntries);
 
 <BaseLayout
   title="Tentang · Wahyu Kurnia Prambudi"
-  description="Pengalaman 9+ tahun di bidang software engineering, merancang dan membangun aplikasi enterprise full-stack, praktik Tech Lead, serta konsultasi teknologi."
+  description="Lebih dari sembilan tahun membangun sistem enterprise, memimpin pengembangan, dan membantu tim mengambil keputusan teknis."
   currentPath="/about/"
   hasWriting={writingAvailable}
 >
@@ -29,9 +29,9 @@ const writingAvailable = hasPublishedWriting(blogEntries);
           Wahyu Kurnia<br />Prambudi
         </h1>
         <p class="t-lead about-summary">
-          Selama lebih dari sembilan tahun di software engineering, saya membangun dan memimpin
-          pengembangan aplikasi web enterprise, dari arsitektur backend dan database multi-tenant
-          hingga antarmuka operasional serta infrastruktur rilis.
+          Selama lebih dari sembilan tahun, saya membangun aplikasi yang dipakai tim untuk
+          menjalankan operasional. Tanggung jawab saya mencakup menentukan arsitektur, membagi
+          pekerjaan, dan mengawal rilis.
         </p>
         <ActionRow>
           <TextLink href="/#work">Lihat proyek</TextLink>
@@ -42,33 +42,31 @@ const writingAvailable = hasPublishedWriting(blogEntries);
       <PortraitStage autoPlay={false} />
     </section>
 
-    <Chapter id="how-i-work" number="01" label="Pengalaman & stack">
-      <h2>Dari arsitektur backend hingga delivery full-stack</h2>
+    <Chapter id="how-i-work" number="01" label="Pengalaman teknis">
+      <h2>Dari keputusan arsitektur hingga rilis</h2>
       <p class="chapter-copy">
-        Fokus utama saya adalah menjaga kejelasan aturan bisnis dan keandalan data di aplikasi
-        enterprise, mulai dari merancang batas modul dan PHP interface, menyepakati batasan bersama
-        tim produk atau pemangku kepentingan, meninjau pull request, hingga memastikan alur utama
-        teruji lewat PHPUnit dan Playwright.
+        Saya menyepakati aturan bisnis dengan tim produk, membagi tanggung jawab pengembangan, dan
+        meninjau perubahan sebelum rilis. Saya memastikan alur yang penting bagi pengguna tercakup
+        dalam pengujian.
       </p>
       <p class="chapter-copy">
-        Dalam pekerjaan sehari-hari, saya membangun sistem dengan PHP (CodeIgniter 4, Laravel,
-        Propel 2 ORM), Python (asyncio, MQTT), Go, TypeScript/Bun, dan PostgreSQL, serta
-        mengembangkan antarmuka web dan mobile memakai vanilla ES-module SPA, Next.js, Astro, React,
-        Svelte, React Native, dan Flutter.
+        Pengalaman saya mencakup pengembangan aplikasi dari pengelolaan data hingga antarmuka web
+        dan seluler. Di studi kasus, saya membahas pilihan seperti pemisahan data antarperusahaan
+        dan pengiriman dokumen di lokasi dengan koneksi terbatas.
       </p>
       <ActionRow compact={true}>
         <TextLink href="/work/sinkronisasi-memo/">Studi kasus sinkronisasi memo</TextLink>
-        <TextLink href="/work/tata-kelola-akses/">Studi kasus UAM perbankan</TextLink>
-        <TextLink href="/work/hcms-multi-perusahaan/">Studi kasus HCMS</TextLink>
+        <TextLink href="/work/tata-kelola-akses/">Studi kasus akses perbankan</TextLink>
+        <TextLink href="/work/hcms-multi-perusahaan/">Studi kasus platform HR</TextLink>
       </ActionRow>
     </Chapter>
 
     <Chapter id="next" number="02" label="Arah karier">
-      <h2>Lebih banyak ruang untuk arsitektur dan membimbing tim.</h2>
+      <h2>Memimpin pengembangan dan membimbing tim</h2>
       <p class="chapter-copy">
-        Saya terbuka untuk mengambil tanggung jawab lebih besar pada desain sistem enterprise,
-        membantu engineer lain memahami alasan di balik keputusan teknis, serta mendampingi
-        organisasi dalam otomasi proses operasional.
+        Saya ingin mengambil tanggung jawab lebih besar atas arah teknis dan membantu engineer
+        mengembangkan pertimbangan mereka sendiri. Saya juga terbuka untuk konsultasi arsitektur dan
+        proyek otomasi operasional.
       </p>
       <ActionRow>
         {writingAvailable && <TextLink href="/blog/">Baca catatan saya</TextLink>}

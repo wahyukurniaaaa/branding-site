@@ -33,7 +33,7 @@ const personJsonLd = {
 
 <BaseLayout
   title="Wahyu Kurnia Prambudi · Senior Software Engineer"
-  description="Senior Software Engineer & Technical Lead (9+ tahun) untuk aplikasi web enterprise, arsitektur multi-tenant, dan otomasi proses bisnis. Terbuka untuk posisi senior/lead remote dan konsultasi teknologi."
+  description="Senior Software Engineer yang membangun aplikasi internal untuk pengelolaan akses, persetujuan, dan penggajian. Terbuka untuk konsultasi dan proyek otomasi."
   hasWriting={writingAvailable}
   alternateUrl="/en/"
 >
@@ -45,11 +45,11 @@ const personJsonLd = {
         <h1 id="hero-name" class="t-display-name">
           Wahyu Kurnia<br />Prambudi
         </h1>
-        <div class="t-role hero-role">Senior Software Engineer &amp; Technical Lead</div>
+        <div class="t-role hero-role">Senior Software Engineer</div>
         <p class="t-lead hero-summary">
-          Saya merancang arsitektur sekaligus membangun aplikasi web enterprise dari backend hingga
-          antarmuka. Terbuka untuk posisi senior atau lead (termasuk kerja remote) serta konsultasi
-          teknologi.
+          Saya merancang dan membangun aplikasi internal untuk tim yang mengelola akses,
+          persetujuan, dan penggajian. Saya terbuka untuk peran senior atau lead, termasuk remote,
+          serta proyek konsultasi dan otomasi dengan AI.
         </p>
         <ActionRow>
           <Button href="/#contact">Diskusikan peran atau proyek</Button>
@@ -62,37 +62,33 @@ const personJsonLd = {
 
     <Chapter id="work" number="01" label="Proyek pilihan">
       <div class="t-eyebrow">Sinkronisasi memo antarserver</div>
-      <h2 class="work-headline">Saat internet kembali, data tersinkron otomatis.</h2>
+      <h2 class="work-headline">Memo tetap bisa diproses saat internet putus</h2>
       <p class="chapter-copy">
-        Saya merancang dan membangun sinkronisasi lintas server berbasis trigger PostgreSQL, worker
-        Python MQTT, dan pengiriman lampiran terverifikasi SHA-256 untuk lokasi dengan internet
-        berkala.
+        Saya membangun sinkronisasi agar staf di lokasi dengan koneksi terbatas bisa tetap memproses
+        memo. Saat jaringan tersambung kembali, sistem mengirim memo final dan lampirannya secara
+        otomatis.
       </p>
       <TextLink href="/work/sinkronisasi-memo/">Baca studi kasus sinkronisasi memo</TextLink>
 
       <div class="minor-work">
-        <h3>Tata kelola akses perbankan (UAM)</h3>
+        <h3>Tata kelola akses perbankan</h3>
         <div>
           <p>
-            Memindahkan pengelolaan hak akses 52 aplikasi perbankan dari spreadsheet ke satu portal
-            dengan pemisahan modul Core dan UAM lewat PHP interface, PocketVue SPA, penonaktifan
-            otomatis akun pasif 90 hari, dan log audit OWASP.
+            Saya membantu mengembangkan portal untuk mengelola akses aplikasi perbankan. Tim
+            keamanan bisa meninjau persetujuan dan menelusuri riwayat aktivitas di satu tempat.
           </p>
           <TextLink href="/work/tata-kelola-akses/">Baca studi kasus tata kelola akses</TextLink>
         </div>
       </div>
 
       <div class="minor-work">
-        <h3>HCMS multi-perusahaan &amp; BI mandiri</h3>
+        <h3>Satu platform HR untuk beberapa anak usaha</h3>
         <div>
           <p>
-            Platform HRIS 31 modul dengan pemisahan skema PostgreSQL per anak usaha, studio
-            dashboard BI langsung di browser, proses hitung gaji latar belakang, dan slip gaji PDF
-            terenkripsi qpdf.
+            Saya ikut mengembangkan platform HR yang memisahkan data karyawan dan penggajian tiap
+            anak usaha. Tim HR bisa menyusun laporan dari data di aplikasi.
           </p>
-          <TextLink href="/work/hcms-multi-perusahaan/"
-            >Baca studi kasus HCMS multi-perusahaan</TextLink
-          >
+          <TextLink href="/work/hcms-multi-perusahaan/">Baca studi kasus platform HR</TextLink>
         </div>
       </div>
 
@@ -100,9 +96,9 @@ const personJsonLd = {
         <h3>Otomasi pencatatan transaksi</h3>
         <div>
           <p>
-            Berawal dari prototipe n8n lalu dibangun ulang menjadi layanan TypeScript/Bun untuk
-            input teks, foto struk, suara, dan email bank dengan validasi serta konfirmasi Telegram
-            sebelum tersimpan di SQLite.
+            Dalam proyek pribadi ini, sistem menyusun draf transaksi dari teks, foto struk, pesan
+            suara, atau email bank. Pengguna memeriksa dan mengonfirmasi draf sebelum transaksi
+            dicatat.
           </p>
           <TextLink href="/lab/">Lihat simulasi di Lab</TextLink>
         </div>
@@ -112,15 +108,14 @@ const personJsonLd = {
     <Chapter id="how-i-work" number="02" label="Cara kerja">
       <h2>Ketika aturan bisnis masih berubah</h2>
       <p class="chapter-copy">
-        Di proyek, saya merancang arsitektur sekaligus tetap menulis kode produksi. Saat aturan
-        bisnis masih berkembang, saya menyepakati batasannya dulu bersama tim produk atau pemangku
-        kepentingan, memecah pekerjaan agar tim tidak tertahan, meninjau pull request, dan menjaga
-        alur utama lewat PHPUnit serta Playwright.
+        Saya menyepakati aturan bisnis dengan tim produk, lalu membagi pekerjaan agar tim bisa
+        bergerak meski sebagian keputusan masih terbuka. Saya ikut menulis dan meninjau kode serta
+        memastikan alur yang paling penting punya pengujian otomatis.
       </p>
       <p class="stack-note">
-        Sehari-hari saya bekerja dengan PHP (CodeIgniter 4, Laravel, Propel 2 ORM), Python (asyncio,
-        MQTT), Go, TypeScript/Bun, dan PostgreSQL di sisi backend, serta vanilla ES-module SPA,
-        Next.js, Astro, React, Svelte, React Native, dan Flutter untuk antarmuka web dan mobile.
+        Selama lebih dari sembilan tahun di bidang ini, saya merancang sistem, membimbing engineer,
+        dan mengawal rilis. Saat memilih pendekatan teknis, saya mempertimbangkan cara tim akan
+        merawatnya setelah sistem digunakan.
       </p>
       <ActionRow compact={true}>
         <TextLink href="/about/">Tentang pengalaman saya</TextLink>
@@ -133,36 +128,37 @@ const personJsonLd = {
       <div class="service-unit">
         <h3>Pengembangan aplikasi web enterprise</h3>
         <p>
-          Perancangan arsitektur dan pembangunan penuh untuk portal internal, platform
-          multi-perusahaan, alur persetujuan berjenjang, dan dashboard pelaporan.
+          Saya merancang dan membangun portal internal untuk alur seperti persetujuan berjenjang,
+          operasional grup perusahaan, dan pelaporan.
         </p>
         <ActionRow compact={true}>
           <TextLink href={`mailto:${SITE.email}?subject=Pengembangan%20aplikasi%20enterprise`}>
             Diskusikan kebutuhan sistem
           </TextLink>
-          <TextLink href="/services/">Lihat rincian proses layanan</TextLink>
+          <TextLink href="/services/">Lihat detail pengembangan</TextLink>
         </ActionRow>
       </div>
 
       <div class="service-unit">
         <h3>Otomasi proses manual</h3>
         <p>
-          Ceritakan langkah yang paling menyita waktu. Kita petakan alur kerja nyata dan bangun
-          otomasi lengkap dengan pengecekan duplikasi serta catatan aktivitas.
+          Saya membantu mengurangi pekerjaan berulang seperti memasukkan data atau mengirim
+          pemberitahuan. Alur otomatis tetap memeriksa duplikasi dan mencatat aktivitas.
         </p>
         <ActionRow compact={true}>
           <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
-            Ceritakan proses Anda
+            Bahas pekerjaan yang ingin diotomasi
           </TextLink>
           <TextLink href="/lab/">Lihat simulasi di Lab</TextLink>
         </ActionRow>
       </div>
 
       <div class="service-unit">
-        <h3>Integrasi AI terkendali ke aplikasi</h3>
+        <h3>Integrasi AI dengan verifikasi pengguna</h3>
         <p>
-          Tambahkan ekstraksi dokumen, struk, atau pesan berbasis AI ke sistem yang sudah ada,
-          dengan validasi skema dan konfirmasi manusia sebelum data permanen tersimpan.
+          AI dapat mengambil data dari dokumen, struk, atau pesan. Saya mengintegrasikannya ke
+          aplikasi yang sudah ada, dengan pemeriksaan data dan konfirmasi pengguna sebelum hasil
+          dicatat.
         </p>
         <ActionRow compact={true}>
           <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20integrasi%20AI`}>
@@ -175,12 +171,12 @@ const personJsonLd = {
       <div class="service-unit">
         <h3>Audit arsitektur &amp; pendampingan teknis</h3>
         <p>
-          Meninjau aplikasi berjalan untuk mengurai ketergantungan antar-modul, memperkuat kontrol
-          keamanan dan log audit, serta mendampingi tim developer internal.
+          Saya meninjau sistem yang sudah berjalan dan membantu tim menentukan perbaikan yang perlu
+          didahulukan, seperti pemisahan modul, kontrol akses, atau pencatatan untuk audit.
         </p>
         <ActionRow compact={true}>
           <TextLink href={`mailto:${SITE.email}?subject=Audit%20arsitektur%20dan%20advisory`}>
-            Jadwalkan tinjauan teknis
+            Diskusikan tinjauan teknis
           </TextLink>
           <TextLink href="/services/#advisory">Lihat rincian audit</TextLink>
         </ActionRow>
@@ -203,9 +199,10 @@ const personJsonLd = {
     }
 
     <Chapter id="contact" number={contactChapterNum} label="Kontak">
-      <h2 class="contact-headline">Mencari engineer atau partner teknis untuk tim Anda?</h2>
+      <h2 class="contact-headline">Mari bahas peran atau proyek Anda</h2>
       <p class="chapter-copy">
-        Ceritakan peran, tantangan sistem, atau kebutuhan proyek lewat email atau LinkedIn.
+        Ceritakan posisi yang sedang Anda isi, proses yang ingin diperbaiki, atau ide kolaborasi
+        Anda. Hubungi saya lewat email atau LinkedIn.
       </p>
       <ActionRow class="contact-channels">
         <EmailAction />

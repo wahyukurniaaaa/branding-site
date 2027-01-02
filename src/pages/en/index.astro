@@ -16,29 +16,29 @@ const consultingServices = [
   {
     term: 'Enterprise systems',
     description:
-      'Architecture and full-stack delivery for internal web portals, multi-company platforms, approval workflows, and reporting dashboards.',
+      'Design and development for internal portals, multi-company operations, approval workflows, and reporting.',
   },
   {
     term: 'Process automation',
     description:
-      'Mapping repetitive operational tasks and automating data capture, notifications, and cross-system sync with audit logs.',
+      'Automate recurring tasks such as data entry, notifications, and data transfers, with duplicate checks and activity logs.',
   },
   {
-    term: 'Controlled AI',
+    term: 'AI integration with human review',
     description:
-      'Adding document, receipt, or message extraction into existing apps with schema checks and human confirmation before writes.',
+      'Use AI to extract data from documents, receipts, or messages in existing apps. Validate drafts and ask users to confirm them before saving.',
   },
   {
     term: 'Technical advisory',
     description:
-      'Codebase audits, module decoupling, security controls, release hygiene, and developer mentoring.',
+      'Review an existing system, prioritize changes to architecture, access controls, or release practices, and help your developers carry them out.',
   },
 ] as const;
 ---
 
 <BaseLayout
-  title="Wahyu Kurnia Prambudi · Senior Software Engineer (English Summary)"
-  description="Senior Software Engineer & Technical Lead (9+ years) building enterprise web platforms, multi-tenant PostgreSQL systems, and workflow automation. Open to remote roles and consulting."
+  title="Wahyu Kurnia Prambudi · Senior Software Engineer"
+  description="Senior Software Engineer building internal tools for access management, approvals, and payroll. Available for consulting and automation projects."
   lang="en"
   currentPath="/en/"
   alternateUrl="/"
@@ -49,10 +49,11 @@ const consultingServices = [
         <h1 id="hero-name-en" class="t-display-name">
           Wahyu Kurnia<br />Prambudi
         </h1>
-        <div class="t-role hero-role">Senior Software Engineer &amp; Technical Lead</div>
+        <div class="t-role hero-role">Senior Software Engineer</div>
         <p class="t-lead hero-summary">
-          I architect and build enterprise web applications full-stack. Open to senior or lead
-          engineering roles (including international remote) and scoped technology consulting.
+          I design and build internal tools for teams that manage access, approvals, and payroll.
+          I’m open to senior and lead roles, including remote work, and to consulting and
+          AI-assisted automation projects.
         </p>
         <ActionRow>
           <Button href="/en/#contact">Discuss a role or project</Button>
@@ -65,66 +66,72 @@ const consultingServices = [
 
     <Chapter id="work" number="01" label="Selected work">
       <div class="t-eyebrow">Cross-server memo synchronization</div>
-      <h2 class="work-headline">When the connection returns, servers sync automatically.</h2>
+      <h2 class="work-headline">Staff can process memos even when the connection drops</h2>
       <p class="chapter-copy">
-        Built cross-server synchronization connecting a PHP/CodeIgniter 4 e-Office portal with a
-        Python asyncio MQTT worker, PostgreSQL change-capture triggers, UUID identity remapping, and
-        SHA-256 verified attachment transfers.
+        I built a system that lets staff at sites with unreliable internet keep processing memos.
+        Once the connection returns, the system sends finalized memos and their attachments
+        automatically.
       </p>
+      <TextLink href="/work/sinkronisasi-memo/">Read the memo case study (Indonesian)</TextLink>
 
       <div class="minor-work">
-        <h3>Banking User Access Management (UAM)</h3>
-        <p>
-          Moved access governance for 52 banking applications off spreadsheets into one controlled
-          platform featuring Core-to-UAM PHP interface contracts, modular PocketVue SPAs, encrypted
-          anti-IDOR URLs, 90-day dormant revocation, and OWASP audit logging.
-        </p>
+        <h3>Banking access management</h3>
+        <div>
+          <p>
+            I helped build a portal for managing access to banking applications. Security teams can
+            review approvals and track activity in one place.
+          </p>
+          <TextLink href="/work/tata-kelola-akses/"
+            >Read the banking access case study (Indonesian)</TextLink
+          >
+        </div>
       </div>
 
       <div class="minor-work">
-        <h3>Multi-company HCMS &amp; BI Studio</h3>
-        <p>
-          Engineered and led full-stack delivery across a 31-module HRIS using PostgreSQL
-          schema-per-entity isolation, patched Propel ORM routing, a live browser BI Dashboard
-          Studio, detached CLI payroll workers, and qpdf-encrypted payslips.
-        </p>
+        <h3>HR platform for a group of companies</h3>
+        <div>
+          <p>
+            I helped build an HR platform that keeps each subsidiary’s employee and payroll data
+            separate. HR teams can build reports using data in the platform.
+          </p>
+          <TextLink href="/work/hcms-multi-perusahaan/"
+            >Read the HR platform case study (Indonesian)</TextLink
+          >
+        </div>
       </div>
 
       <div class="minor-work">
-        <h3>AI-assisted finance automation</h3>
+        <h3>AI-assisted transaction recording</h3>
         <p>
-          Prototyped in n8n and rebuilt as a typed TypeScript/Bun service handling Telegram text,
-          receipt photos, voice notes, and bank emails with schema checks, deduplication, human
-          confirmation, and SQLite primary storage.
+          In this personal project, the system drafts transactions from text, receipt photos, voice
+          notes, or bank emails. Users review and confirm each draft before it goes into the ledger.
         </p>
       </div>
     </Chapter>
 
     <Chapter id="team" number="02" label="How I work">
-      <h2>Hands-on leadership across the stack</h2>
+      <h2>How I lead when requirements change</h2>
       <p class="chapter-copy">
-        Over nine years in enterprise engineering, I have operated as both Technical Lead and
-        hands-on Full-Stack Engineer: aligning open business rules with Product Owners, enforcing
-        module contracts, reviewing pull requests, and guarding critical paths with PHPUnit and
-        Playwright tests.
+        I agree on business rules with product teams and break down the work so engineers can make
+        progress while some decisions are still open. I write and review production code and make
+        sure key workflows have automated tests.
       </p>
       <p class="chapter-copy">
-        Day to day, I build with PHP (CodeIgniter 4, Laravel, Propel 2 ORM), Python (asyncio, MQTT),
-        Go, TypeScript/Bun, and PostgreSQL on the backend, alongside vanilla ES-module SPAs,
-        Next.js, Astro, React, Svelte, React Native, and Flutter for web and mobile.
+        In over nine years as an engineer, I’ve designed systems, mentored engineers, and overseen
+        releases. When I choose an approach, I consider how the team will maintain it after launch.
       </p>
     </Chapter>
 
     <Chapter id="services" number="03" label="Consulting">
-      <h2>Scoped engineering and advisory</h2>
+      <h2>Technology consulting</h2>
       <DetailList items={consultingServices} />
     </Chapter>
 
     <Chapter id="contact" number="04" label="Contact">
       <h2>Discuss a role or project</h2>
       <p class="chapter-copy">
-        Tell me about your team, its technical challenges, and the role or engagement you have in
-        mind.
+        Tell me about the role you’re hiring for, the process you’d like to improve, or an idea for
+        working together. Reach me by email or LinkedIn.
       </p>
       <ActionRow class="contact-channels">
         <EmailAction lang="en" />

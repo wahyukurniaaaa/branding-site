@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: `Tulisan · ${SITE.name}`,
     description:
-      'Insights engineering, desain sistem enterprise, dan catatan AI & Automation Lab oleh Wahyu Kurnia Prambudi.',
+      'Tulisan Wahyu Kurnia Prambudi tentang desain sistem, kerja tim engineering, dan eksperimen otomasi dengan AI.',
     site: context.site ?? SITE.url,
     items: published.map((entry) => ({
       title: entry.data.title,

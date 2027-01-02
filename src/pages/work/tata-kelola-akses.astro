@@ -6,7 +6,6 @@ import Container from '@components/primitives/Container.astro';
 import Chapter from '@components/primitives/Chapter.astro';
 import ActionRow from '@components/primitives/ActionRow.astro';
 import TextLink from '@components/ui/TextLink.astro';
-import DetailList from '@components/ui/DetailList.astro';
 
 import { hasPublishedWriting } from '@lib/content';
 import { SITE } from '@lib/site';
@@ -15,39 +14,11 @@ const blogEntries = await getCollection('blog');
 const writingAvailable = hasPublishedWriting(blogEntries);
 const casePath = '/work/tata-kelola-akses/';
 const caseDescription =
-  'Studi kasus platform User Access Management (UAM) perbankan untuk 52 aplikasi dengan kontrak antarmuka Core ke UAM, PocketVue SPA, kontrol dormant 90 hari, dan log audit OWASP.';
-
-const specItems = [
-  {
-    term: 'Peran',
-    description:
-      'Tech Lead & Full-Stack Engineer (arsitektur Core ke UAM, desain PocketVue SPA, kontrol keamanan, dan review kode tim).',
-  },
-  {
-    term: 'Stack',
-    description:
-      'PHP 8.2 / CodeIgniter 4, PocketVue ES-Module SPA (tanpa jQuery), PostgreSQL, Propel 2 ORM, PHPUnit.',
-  },
-  {
-    term: 'Batas modul',
-    description:
-      'Core hanya bergantung pada interface PHP (EmployeeDirectoryInterface, WorkflowCasePresenterInterface), tanpa mengimpor model ORM UAM secara langsung.',
-  },
-  {
-    term: 'Keamanan',
-    description:
-      'Enkripsi ID entitas di URL (anti-IDOR, 404 untuk ID numerik), default-deny v-html, CSP nonce, dan antrean token CSRF writeChain.',
-  },
-  {
-    term: 'Kepatuhan',
-    description:
-      'Penonaktifan otomatis akses pasif 90 hari, kampanye recertification berkala, dan log audit berstandar OWASP Logging Cheat Sheet.',
-  },
-] as const;
+  'Studi kasus portal perbankan yang membantu tim meninjau persetujuan akses, memeriksa hak akses, dan menelusuri riwayat audit.';
 ---
 
 <BaseLayout
-  title="Tata kelola akses perbankan (UAM) · Studi kasus · Wahyu Kurnia Prambudi"
+  title="Satu portal untuk persetujuan dan peninjauan akses perbankan · Wahyu Kurnia Prambudi"
   description={caseDescription}
   currentPath={casePath}
   hasWriting={writingAvailable}
@@ -56,66 +27,58 @@ const specItems = [
     <section class="case-cover">
       <div class="t-eyebrow">Studi kasus 02 &nbsp; / &nbsp; Perbankan &amp; kepatuhan</div>
       <h1 class="case-cover__title">
-        Tata kelola akses untuk 52 aplikasi perbankan dalam satu portal.
+        Satu portal untuk persetujuan dan peninjauan akses perbankan
       </h1>
       <p class="t-lead case-cover__lead">
-        Menggantikan pelacakan hak akses berbasis spreadsheet dan email menjadi platform Identity
-        Governance dengan kontrol keamanan ketat, penonaktifan otomatis akun pasif 90 hari, dan log
-        audit siap ekspor.
+        Permintaan dan persetujuan akses sebelumnya tersebar di spreadsheet dan email. Saya membantu
+        mengembangkan portal yang memberi tim satu tempat untuk meninjau persetujuan dan menelusuri
+        riwayat audit.
       </p>
-      <div class="case-cover__byline">{SITE.name} · Tech Lead &amp; Full-Stack Engineer</div>
+      <div class="case-cover__byline">{SITE.name}</div>
     </section>
 
     <Chapter id="problem" number="01" label="Masalah">
-      <h2>Spreadsheet tidak bisa mengawal kepatuhan akses puluhan aplikasi.</h2>
+      <h2>Hak akses lama sulit dilacak saat karyawan pindah jabatan</h2>
       <p class="chapter-copy">
-        Mengelola permintaan akses, perpindahan jabatan, dan pencabutan hak akses di 52 aplikasi
-        perbankan lewat spreadsheet dan email memicu penumpukan hak akses lama, akun pasif yang
-        terlewat, serta persiapan audit yang memakan waktu. Dari sisi arsitektur, membangun kontrol
-        keamanan tingkat perbankan di atas core aplikasi perusahaan menuntut pemisahan modul yang
-        jelas agar core tetap bisa dipakai produk lain.
+        Tim perlu mengetahui siapa yang masih punya akses, siapa yang menyetujuinya, dan kapan akses
+        perlu ditinjau ulang. Saat catatan tersebar, tim harus mengumpulkannya dari berbagai sumber
+        untuk keperluan audit.
       </p>
-      <DetailList items={specItems} />
     </Chapter>
 
     <Chapter id="architecture" number="02" label="Arsitektur">
-      <h2>Pemisahan modul Core dan UAM serta PocketVue ES-module SPA.</h2>
+      <h2>Aturan perbankan punya ruang sendiri</h2>
       <p class="chapter-copy">
-        Saya menyusun standar kontrak PHP sehingga modul core tidak pernah mengimpor kelas ORM milik
-        UAM secara langsung. Di lapisan HTTP, seluruh parameter ID entitas dienkripsi menggunakan
-        <code>MySecurity::encrypt</code> dan mengembalikan HTTP 404 jika menerima ID numerik mentah. Seluruh
-        mutasi melewati filter RBAC berbasis database (<code>AccessMenuFilter</code>) dan antrean
-        klien <code>writeChain</code> agar rotasi token CSRF tidak bentrok pada permintaan bersamaan.
+        Saya menyusun batas antara aturan akses perbankan dan bagian aplikasi yang dipakai bersama
+        agar bagian tersebut tetap bisa digunakan produk lain.
       </p>
       <p class="chapter-copy">
-        Untuk pendaftaran massal 52 aplikasi, proses dipisah menjadi dua tahap: validasi payload di
-        tabel staging terlebih dahulu sebelum commit transaksional. Worker CLI terjadwal menjalankan
-        kampanye peninjauan akses berkala serta sinkronisasi identitas HR dari email.
+        Untuk mendaftarkan banyak aplikasi sekaligus, data diperiksa sebelum disimpan. Portal juga
+        mendukung peninjauan hak akses secara berkala.
       </p>
     </Chapter>
 
     <Chapter id="tradeoff" number="03" label="Pertimbangan">
-      <h2>Kenapa modular ES-module di dalam CI4, bukan repo React terpisah?</h2>
+      <h2>Portal memakai sistem masuk yang sudah ada</h2>
       <p class="chapter-copy">
-        Membuat frontend React/Next.js terpisah di lingkungan server on-premise perbankan akan
-        menggandakan sesi autentikasi, filter CSRF/RBAC, serta jalur deployment. Modul ES PocketVue
-        yang dibatasi maksimal 400 baris per file memberi pengalaman SPA responsif tanpa beban build
-        tambahan dan tetap mudah dirawat engineer backend maupun full-stack di tim.
+        Antarmuka dibangun di aplikasi yang sama agar tim dapat menggunakan kembali sistem masuk dan
+        aturan akses yang sudah ada. Tim juga dapat merilis dan merawat portal melalui jalur yang
+        sudah mereka gunakan.
       </p>
     </Chapter>
 
     <Chapter id="evidence" number="04" label="Pemantauan akses">
-      <h2>Visibilitas akses aktif, dormant 90 hari, dan log audit OWASP.</h2>
+      <h2>Persetujuan dan riwayat audit bisa ditinjau bersama</h2>
       <p class="chapter-copy">
-        Karyawan, manajer, dan IT Security bekerja di satu tampilan terpusat untuk memantau hak
-        akses, persetujuan tertunda, dan jejak aktivitas per endpoint.
+        Karyawan, manajer, dan tim keamanan dapat melihat hak akses dan persetujuan yang masih
+        tertunda. Riwayat aktivitas dapat ditelusuri dan diekspor untuk audit.
       </p>
 
       <ActionRow class="result-actions">
         <TextLink href="/work/hcms-multi-perusahaan/"
-          >Studi kasus berikutnya: HCMS Multi-Perusahaan</TextLink
+          >Berikutnya · Sistem HR untuk grup perusahaan</TextLink
         >
-        <TextLink href="/#contact">Hubungi saya</TextLink>
+        <TextLink href="/#contact">Bahas kebutuhan pengelolaan akses</TextLink>
       </ActionRow>
     </Chapter>
   </Container>

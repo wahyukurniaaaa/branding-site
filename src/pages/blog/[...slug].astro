@@ -26,11 +26,15 @@ const writingAvailable = hasPublishedWriting(allEntries);
 
 const isLab = entry.data.category === 'lab';
 const backHref = isLab ? '/lab/' : '/blog/';
-const backLabel = isLab ? 'Kembali ke AI & Automation Lab' : 'Kembali ke Insights';
+const isEnglish = entry.data.lang === 'en';
 const categoryLabel = isLab ? 'AI & Automation Lab' : 'Insights';
-
+const backLabel = isEnglish ? `Back to ${categoryLabel}` : `Kembali ke ${categoryLabel}`;
+const coachingLabel = isEnglish ? 'Discuss coaching' : 'Diskusikan coaching';
+const speakingLabel = isEnglish ? 'Invite me to speak' : 'Undang saya sebagai pembicara';
+const coachingSubject = isEnglish ? 'Coaching discussion' : 'Diskusi coaching';
+const speakingSubject = isEnglish ? 'Speaking invitation' : 'Undangan seminar';
 const formattedDate = entry.data.publishedAt
-  ? new Intl.DateTimeFormat('id-ID', {
+  ? new Intl.DateTimeFormat(isEnglish ? 'en-US' : 'id-ID', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -65,11 +69,11 @@ const formattedDate = entry.data.publishedAt
 
         <div class="story-cta">
           <ActionRow>
-            <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20coaching`}>
-              Diskusikan coaching
+            <TextLink href={`mailto:${SITE.email}?subject=${encodeURIComponent(coachingSubject)}`}>
+              {coachingLabel}
             </TextLink>
-            <TextLink href={`mailto:${SITE.email}?subject=Undangan%20seminar`}>
-              Undang saya sebagai pembicara
+            <TextLink href={`mailto:${SITE.email}?subject=${encodeURIComponent(speakingSubject)}`}>
+              {speakingLabel}
             </TextLink>
           </ActionRow>
         </div>

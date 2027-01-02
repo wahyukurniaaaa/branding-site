@@ -25,8 +25,8 @@ const formatDate = (date: Date) =>
 ---
 
 <BaseLayout
-  title="Tulisan · Insights · Wahyu Kurnia Prambudi"
-  description="Catatan engineering, desain sistem enterprise, dan praktik technical leadership oleh Wahyu Kurnia Prambudi."
+  title="Tulisan · Wahyu Kurnia Prambudi"
+  description="Tulisan Wahyu Kurnia Prambudi tentang desain sistem, pengujian perangkat lunak, dan cara memimpin tim engineering."
   currentPath="/blog/"
   hasWriting={writingAvailable}
 >
@@ -52,12 +52,10 @@ const formatDate = (date: Date) =>
         <section class="reading-row">
           <div class="t-meta reading-meta">Insights &nbsp; / &nbsp; Sedang disiapkan</div>
           <div class="reading-body">
-            <h2>Tulisan pertama sedang disiapkan sebelum diterbitkan.</h2>
+            <h2>Tulisan pertama sedang disiapkan</h2>
             <p>
-              Saya menyiapkan catatan nyata tentang desain sistem, cara membagi pekerjaan saat
-              aturan bisnis belum final, dan pengujian hasil kerja tim. Sementara menunggu terbit,
-              Anda dapat membaca studi kasus sinkronisasi memo atau catatan eksplorasi di AI &amp;
-              Automation Lab.
+              Untuk melihat cara saya mengambil keputusan teknis, baca studi kasus atau coba
+              simulasi otomasi.
             </p>
             <ActionRow>
               <TextLink href="/work/sinkronisasi-memo/">
@@ -71,7 +69,7 @@ const formatDate = (date: Date) =>
     }
 
     <Chapter id="discussion" number="↗" label="Diskusi">
-      <h2>Ingin membahasnya bersama tim?</h2>
+      <h2>Diskusi teknis untuk tim dan komunitas</h2>
       <p class="chapter-copy">Ceritakan topik dan siapa yang akan ikut dalam diskusi.</p>
       <ActionRow>
         <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20coaching`}>

@@ -19,50 +19,52 @@ const enterpriseDetails = [
   {
     term: 'Masukan',
     description:
-      'Kebutuhan proses bisnis, aturan persetujuan, dan batasan keamanan atau multi-entitas.',
+      'Proses yang perlu didukung, aturan persetujuan, serta kebutuhan keamanan dan pemisahan data.',
   },
   {
     term: 'Langkah awal',
     description:
-      'Petakan model data, batas modul, dan prioritas rilis agar fondasi aman dikembangkan.',
+      'Tentukan cara data dikelola, tanggung jawab tiap bagian sistem, dan kebutuhan yang harus masuk rilis pertama.',
   },
   {
     term: 'Hasil',
     description:
-      'Aplikasi web siap produksi, migrasi database terstruktur, tes otomatis, dan dokumentasi serah terima.',
+      'Aplikasi web siap digunakan, dengan migrasi data, pengujian otomatis, dan dokumentasi serah terima.',
   },
 ] as const;
 
 const automationDetails = [
   {
     term: 'Masukan',
-    description: 'Satu pekerjaan berulang dan orang yang menjalankannya setiap hari.',
+    description:
+      'Satu pekerjaan berulang, siapa yang mengerjakannya, dan waktu yang biasanya dibutuhkan.',
   },
   {
     term: 'Langkah awal',
-    description: 'Petakan perpindahan data, tindakan manual, dan titik pengecekan kesalahan.',
+    description:
+      'Telusuri perpindahan data dan tentukan langkah mana yang bisa diotomasi serta mana yang perlu diperiksa.',
   },
   {
     term: 'Hasil',
     description:
-      'Alur otomasi (n8n atau layanan khusus TypeScript/Python), pengaman duplikasi, dan log aktivitas.',
+      'Alur kerja otomatis dengan pengecekan duplikasi dan riwayat aktivitas yang bisa ditinjau.',
   },
 ] as const;
 
 const integrationDetails = [
   {
     term: 'Masukan',
-    description: 'Contoh data (dokumen, struk, pesan, atau email) dan hasil yang dianggap benar.',
+    description: 'Contoh dokumen, struk, pesan, atau email beserta data yang seharusnya diambil.',
   },
   {
     term: 'Langkah awal',
     description:
-      'Pilih satu tugas spesifik lalu tentukan aturan validasi dan kapan manusia harus menyetujui hasil.',
+      'Pilih satu tugas, sepakati cara memeriksa hasil, dan tentukan kapan pengguna perlu memberi persetujuan.',
   },
   {
     term: 'Hasil',
     description:
-      'Pilot terukur, skema validasi, alur konfirmasi pengguna, dan integrasi yang cocok dengan codebase Anda.',
+      'Uji coba dengan kriteria keberhasilan yang disepakati, pemeriksaan data, dan konfirmasi pengguna di aplikasi Anda.',
   },
 ] as const;
 
@@ -70,41 +72,38 @@ const advisoryDetails = [
   {
     term: 'Masukan',
     description:
-      'Codebase berjalan, kendala performa/keamanan, atau tantangan struktur tim engineering.',
+      'Aplikasi yang sudah berjalan dan kendala yang dihadapi tim, misalnya soal performa, keamanan, atau pembagian tanggung jawab.',
   },
   {
     term: 'Langkah awal',
-    description:
-      'Tinjau batas modul, pola query database, kontrol akses, dan kebiasaan review kode.',
+    description: 'Tinjau struktur aplikasi, akses data, dan cara tim meninjau perubahan kode.',
   },
   {
     term: 'Hasil',
     description:
-      'Daftar temuan prioritas, urutan perbaikan bertahap, standar tertulis, dan sesi pendampingan tim.',
+      'Temuan yang diurutkan menurut prioritas, langkah perbaikan, panduan tertulis, dan sesi pendampingan tim.',
   },
 ] as const;
 ---
 
 <BaseLayout
-  title="Layanan · Wahyu Kurnia Prambudi"
-  description="Pengembangan aplikasi web enterprise, otomasi proses manual, integrasi AI terkendali, dan audit arsitektur dimulai dari pemetaan alur kerja nyata."
+  title="Konsultasi teknologi dan otomasi · Wahyu Kurnia Prambudi"
+  description="Konsultasi teknologi untuk aplikasi enterprise, otomasi pekerjaan berulang, integrasi AI dengan verifikasi pengguna, dan audit arsitektur."
   currentPath="/services/"
   hasWriting={writingAvailable}
 >
   <Container>
     <PageIntro
       eyebrow="Layanan"
-      title="Mulai dari alur kerja nyata, bukan asumsi."
-      lead="Sebelum menyarankan sistem baru atau AI, saya mengikuti proses kerja Anda dari awal sampai akhir untuk melihat titik hambatan, pekerjaan berulang, dan risiko kesalahan data."
+      title="Pengembangan aplikasi internal dan otomasi"
+      lead="Saya membantu tim yang masih memindahkan data secara manual, mengejar persetujuan, atau kesulitan merawat aplikasi internal. Kita mulai dengan menentukan proses yang paling perlu diperbaiki."
     />
 
     <Chapter id="enterprise" number="01" label="Aplikasi enterprise">
       <h2>Pengembangan aplikasi web enterprise</h2>
       <DetailList items={enterpriseDetails} />
       <DisclosureNote summary="Diskusikan kebutuhan sistem">
-        <p>
-          Ceritakan proses internal, jumlah entitas/pengguna, dan kendala sistem yang ada saat ini.
-        </p>
+        <p>Ceritakan proses yang ingin didukung, siapa penggunanya, dan kendala sistem saat ini.</p>
         <TextLink href={`mailto:${SITE.email}?subject=Pengembangan%20aplikasi%20enterprise`}>
           Kirim email
         </TextLink>
@@ -114,7 +113,7 @@ const advisoryDetails = [
     <Chapter id="automation" number="02" label="Otomasi">
       <h2>Otomasi proses manual</h2>
       <DetailList items={automationDetails} />
-      <DisclosureNote summary="Ceritakan proses Anda">
+      <DisclosureNote summary="Bahas pekerjaan yang ingin diotomasi">
         <p>Apa yang paling sering diulang, siapa yang mengerjakannya, dan berapa lama?</p>
         <TextLink href={`mailto:${SITE.email}?subject=Otomasi%20proses%20manual`}>
           Kirim email
@@ -123,22 +122,23 @@ const advisoryDetails = [
     </Chapter>
 
     <Chapter id="integration" number="03" label="Integrasi AI">
-      <h2>Integrasi AI terkendali ke aplikasi</h2>
+      <h2>Integrasi AI dengan verifikasi pengguna</h2>
       <DetailList items={integrationDetails} />
       <DisclosureNote summary="Diskusikan kebutuhan integrasi">
-        <p>Bagikan contoh masukan, hasil yang benar, dan kapan perlu diperiksa manusia.</p>
+        <p>Bagikan contoh data, hasil yang diharapkan, dan kapan tim perlu memeriksanya.</p>
         <TextLink href={`mailto:${SITE.email}?subject=Diskusi%20integrasi%20AI`}>
           Kirim email
         </TextLink>
       </DisclosureNote>
     </Chapter>
 
-    <Chapter id="advisory" number="04" label="Advisory">
+    <Chapter id="advisory" number="04" label="Tinjauan teknis">
       <h2>Audit arsitektur &amp; pendampingan teknis</h2>
       <DetailList items={advisoryDetails} />
-      <DisclosureNote summary="Jadwalkan tinjauan teknis">
+      <DisclosureNote summary="Diskusikan tinjauan teknis">
         <p>
-          Bagikan stack saat ini, kendala terbesar tim, dan tujuan dalam 3 hingga 6 bulan ke depan.
+          Ceritakan sistem yang dipakai, kendala terbesar tim, dan target dalam tiga hingga enam
+          bulan ke depan.
         </p>
         <TextLink href={`mailto:${SITE.email}?subject=Audit%20arsitektur%20dan%20advisory`}>
           Kirim email

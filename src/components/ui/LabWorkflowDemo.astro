@@ -6,8 +6,8 @@ const initial = LAB_SCENARIOS[0];
 
 <div class="lab-demo" data-lab-demo>
   <div class="lab-demo__head">
-    <span class="t-meta">Simulasi data sintetis · Tidak terhubung ke rekening atau API</span>
-    <div class="lab-demo__tabs" role="group" aria-label="Pilih contoh masukan sintetis">
+    <span class="t-meta">Data contoh · Tanpa koneksi ke rekening atau API</span>
+    <div class="lab-demo__tabs" role="group" aria-label="Pilih contoh transaksi">
       {
         LAB_SCENARIOS.map((item, idx) => (
           <button
@@ -25,7 +25,7 @@ const initial = LAB_SCENARIOS[0];
 
   <div class="lab-demo__grid">
     <div class="lab-panel">
-      <div class="t-meta lab-panel__title">01 / Masukan sintetis</div>
+      <div class="t-meta lab-panel__title">01 / Contoh transaksi</div>
       <code class="lab-input" data-lab-input>{initial.rawInput}</code>
     </div>
 
